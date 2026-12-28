@@ -1,162 +1,170 @@
 # TerraliX
 
-Plugin de terrenos, proteção, teleporte e administração para servidores de Survival.
+A land claiming, protection, teleport and administration plugin for Survival servers.
 
-**Estado:** versão 1.6.0, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
+**English** · [Português](README.pt-BR.md)
 
-- [docs/COMANDOS.md](docs/COMANDOS.md): comandos, permissões, placas, placeholders e como mudar os menus.
-- [docs/COMMANDS.md](docs/COMMANDS.md): a mesma lista em inglês.
-- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): como o plugin é construído, decisões e onde cada classe fica.
+Version 1.6.0. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
 
-## Baixar
+> **The plugin starts in Portuguese.** To play in English, set `idioma: en` in `config.yml`, as shown in [Switch to English](#switch-to-english). The commands on this page are the English ones.
 
-**[Baixar o TerraliX-1.6.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.0.jar)**, pronto para usar, sem compilar.
+- [docs/COMMANDS.md](docs/COMMANDS.md): commands, permissions, signs and placeholders.
+- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): how the plugin is built and where each class lives (in Portuguese).
 
-## Requisitos
+## Download
 
-- Servidor Paper 26.3
-- Java 25 (no servidor e para compilar)
-- Opcionais: Vault com um plugin de economia, PlaceholderAPI 2.12.3 ou mais novo, CoreProtect, squaremap ou BlueMap,
-  Geyser com Floodgate
+**[Download TerraliX-1.6.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.0.jar)**, ready to use, with nothing to build.
 
-## Compilar
+## Requirements
 
-No Windows, use `gradlew.bat` no lugar de `./gradlew`.
+- A Paper 26.3 server
+- Java 25 (to run the server and to build)
+- Optional: Vault with an economy plugin, PlaceholderAPI 2.12.3 or newer, CoreProtect, squaremap or BlueMap,
+  Geyser with Floodgate
 
-```
-./gradlew build       # compila, testa e gera build/libs/TerraliX-1.6.0.jar
-./gradlew runServer   # baixa um Paper 26.3 e o inicia com o plugin, na pasta run/
-```
+## Install
 
-Na primeira vez, o `runServer` para e pede para aceitar o EULA em `run/eula.txt`.
+Copy the jar to the `plugins` folder and restart the server. Do not use `/reload`.
 
-## Instalar
+The plugin creates these in `plugins/TerraliX`:
 
-Copie o jar para a pasta `plugins` e reinicie o servidor. Não use `/reload`.
-
-O plugin cria em `plugins/TerraliX`:
-
-| Arquivo | Conteúdo |
+| File | What is in it |
 |---|---|
-| `config.yml` | O que cada parte do plugin faz, os limites, prazos e preços. Cada módulo pode ser desligado. |
-| `messages.yml` | Todos os textos mostrados aos jogadores |
-| `menus.yml` | Títulos, ícones, textos e posições dos menus |
-| `terralix.db` | Banco de dados |
-| `backups/` | Cópias do banco |
+| `config.yml` | What each part of the plugin does, limits, deadlines and prices. Every module can be turned off. |
+| `messages.yml` | All the text players see |
+| `menus.yml` | Titles, icons, text and positions of the menus |
+| `terralix.db` | The database |
+| `backups/` | Copies of the database |
 
-## Servidor em inglês
+## Switch to English
 
-No `config.yml`, troque `idioma: pt` por `idioma: en` e reinicie o servidor. Mensagens, menus, comentários do
-`config.yml`, avisos do console e nomes dos comandos passam para o inglês: `/terreno criar` vira `/claim create`. O que
-você tiver mudado nos textos continua como está.
+1. Start the server once with the plugin, so that it creates `config.yml`.
+2. In `plugins/TerraliX/config.yml`, change `idioma: pt` to `idioma: en`.
+3. Restart the server.
 
-As chaves dos arquivos, as permissões e os placeholders continuam em português, para a mesma configuração servir nos
-dois idiomas. Os comandos em português também continuam funcionando.
+Messages, menus, the comments in `config.yml`, console notices and command names switch to English: `/terreno criar`
+becomes `/claim create`. Any text you changed yourself stays as it is.
 
-## Criar um terreno
+The option names in the files, the permissions and the placeholders stay in Portuguese, so the same configuration works
+in both languages. The Portuguese commands also keep working.
 
-1. Use `/proteger` para receber a Pá de Proteção. Qualquer pá de ouro também serve.
-2. Clique com o botão direito em um canto. Ele vira um bloco de diamante brilhante.
-3. Clique com o botão direito no canto oposto. O terreno é criado na hora.
+## Create a claim
 
-Trocar de item no meio cancela a seleção. Para escolher o nome antes, use `/terreno criar Nome`.
+1. Use `/protect` to get the Protection Shovel. Any golden shovel works too.
+2. Right-click one corner. It turns into a glowing diamond block.
+3. Right-click the opposite corner. The claim is created right away.
 
-## Chamar amigos
+Switching items halfway cancels the selection. To choose the name first, use `/claim create Name`.
 
-Dentro do terreno, use `/trust Nome` para convidar alguém como Construtor. A pessoa precisa aceitar. Para
-outro cargo, use `/terreno membro adicionar Nome membro`. Para tirar, use `/untrust Nome`.
+## Invite friends
 
-Com `/terreno quem`, você vê todo mundo que tem acesso, por cargo. Passe o mouse em um cargo para ver o que ele pode.
+Inside the claim, use `/trust Name` to invite someone as a builder. They have to accept. For another role, use
+`/claim member add Name member`. To remove someone, use `/untrust Name`.
 
-## Escolher o que pode acontecer
+`/claim who` shows everyone who has access, by role. Hover over a role to see what it can do.
 
-Use `/terreno regras` e clique no que quiser mudar: PvP, monstros, animais, explosões, fogo, criaturas, plantas,
-folhas, gelo, fome, dano de queda, pérolas de visitantes e o mapa do navegador. A partir do nível Cidade,
-`/terreno voar` deixa quem faz parte do terreno voar nele.
+## Choose what can happen
 
-## Conseguir mais blocos
+Use `/claim rules` and click what you want to change: PvP, monsters, animals, explosions, fire, creatures, plants,
+leaves, ice, hunger, fall damage, visitors' ender pearls and the web map. From the City level up, `/claim fly` lets
+people who belong to the claim fly in it.
 
-Cada jogador tem um saldo de blocos para somar nos terrenos dele. `/terreno saldo` mostra de onde os blocos vieram e
-quantos sobram. Eles vêm de jogar, da loja (`/terreno comprar blocos`) ou da administração
-(`/terreno admin saldo Nome 1000`). Os números ficam na seção `saldo` do `config.yml`. Para não ter esse limite, use
+## Get more blocks
+
+Each player has a balance of blocks to spread over their claims. `/claim balance` shows where the blocks came from and
+how many are left. They come from playing, from the shop (`/claim buy blocks`) or from the staff
+(`/claim admin balance Name 1000`). The numbers are in the `saldo` section of `config.yml`. To remove this limit, use
 `modulos.saldo: false`.
 
-## Mostrar os terrenos no navegador
+## Show claims on a web map
 
-Instale o [squaremap](https://modrinth.com/plugin/squaremap) ou o [BlueMap](https://modrinth.com/plugin/bluemap) e
-reinicie. Os terrenos aparecem com a cor deles, e os que estão à venda ficam em uma camada separada, com o preço. A
-seção `mapa` do `config.yml` escolhe o que aparece, e cada dono pode esconder o seu com `/terreno regras mapa nao`.
-O Dynmap não funciona no Minecraft 26.3.
+Install [squaremap](https://modrinth.com/plugin/squaremap) or [BlueMap](https://modrinth.com/plugin/bluemap) and
+restart. Claims show up in their own color, and the ones for sale go on a separate layer, with the price. The `mapa`
+section of `config.yml` chooses what is shown, and each owner can hide their claim with `/claim rules map no`.
+Dynmap does not work on Minecraft 26.3.
 
-## Conversar e juntar dinheiro
+## Talk and save money together
 
-`/terreno chat` faz o que você escreve ir só para quem faz parte do terreno, até usar o comando de novo. Para uma
-mensagem só, use `/terreno chat Oi, gente`.
+`/claim chat` sends what you type only to people in the claim, until you use the command again. For a single message,
+use `/claim chat Hi, everyone`.
 
-`/terreno cofre` mostra o dinheiro que os membros guardaram juntos. Todos depositam com
-`/terreno cofre depositar 500`, e só o dono e os administradores do terreno retiram. O cargo que retira muda em
-`economia.cofre`, no `config.yml`.
+`/claim vault` shows the money the members saved together. Everyone can deposit with `/claim vault deposit 500`, and
+only the owner and the claim's administrators can withdraw. To change which role can withdraw, use `economia.cofre` in
+`config.yml`.
 
-## Trazer os terrenos do GriefPrevention
+## Bring claims from GriefPrevention
 
-1. Com o servidor ligado e a pasta `plugins/GriefPreventionData` no lugar, use
-   `/terreno admin importar griefprevention`. Ele mostra o que vem e o que fica de fora, sem mudar nada.
-2. Clique em Importar. O plugin faz um backup e traz os terrenos, as permissões de cada pessoa e os blocos.
-3. Desligue o servidor, tire o GriefPrevention da pasta `plugins` e ligue de novo.
+1. With the server running and the `plugins/GriefPreventionData` folder in place, use
+   `/claim admin import griefprevention`. It shows what comes over and what is left out, without changing anything.
+2. Click Import. The plugin makes a backup and brings the claims, each person's permissions and the blocks.
+3. Stop the server, take GriefPrevention out of the `plugins` folder and start it again.
 
-Dá para repetir: o que já veio não vem outra vez. Se o GriefPrevention guarda os dados em MySQL, a importação não serve.
+You can run it more than once: what already came over is not brought again. If GriefPrevention keeps its data in MySQL,
+the import does not work.
 
-## Jogadores de celular e console
+## Mobile and console players
 
-Com o [Geyser](https://geysermc.org) e o Floodgate instalados, quem joga pelo Bedrock usa o TerraliX sem configurar
-nada. O plugin mostra os comandos por extenso no chat e troca os cliques especiais dos menus por perguntas.
+With [Geyser](https://geysermc.org) and Floodgate installed, Bedrock players can use TerraliX with no extra setup. The
+plugin writes the commands out in chat and replaces the special clicks in the menus with questions.
 
-## Separar uma parte do terreno
+## Split off part of a claim
 
-1. Dentro do terreno, use `/terreno sub criar Loja` e clique com a pá em dois cantos.
-2. Entre no subterreno e use `/terreno sub restrito sim`. Só você e os administradores continuam com acesso.
-3. Libere quem vai usar com `/terreno sub autorizar Nome`.
+1. Inside the claim, use `/claim sub create Shop` and click two corners with the shovel.
+2. Go into the subclaim and use `/claim sub restricted yes`. Only you and the administrators keep access.
+3. Let in whoever will use it with `/claim sub allow Name`.
 
-Para andares, limite a altura do primeiro com `/terreno sub altura base 70` antes de criar o de cima.
+To make floors, limit the height of the first one with `/claim sub height bottom 70` before creating the one above.
 
-## Alugar uma parte do terreno
+## Rent out part of a claim
 
-1. Crie um subterreno e deixe vazios os baús que houver nele.
-2. Se quiser, escolha o que o inquilino pode fazer com `/terreno aluguel permissao animais nao`, e escreva regras
-   com `/terreno aluguel regras Sem barulho`.
-3. Use `/terreno aluguel oferecer 500 semanal` para oferecer a todos, ou `/terreno aluguel propor Nome 500 semanal`
-   para uma pessoa só. Depois do prazo dá para dizer quantas cobranças o contrato tem e a caução:
-   `/terreno aluguel oferecer 500 semanal 4 1000`.
+1. Create a subclaim and empty any chests in it.
+2. If you like, choose what the tenant can do with `/claim rent permission animals no`, and write rules with
+   `/claim rent rules No loud noise`.
+3. Use `/claim rent offer 500 weekly` to offer it to everyone, or `/claim rent propose Name 500 weekly` for one person
+   only. After the period you can add how many charges the contract has and the deposit:
+   `/claim rent offer 500 weekly 4 1000`.
 
-O plugin cobra sozinho em cada vencimento. Enquanto houver contrato, nem o dono nem os administradores do terreno
-constroem, quebram ou abrem baús ali. O [docs/COMANDOS.md](docs/COMANDOS.md#aluguel) explica o contrato inteiro.
+The plugin charges the rent by itself on every due date. While there is a contract, neither the owner nor the claim's
+administrators can build, break or open chests there. [docs/COMMANDS.md](docs/COMMANDS.md#economy-and-rent) lists the
+commands, and [docs/COMANDOS.md](docs/COMANDOS.md#aluguel) explains the whole contract (in Portuguese).
 
-## Vender um terreno
+## Sell a claim
 
-1. Dentro do terreno, use `/terreno imobiliaria vender 5000`. Ele fica à venda na hora.
-2. Complete o anúncio com `titulo`, `descricao` e `categoria`, e marque de onde se vê melhor com
-   `/terreno imobiliaria ponto`.
-3. Para vender a quem der mais, use `/terreno imobiliaria leilao criar 1000 1d`. Para receber em partes, use
-   `/terreno imobiliaria parcelar 30 4 7`: 30% de entrada e 4 parcelas, uma a cada 7 dias.
+1. Inside the claim, use `/claim market sell 5000`. It goes up for sale right away.
+2. Complete the listing with `/claim market title`, `/claim market description` and `/claim market category`, and mark
+   the best view with `/claim market viewpoint`.
+3. To sell to the highest bidder, use `/claim market auction create 1000 1d`. To be paid in installments, use
+   `/claim market financing 30 4 7`: 30% down and 4 installments, one every 7 days.
 
-Quem compra recebe o terreno e as construções. O dono antigo e os membros perdem o acesso, então tire suas coisas dos
-baús antes. O [docs/COMANDOS.md](docs/COMANDOS.md#imobiliária) explica propostas, leilões e parcelas. Para
-desligar tudo, use `modulos.imobiliaria: false` no `config.yml`.
+The buyer gets the claim and the buildings. The former owner and the members lose access, so take your things out of the
+chests first. [docs/COMMANDS.md](docs/COMMANDS.md#real-estate-commands) lists the commands, and
+[docs/COMANDOS.md](docs/COMANDOS.md#imobiliária) explains offers, auctions and installments (in Portuguese). To turn it
+all off, use `modulos.imobiliaria: false` in `config.yml`.
 
-## Usar os menus
+## Use the menus
 
-`/terreno` abre o menu principal. Dele se chega aos terrenos, membros, permissões, homes, teleportes, visitas,
-aluguéis, imobiliária, correio e configurações. A administração aparece só para quem tem a permissão.
+`/claim` opens the main menu. From there you can reach claims, members, permissions, homes, teleports, visits, rentals,
+real estate, mail and settings. The administration menu only shows up for people who have the permission.
 
-## Atualizar
+## Update
 
-Troque o jar e reinicie. Se `config.yml`, `messages.yml` ou `menus.yml` forem de uma versão antiga, o plugin os
-atualiza, mantém o que você mudou e guarda o arquivo anterior ao lado, com `-antigo-` no nome.
+Replace the jar and restart. If `config.yml`, `messages.yml` or `menus.yml` come from an older version, the plugin
+updates them, keeps what you changed and saves the previous file next to the new one, with `-antigo-` in its name.
 
-## Restaurar um backup
+## Restore a backup
 
-1. Pare o servidor.
-2. Mova `terralix.db`, `terralix.db-wal` e `terralix.db-shm` para outra pasta. Os dois últimos
-   podem não existir.
-3. Copie o arquivo escolhido de `backups/` para `terralix.db`.
-4. Inicie o servidor.
+1. Stop the server.
+2. Move `terralix.db`, `terralix.db-wal` and `terralix.db-shm` to another folder. The last two may not exist.
+3. Copy the file you chose from `backups/` to `terralix.db`.
+4. Start the server.
+
+## Build
+
+On Windows, use `gradlew.bat` instead of `./gradlew`.
+
+```
+./gradlew build       # builds, tests and creates build/libs/TerraliX-1.6.0.jar
+./gradlew runServer   # downloads Paper 26.3 and starts it with the plugin, in the run/ folder
+```
+
+The first time, `runServer` stops and asks you to accept the EULA in `run/eula.txt`.
