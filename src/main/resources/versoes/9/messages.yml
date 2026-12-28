@@ -1,0 +1,1893 @@
+# TerraliX - mensagens
+# Formato MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# <prefixo> pode ser usado em qualquer mensagem. Os outros marcadores disponíveis
+# estão indicados acima de cada mensagem.
+# Se você apagar uma mensagem, o plugin usa o texto original.
+
+# Não altere: o plugin usa este número para reconhecer o formato do arquivo.
+versao-mensagens: 9
+
+prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
+
+so-jogadores: "<red>Só jogadores podem usar este comando."
+erro-ao-gravar: "<red>Não foi possível salvar. Tente de novo e, se continuar, avise a administração."
+# <comando>
+uso: "<gray>Use <#00bfff><comando>"
+# <jogador>
+jogador-desconhecido: "<red>Ninguém chamado <white><jogador></white> entrou neste servidor."
+# <jogador>
+jogador-fora: "<red><white><jogador></white> não está no servidor."
+modulo-desativado: "<red>Esta parte do plugin está desativada neste servidor."
+carregando: "<yellow>Seus dados ainda estão sendo lidos. Tente de novo em um instante."
+nada-a-confirmar: "<red>Não há nada para confirmar, ou o prazo acabou. Repita o comando."
+
+# Aparece no fim das listas com mais de uma página.
+paginas:
+  # <pagina> <paginas> <anterior> <proxima>
+  linha: "<#00fb9a>Página <white><pagina></white>/<paginas> <anterior><proxima>"
+  anterior: "<white>◄ anterior "
+  proxima: "<white>próxima ► "
+
+ajuda:
+  titulo: "<#00fb9a>▼ Comandos disponíveis:"
+  # <comando> <descricao>
+  linha: "<#00bfff><comando></#00bfff> <dark_gray>-</dark_gray> <gray><descricao>"
+  descricao:
+    ajuda: "mostra esta lista"
+    proteger: "entrega a Pá de Proteção"
+    criar: "escolhe o nome do próximo terreno"
+    cancelar: "cancela a seleção"
+    deletar: "exclui o terreno em que você está"
+    info: "mostra os dados do terreno em que você está"
+    listar: "lista os seus terrenos"
+    saldo: "mostra seus blocos: de onde vieram e quantos sobram"
+    tutorial: "mostra os primeiros passos de um terreno"
+    mapa: "mostra os limites dos terrenos próximos"
+    nome: "muda o nome do terreno"
+    descricao: "muda a descrição; sem texto, remove"
+    expandir: "aumenta o terreno para onde você olha, ou na direção escolhida"
+    reduzir: "diminui o terreno"
+    evoluir: "sobe o nível do terreno"
+    transferir: "passa o terreno para outro jogador"
+    abandonar: "deixa o terreno e libera a área"
+    regras: "escolhe o que pode acontecer no terreno, como PvP e monstros"
+    voar: "liga ou desliga o voo nos seus terrenos"
+    quem: "mostra quem pode mexer onde você está"
+    chat: "conversa só com quem faz parte do terreno; sem texto, liga ou desliga"
+    cofre: "mostra o dinheiro que os membros guardam juntos"
+    cofre-depositar: "põe dinheiro no cofre do terreno"
+    cofre-retirar: "tira dinheiro do cofre do terreno"
+    trust: "convida um jogador como construtor"
+    untrust: "tira um jogador do terreno"
+    membro-listar: "mostra quem faz parte do terreno"
+    membro-adicionar: "convida um jogador"
+    membro-remover: "tira um jogador do terreno"
+    membro-promover: "sobe o cargo de um membro"
+    membro-rebaixar: "desce o cargo de um membro"
+    membro-cargo: "escolhe o cargo de um membro"
+    membro-cancelar: "cancela um convite sem resposta"
+    membro-convites: "mostra os últimos convites do terreno"
+    convites: "mostra os convites que você recebeu"
+    sair: "deixa de fazer parte do terreno em que você está"
+    permissao: "mostra o que cada um pode fazer no terreno"
+    permissao-cargo: "muda o que um cargo pode fazer"
+    permissao-jogador: "muda o que um jogador pode fazer"
+    sub-criar: "cria um subterreno com dois cliques da ferramenta"
+    sub-listar: "lista os subterrenos do terreno"
+    sub-info: "mostra os dados do subterreno em que você está"
+    sub-nome: "muda o nome do subterreno"
+    sub-altura: "muda a altura do subterreno"
+    sub-restrito: "limita o subterreno a quem for autorizado"
+    sub-autorizar: "libera tudo no subterreno para um jogador"
+    sub-desautorizar: "tira as permissões dadas a um jogador no subterreno"
+    sub-permissao: "mostra e muda as permissões só do subterreno"
+    sub-deletar: "exclui o subterreno"
+    loja: "mostra o que dá para comprar"
+    comprar: "aumenta um limite do terreno, ou quantos você pode ter"
+    aluguel: "mostra o que você aluga"
+    aluguel-listar: "lista os subterrenos para alugar"
+    aluguel-alugar: "aluga o subterreno em que você está"
+    aluguel-aceitar: "responde à proposta que um dono fez a você"
+    aluguel-contrato: "mostra o contrato do lugar, ou as condições para alugar"
+    aluguel-pagar: "paga a cobrança atrasada ou adianta a próxima"
+    aluguel-automatico: "escolhe se o contrato continua sozinho no fim"
+    aluguel-cancelar: "termina um contrato antes da hora"
+    aluguel-autorizar: "divide o lugar que você aluga com alguém, para sempre ou por um tempo como 2h"
+    aluguel-desautorizar: "tira o acesso de alguém ao lugar que você aluga"
+    aluguel-entregar: "avisa que você já retirou suas coisas, antes do prazo"
+    aluguel-buscar: "entrega o que está no seu guarda-volumes"
+    aluguel-oferecer: "põe o subterreno para alugar, com cobrança diario, semanal, quinzenal, mensal ou como 12h"
+    aluguel-propor: "faz uma proposta de aluguel só para um jogador"
+    aluguel-permissao: "escolhe o que o inquilino pode fazer"
+    aluguel-dividir: "escolhe se o inquilino pode autorizar outras pessoas"
+    aluguel-regras: "escreve as regras mostradas antes de alugar"
+    aluguel-retirar: "tira o subterreno do aluguel"
+    aluguel-pagamentos: "mostra os últimos pagamentos"
+    imobiliaria: "resume o mercado e o que você tem nele"
+    imobiliaria-listar: "lista os terrenos à venda"
+    imobiliaria-buscar: "procura por preço, tamanho, categoria e outros filtros"
+    imobiliaria-ver: "mostra um anúncio"
+    imobiliaria-visitar: "leva você para conhecer o terreno por um tempo"
+    imobiliaria-voltar: "termina a visita guiada"
+    imobiliaria-comprar: "compra um terreno à vista ou em parcelas"
+    imobiliaria-favoritar: "guarda ou tira um anúncio dos favoritos"
+    imobiliaria-favoritos: "lista os seus anúncios favoritos"
+    imobiliaria-vender: "põe o terreno em que você está à venda ou muda o preço"
+    imobiliaria-texto: "muda o que o anúncio diz; com limpar, remove"
+    imobiliaria-categoria: "muda a categoria do anúncio"
+    imobiliaria-negociar: "aceita ou não propostas de outro valor"
+    imobiliaria-parcelar: "vende também em parcelas; com nao, só à vista"
+    imobiliaria-ponto: "marca de onde os visitantes veem o terreno"
+    imobiliaria-destacar: "paga para o anúncio aparecer antes dos outros"
+    imobiliaria-retirar: "tira o terreno da imobiliária"
+    imobiliaria-anuncios: "lista os seus anúncios"
+    imobiliaria-alugar: "põe o terreno inteiro para alugar"
+    imobiliaria-proposta: "oferece outro valor por um terreno"
+    imobiliaria-propostas: "mostra as propostas em aberto"
+    imobiliaria-responder: "responde a uma proposta ou desiste dela"
+    imobiliaria-contraproposta: "responde com outro valor"
+    imobiliaria-leiloes: "lista os leilões"
+    imobiliaria-leilao-criar: "leiloa o terreno em que você está"
+    imobiliaria-leilao-cancelar: "cancela um leilão que ainda não tem lances"
+    imobiliaria-lance: "dá um lance, que o plugin aumenta sozinho até o máximo"
+    imobiliaria-lances: "mostra os últimos lances"
+    imobiliaria-parcelas: "mostra as parcelas a pagar e a receber"
+    imobiliaria-pagar: "adianta uma parcela ou paga todas"
+    imobiliaria-historico: "lista o que você comprou e vendeu"
+    imobiliaria-contrato: "abre o contrato de uma venda ou entrega uma cópia"
+    imobiliaria-avaliacao: "estima quanto o terreno vale"
+    imobiliaria-valorizacao: "mostra por quanto o terreno já foi vendido"
+    imobiliaria-mercado: "mostra quanto se vendeu nos últimos 30 dias"
+    imobiliaria-impostos: "mostra ou paga o imposto dos terrenos"
+    imobiliaria-servidor: "vende um terreno seu em nome do servidor"
+    imobiliaria-remover: "tira qualquer anúncio, inclusive um leilão"
+    visitar: "vai até um terreno"
+    central: "procura terrenos para visitar"
+    favoritos: "lista seus terrenos favoritos"
+    favorito: "muda a lista de favoritos"
+    avaliar: "dá uma nota ao terreno em que você está"
+    avaliacoes: "mostra as notas do terreno"
+    acesso: "escolhe quem pode visitar o terreno"
+    categoria: "diz do que o terreno é"
+    boasvindas: "muda o que os visitantes leem ao entrar; sem texto, remove"
+    entrada: "faz os visitantes chegarem onde você está"
+    bloquear: "impede ou libera a entrada de alguém"
+    convidado: "deixa alguém visitar um terreno fechado"
+    visitantes: "mostra o livro de visitantes"
+    logs: "mostra quem mexeu no terreno"
+    estatisticas: "mostra os números do terreno"
+    explorar: "desenha um mapa dos terrenos em volta"
+    cor: "muda a cor dos limites do terreno"
+    portal-criar: "cria um portal para outro terreno onde você está"
+    portal-listar: "lista os portais do terreno"
+    portal-remover: "tira o portal em que você está"
+    anunciar: "divulga o terreno para todo o servidor"
+    reputacao: "mostra a reputação de alguém"
+    conquistas: "mostra as conquistas de alguém"
+    preferencias: "liga e desliga avisos"
+    correio: "mostra suas mensagens"
+    correio-enviar: "manda uma mensagem, mesmo para quem está fora"
+    correio-limpar: "apaga todas as suas mensagens"
+    tpa: "pede para ir até um jogador"
+    tpahere: "pede para um jogador vir até você"
+    tpaccept: "aceita um pedido de teleporte"
+    tpdeny: "recusa um pedido de teleporte"
+    tpcancel: "desiste de um pedido ou de um teleporte"
+    tpblock: "bloqueia ou desbloqueia um jogador"
+    tptoggle: "liga ou desliga os pedidos de teleporte"
+    back: "volta para onde você estava ou morreu"
+    sethome: "cria uma home aqui"
+    home: "vai até uma home sua ou de um amigo"
+    homes: "lista suas homes"
+    delhome: "exclui uma home"
+    renamehome: "muda o nome de uma home"
+    homes-principal: "escolhe a home principal"
+    homes-descricao: "muda a descrição de uma home"
+    homes-compartilhar: "deixa um amigo usar uma home sua"
+    homes-amigos: "lista as homes compartilhadas com você"
+    homes-historico: "mostra quem usou suas homes"
+    warp: "lista os warps ou vai até um deles"
+    warpadmin: "cria e muda warps"
+    admin-listar: "lista todos os terrenos"
+    admin-visualizar: "mostra os terrenos de um jogador"
+    admin-ir: "leva você até um terreno"
+    admin-permissoes: "mostra o que um jogador pode fazer onde você está"
+    admin-sobreposicoes: "procura terrenos sobrepostos"
+    admin-estatisticas: "mostra os números do servidor"
+    admin-historico: "mostra o que foi feito nos terrenos"
+    admin-deletar: "tira um terreno do dono; dá para restaurar"
+    admin-transferir: "passa um terreno para outro jogador"
+    admin-expandir: "aumenta um terreno para todos os lados"
+    admin-forcarentrada: "leva um jogador para dentro de um terreno"
+    admin-mundos: "lista e reassocia mundos dos terrenos"
+    admin-inativos: "lista os terrenos parados"
+    admin-inativo: "libera ou mantém um terreno parado"
+    admin-rollback: "mostra o que seria desfeito, com os filtros de /terreno logs"
+    admin-rollback-confirmar: "desfaz, desiste ou refaz o último rollback"
+    admin-importar: "traz os terrenos do GriefPrevention, depois de mostrar o que vai mudar"
+    admin-saldo: "mostra o saldo de blocos de um jogador, ou dá e tira blocos"
+    admin-reputacao: "dá ou tira reputação"
+    bypass: "liga ou desliga o acesso a todos os terrenos"
+    status: "mostra o estado do plugin"
+    reload: "recarrega config.yml e messages.yml"
+    backup: "cria um backup do banco de dados"
+    abandonados: "lista os terrenos abandonados"
+    restaurar: "devolve um terreno abandonado ao dono"
+
+# Nomes dos cargos nas mensagens. Nos comandos, use sempre os nomes originais em minúsculas.
+cargo:
+  dono: "<gold>Dono</gold>"
+  administrador: "<red>Administrador</red>"
+  moderador: "<#00bfff>Moderador</#00bfff>"
+  construtor: "<yellow>Construtor</yellow>"
+  membro: "<#00fb9a>Membro</#00fb9a>"
+  visitante: "<gray>Visitante</gray>"
+
+# O item que /proteger entrega.
+ferramenta:
+  nome: "<gradient:#d600d6:#ffe94d>Pá de Proteção"
+  descricao: "<gray>Clique com o botão direito em dois cantos."
+  entregue: "<#00fb9a>Você recebeu a Pá de Proteção."
+  ja-tem: "<gray>Você já tem uma Pá de Proteção."
+  sem-espaco: "<red>Seu inventário está cheio."
+  aguarde: "<red>Espere um minuto para pedir outra Pá de Proteção."
+
+selecao:
+  # <x> <z>
+  primeiro-canto: "<#00fb9a>Primeiro canto do terreno definido. <gray>Clique com o botão direito para definir o segundo canto."
+  outro-canto: "<gray>O primeiro canto continua marcado. Clique em outro lugar para o segundo."
+  # <preco>
+  preco: "<gray>Cada bloco quadrado custa <white><preco></white>."
+  # <terreno>
+  ocupado: "<red>Este lugar já faz parte do terreno <white><terreno></white>."
+  cancelada: "<#00fb9a>Seleção de área para o terreno cancelada."
+  nenhuma: "<gray>Você não tem nada selecionado."
+
+terreno:
+  desativado: "<red>Os terrenos estão desativados neste servidor."
+  fora: "<red>Você não está dentro de um terreno."
+  nao-e-seu: "<red>Este terreno não é seu."
+  cargo-insuficiente: "<red>Seu cargo neste terreno não permite isso."
+  salvando: "<yellow>A alteração anterior deste terreno ainda está sendo salva. Tente de novo."
+  comprometido: "<red>Este terreno está em leilão ou tem parcelas a pagar. Espere isso acabar."
+  # Todas aceitam <largura> <comprimento> <blocos>, os tamanhos da área marcada.
+  problema:
+    mundo: "Não é permitido criar terrenos neste mundo."
+    # <lado>
+    estreito: "A área tem <largura>×<comprimento> blocos, e cada lado precisa ter pelo menos <lado>."
+    # <maximo>
+    grande: "A área tem <blocos> blocos (<largura>×<comprimento>), e o limite é <maximo>."
+    # <quantidade>
+    quantidade: "Você já tem o máximo de <quantidade> terrenos."
+    # <saldo>
+    saldo: "Seus terrenos passariam do seu saldo de <saldo> blocos. Veja o /terreno saldo."
+    sobreposicao: "A área invade outro terreno."
+    subterreno: "Um subterreno ficaria de fora. Exclua o subterreno antes."
+    comprometido: "Este terreno está em leilão ou tem parcelas a pagar."
+    nome: "O dono já tem um terreno com este nome."
+  criar:
+    como: "<gray>Com a Pá de Proteção na mão, clique com o botão direito em dois cantos opostos. Se não tiver uma, use <click:run_command:'/proteger'><#00bfff>/proteger</#00bfff></click>."
+    # <terreno>
+    nome-escolhido: "<#00fb9a>Seu próximo terreno vai se chamar <white><terreno></white>."
+    # <motivo>
+    recusado: "<red><motivo>"
+    # <terreno> <blocos>
+    sucesso: "<#00fb9a>Você reivindicou <white><terreno></white> com sucesso usando ■ <blocos> blocos.<newline><gray>Dentro dele, use <click:suggest_command:'/terreno nome '><#00bfff>/terreno nome</#00bfff></click> para mudar o nome e <click:suggest_command:'/trust '><#00bfff>/trust</#00bfff></click> para convidar alguém."
+  deletar:
+    # <terreno>
+    confirmar: "<yellow>Excluir <white><terreno></white>? Isso não pode ser desfeito. <click:run_command:'/terreno deletar confirmar'><red><u>[Confirmar]</u></red></click>"
+    nada-a-confirmar: "<red>Não há exclusão para confirmar. Use /terreno deletar dentro do terreno."
+    # <terreno>
+    sucesso: "<#00fb9a>Terreno <white><terreno></white> excluído."
+  info:
+    # <terreno> <id>
+    titulo: "<#00fb9a>▼ Terreno <white><terreno></white> <dark_gray>#<id>"
+    # <descricao>
+    descricao: "<gray><italic><descricao>"
+    # <dono>
+    dono: "<gray>Dono: <white><dono>"
+    # <largura> <comprimento> <blocos> <x1> <z1> <x2> <z2>
+    area: "<gray>Área: <#00fb9a>■ <blocos> (<largura>×<comprimento>)</#00fb9a>, de <x1>, <z1> até <x2>, <z2>"
+    # <nivel> <area>
+    nivel: "<gray>Nível: <white><nivel></white>, até <area> blocos"
+    # <membros> <maximo-membros> <subterrenos> <maximo-subterrenos>
+    pessoas: "<gray>Membros: <white><membros></white> de <maximo-membros>. Subterrenos: <white><subterrenos></white> de <maximo-subterrenos>"
+    # <cargo>
+    seu-cargo: "<gray>Seu cargo aqui: <cargo>"
+    # <data>
+    criado: "<gray>Criado em <white><data>"
+  listar:
+    vazio: "<gray>Você ainda não tem terrenos."
+    # <jogador> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Lista dos terrenos de <jogador> (<quantidade> de <maximo>):"
+    # Só aparece com o módulo saldo ligado. <usados> <saldo>
+    saldo: "<gray>Blocos usados: <white><usados></white> de <saldo> <click:run_command:'/terreno saldo'><#00bfff><u>[Extrato]</u></#00bfff></click>"
+    # <opcoes>
+    ordem: "<white> (<opcoes>)"
+    # <opcao>
+    ordem-atual: "<#00fb9a><u><opcao></u>"
+    ordem-outra: "<white><hover:show_text:'Clique para ordenar assim'><opcao></hover>"
+    por:
+      mundo: "mundo"
+      tamanho: "tamanho"
+      subterrenos: "subterrenos"
+      nome: "nome"
+    # <mundo> <terreno> <x> <z> <blocos> <largura> <comprimento> <subterrenos> <membros>
+    linha: "<#00bfff><hover:show_text:'O mundo, o nome e o centro do terreno'>○ <mundo>/<terreno> (<x>, <z>)</hover></#00bfff>  <#00fb9a><hover:show_text:'Blocos usados'>■ <blocos> (<largura>×<comprimento>)</hover>  <hover:show_text:'Subterrenos'>◇ <subterrenos></hover>  <hover:show_text:'Membros'>☻ <membros></hover>"
+    # <pagina> <paginas> <anterior> <proxima> <numeros>
+    paginas: "<#00fb9a>Página <white><pagina></white>/<paginas> <anterior><proxima><white>(<numeros>)"
+    anterior: "<white>◄ "
+    proxima: "<white>► "
+    # <opcao>
+    pagina-atual: "<#00fb9a><opcao>"
+    pagina-outra: "<white><opcao>"
+  mapa:
+    # <distancia>
+    vazio: "<gray>Não há terrenos a até <distancia> blocos."
+    # <quantidade>
+    mostrando: "<#00fb9a>Mostrando <quantidade> terreno(s): <gray><yellow>amarelo</yellow> é seu, <green>verde</green> é onde você participa, <red>vermelho</red> é de outra pessoa."
+  nome:
+    # <terreno>
+    sucesso: "<#00fb9a>O terreno agora se chama <white><terreno></white>."
+    invalido: "<red>Use até 32 caracteres: letras, números, espaço, hífen, apóstrofo e sublinhado."
+    # <terreno>
+    repetido: "<red>Você já tem um terreno chamado <terreno>."
+  descricao:
+    sucesso: "<#00fb9a>Descrição atualizada."
+    removida: "<#00fb9a>Descrição removida."
+    # <maximo>
+    longa: "<red>A descrição pode ter até <maximo> caracteres."
+  tamanho:
+    # <motivo>
+    recusado: "<red><motivo>"
+    sumiria: "<red>O terreno não tem esse tanto de blocos para tirar."
+    # <direcoes>
+    direcao: "<red>Direções: <direcoes>."
+    # <terreno> <blocos> <largura> <comprimento>
+    expandido: "<#00fb9a><white><terreno></white> agora tem ■ <blocos> blocos (<largura>×<comprimento>)."
+    reduzido: "<#00fb9a><white><terreno></white> agora tem ■ <blocos> blocos (<largura>×<comprimento>). O que ficou de fora não está mais protegido."
+  nivel:
+    # <nivel>
+    maximo: "<gray>Este terreno já está no nível mais alto: <white><nivel></white>."
+    # <nivel> <proximo> <area> <membros> <subterrenos>
+    proximo: "<#00fb9a>De <white><nivel></white> para <white><proximo></white>: <gray>até <area> blocos, <membros> membros e <subterrenos> subterrenos."
+    # <dias>
+    falta-tempo: "<red>O terreno precisa existir por mais <dias> dia(s)."
+    # <experiencia> <atual>
+    falta-experiencia: "<red>Você precisa de <experiencia> níveis de experiência e tem <atual>."
+    # <proximo> <experiencia>
+    confirmar: "<yellow>Evoluir gasta <white><experiencia></white> níveis da sua experiência. <click:run_command:'/terreno evoluir confirmar'><#00fb9a><u>[Evoluir]</u></#00fb9a></click>"
+    # <proximo> <experiencia> <preco>
+    confirmar-pago: "<yellow>Evoluir custa <white><preco></white> e gasta <white><experiencia></white> níveis da sua experiência. <click:run_command:'/terreno evoluir confirmar'><#00fb9a><u>[Evoluir]</u></#00fb9a></click>"
+    # <nivel>
+    recurso: "<red>Isto é liberado no nível <white><nivel></white>. <gray>Use <#00bfff>/terreno evoluir</#00bfff>."
+    # <terreno> <nivel>
+    sucesso: "<#00fb9a><white><terreno></white> agora é <white><nivel></white>! <gray>Use <#00bfff>/terreno expandir</#00bfff> para crescer."
+  transferir:
+    # <jogador>
+    offline: "<red><white><jogador></white> precisa estar no servidor para receber o terreno."
+    ja-e-dono: "<red><white><jogador></white> já é dono deste terreno."
+    # <terreno> <jogador>
+    confirmar: "<yellow>Passar <white><terreno></white> para <white><jogador></white>? Você perde o acesso a ele. <click:run_command:'/terreno transferir confirmar'><red><u>[Confirmar]</u></red></click>"
+    # <jogador>
+    aguardando: "<gray>Esperando <white><jogador></white> aceitar."
+    # <jogador> <terreno> <blocos>
+    oferta: "<#00fb9a><white><jogador></white> quer passar o terreno <white><terreno></white> (■ <blocos> blocos) para você. <click:run_command:'/terreno transferencia aceitar'><u>[Aceitar]</u></click> <click:run_command:'/terreno transferencia recusar'><red><u>[Recusar]</u></red></click>"
+    sem-oferta: "<red>Ninguém está passando um terreno para você, ou o prazo acabou."
+    # <terreno>
+    recebido: "<#00fb9a>O terreno <white><terreno></white> agora é seu."
+    # <terreno> <jogador>
+    sucesso: "<#00fb9a>O terreno <white><terreno></white> agora é de <white><jogador></white>."
+    recusou: "<gray>Você recusou o terreno."
+    # <jogador>
+    foi-recusado: "<red><white><jogador></white> recusou o terreno."
+    # Todas aceitam <jogador> <terreno>.
+    problema:
+      quantidade: "<red><jogador> já tem o máximo de terrenos."
+      saldo: "<red><jogador> não tem saldo de blocos para este terreno."
+      nome: "<red><jogador> já tem um terreno chamado <terreno>. Mude o nome antes."
+      comprometido: "<red><terreno> está em leilão ou tem parcelas a pagar."
+  abandonar:
+    # <terreno> <dias>
+    confirmar: "<yellow>Abandonar <white><terreno></white>? A área fica livre para qualquer um. Por <dias> dias, só a administração pode trazer o terreno de volta. <click:run_command:'/terreno abandonar confirmar'><red><u>[Confirmar]</u></red></click>"
+    # <terreno>
+    sucesso: "<#00fb9a>Você abandonou <white><terreno></white>."
+
+membro:
+  desativado: "<red>Os membros estão desativados neste servidor."
+  # <cargos>
+  cargo-desconhecido: "<red>Cargos: <cargos>."
+  # <cargo>
+  cargo-alto: "<red>Você não pode mexer no cargo <cargo>."
+  # <jogador>
+  nao-participa: "<red><white><jogador></white> não faz parte deste terreno."
+  e-o-dono: "<red><white><jogador></white> é o dono do terreno."
+  # <jogador> <cargo>
+  no-topo: "<red><white><jogador></white> já tem o cargo mais alto."
+  no-fundo: "<red><white><jogador></white> já tem o cargo mais baixo. Para tirar do terreno, use /terreno membro remover."
+  # <jogador> <cargo>
+  cargo-mudou: "<#00fb9a><white><jogador></white> agora é <cargo>."
+  # <terreno> <cargo>
+  voce-mudou: "<#00fb9a>Você agora é <cargo> no terreno <white><terreno></white>."
+  # <jogador> <terreno>
+  removido: "<#00fb9a><white><jogador></white> não faz mais parte de <white><terreno></white>."
+  saiu: "<gray><white><jogador></white> saiu do terreno <white><terreno></white>."
+  # <terreno>
+  voce-saiu: "<gray>Você não faz mais parte do terreno <white><terreno></white>."
+  sair:
+    dono: "<red>Você é o dono. Use /terreno transferir ou /terreno abandonar."
+    nao-participa: "<red>Você não faz parte deste terreno."
+    # <terreno>
+    confirmar: "<yellow>Sair de <white><terreno></white>? Para voltar, você precisa de outro convite. <click:run_command:'/terreno sair confirmar'><red><u>[Sair]</u></red></click>"
+  listar:
+    # <terreno> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Membros de <white><terreno></white> (<quantidade> de <maximo>):"
+    # <jogador> <cargo>
+    linha: "<white> ☻ <jogador> <dark_gray>-</dark_gray> <cargo>"
+    convidado: "<gray> ☻ <jogador> <dark_gray>-</dark_gray> <cargo> <dark_gray>(convite sem resposta)"
+
+convite:
+  # <terreno> <jogador> <cargo> <horas> <aceitar> <recusar>
+  recebido: "<#00fb9a><white><jogador></white> convidou você para o terreno <white><terreno></white> como <cargo>. <gray>Vale por <horas> h.</gray> <aceitar> <recusar>"
+  botao-aceitar: "<#00fb9a><u>[Aceitar]</u>"
+  botao-recusar: "<red><u>[Recusar]</u>"
+  nenhum: "<gray>Você não tem convites."
+  inexistente: "<red>Esse convite não existe mais."
+  # <jogador> <cargo>
+  enviado: "<#00fb9a>Convite enviado para <white><jogador></white> como <cargo>."
+  offline: "<gray>A pessoa não está no servidor e vai ver o convite quando entrar."
+  # <jogador>
+  nao-enviado: "<red>Não há convite sem resposta para <white><jogador></white>."
+  cancelado: "<#00fb9a>O convite de <white><jogador></white> foi cancelado."
+  # <terreno> <cargo>
+  aceito: "<#00fb9a>Você agora é <cargo> no terreno <white><terreno></white>."
+  # <terreno>
+  recusado: "<gray>Você recusou o convite para <white><terreno></white>."
+  sem-vaga: "<red><white><terreno></white> já está com o máximo de membros."
+  foi-cancelado: "<gray>O convite para o terreno <white><terreno></white> foi cancelado."
+  expirou: "<gray>O convite para o terreno <white><terreno></white> expirou."
+  # <jogador> <terreno>
+  foi-aceito: "<#00fb9a><white><jogador></white> entrou no terreno <white><terreno></white>."
+  foi-recusado: "<gray><white><jogador></white> recusou o convite para <white><terreno></white>."
+  expirou-enviado: "<gray>O convite de <white><jogador></white> para <white><terreno></white> expirou sem resposta."
+  # <jogador>
+  problema:
+    ja-participa: "<red><white><jogador></white> já faz parte deste terreno."
+    ja-convidado: "<red><white><jogador></white> já tem um convite sem resposta."
+    muitos: "<red>Este terreno tem convites demais sem resposta. Cancele um com /terreno membro cancelar."
+    lotado: "<red>Não há mais vagas de membro, contando os convites sem resposta. Subir o nível do terreno abre mais vagas."
+  historico:
+    vazio: "<gray>Este terreno nunca enviou convites."
+    # <terreno>
+    titulo: "<#00fb9a>▼ Últimos convites de <white><terreno></white>:"
+    # <data> <jogador> <cargo> <autor> <estado>
+    linha: "<gray><data> <white><jogador></white> como <cargo>, por <autor>: <estado>"
+  estado:
+    pendente: "<yellow>sem resposta"
+    aceito: "<#00fb9a>aceito"
+    recusado: "<red>recusado"
+    cancelado: "<gray>cancelado"
+    expirado: "<gray>expirado"
+
+permissao:
+  # <lugar>
+  titulo: "<#00fb9a>▼ Permissões em <white><lugar></white>:"
+  # <alvo> <permissoes>
+  linha: "<white><alvo></white><dark_gray>:</dark_gray> <permissoes>"
+  # <permissao>
+  permitida: "<#00fb9a>✔<permissao></#00fb9a>"
+  negada: "<dark_gray>✘<permissao></dark_gray>"
+  # <permissoes>
+  desconhecida: "<red>Permissões: <permissoes>."
+  valor-desconhecido: "<red>Use permitir, negar ou padrao."
+  voce-nao-tem: "<red>Você não pode dar uma permissão que você mesmo não tem."
+  # <alvo> <permissao> <lugar>
+  mudou-permitir: "<#00fb9a>Em <white><lugar></white>, <alvo> agora pode: <white><permissao></white>."
+  mudou-negar: "<#00fb9a>Em <white><lugar></white>, <alvo> não pode mais: <white><permissao></white>."
+  mudou-padrao: "<#00fb9a>Em <white><lugar></white>, <alvo> voltou ao padrão em: <white><permissao></white>."
+
+
+# /terreno quem
+quem:
+  # <lugar> <quantidade>
+  titulo: "<#00fb9a>▼ Quem tem acesso a <white><lugar></white> <gray>(<quantidade>)"
+  # <lugar> <terreno>
+  titulo-restrito: "<#00fb9a>▼ Quem tem acesso a <white><lugar></white>, <gray>um lugar restrito de <terreno>"
+  titulo-alugado: "<#00fb9a>▼ Quem tem acesso a <white><lugar></white>, <gray>um lugar alugado de <terreno>"
+  # <cargo> <nomes>
+  cargo:
+    dono: "<dark_gray>┏</dark_gray> <gold>★</gold> <cargo><dark_gray>:</dark_gray> <nomes>"
+    administrador: "<dark_gray>┣</dark_gray> <red>⬆</red> <cargo><dark_gray>:</dark_gray> <nomes>"
+    moderador: "<dark_gray>┣</dark_gray> <#00bfff>⚖</#00bfff> <cargo><dark_gray>:</dark_gray> <nomes>"
+    construtor: "<dark_gray>┣</dark_gray> <yellow>⛏</yellow> <cargo><dark_gray>:</dark_gray> <nomes>"
+    membro: "<dark_gray>┣</dark_gray> <#00fb9a>⌂</#00fb9a> <cargo><dark_gray>:</dark_gray> <nomes>"
+  # <nomes>
+  regra-propria: "<dark_gray>┣</dark_gray> <light_purple>✎ Com regra própria</light_purple><dark_gray>:</dark_gray> <nomes>"
+  autorizados: "<dark_gray>┣</dark_gray> <light_purple>✎ Autorizados aqui</light_purple><dark_gray>:</dark_gray> <nomes>"
+  # <subterreno> <nomes>
+  inquilino: "<dark_gray>┣</dark_gray> <aqua>⚑ Aluga <subterreno></aqua><dark_gray>:</dark_gray> <nomes>"
+  convidados: "<dark_gray>┣</dark_gray> <green>✉ Podem visitar</green><dark_gray>:</dark_gray> <nomes>"
+  bloqueados: "<dark_gray>┣</dark_gray> <dark_red>✖ Não entram</dark_red><dark_gray>:</dark_gray> <nomes>"
+  # <cargos>
+  vazios: "<dark_gray>┗ <gray>Ninguém ainda como <cargos>."
+  # <jogador>
+  nome: "<gray><jogador></gray>"
+  # Para quem está no servidor agora. <jogador>
+  nome-aqui: "<white><jogador></white>"
+  # Para quem tem permissões diferentes das do cargo. <jogador>
+  nome-regra: "<white><jogador></white><light_purple>✎</light_purple>"
+  # <quantidade>
+  mais: "<gray>e mais <quantidade>"
+  # <permissoes>
+  pode: "<gray>Aqui pode:<newline><permissoes>"
+  botoes: "<gray>Passe o mouse em um cargo para ver o que ele pode. <click:suggest_command:'/terreno membro adicionar '><#00fb9a><u>[Convidar]</u></#00fb9a></click> <click:run_command:'/terreno permissao'><#00bfff><u>[Permissões]</u></#00bfff></click>"
+  botoes-sub: "<gray>Passe o mouse em um cargo para ver o que ele pode. <click:suggest_command:'/terreno sub autorizar '><#00fb9a><u>[Autorizar]</u></#00fb9a></click>"
+
+# /terreno saldo
+saldo:
+  # <jogador>
+  titulo: "<#00fb9a>▼ Blocos de <white><jogador></white>"
+  # <barra> <usados> <total> <terrenos>
+  barra: "<barra> <hover:show_text:'Clique para ver os seus terrenos'><click:run_command:'/terreno listar tamanho'><white><usados></white> <gray>de <total> em uso, em <terrenos> terreno(s)</gray></click></hover>"
+  # <cheia> <vazia>
+  barra-cor: "<dark_gray>[</dark_gray><gradient:#00fb9a:#00bfff><cheia></gradient><dark_gray><vazia>]</dark_gray>"
+  barra-passou: "<dark_gray>[</dark_gray><red><cheia></red><dark_gray><vazia>]</dark_gray>"
+  # <blocos>
+  inicial: "<gray>Para começar: <white><blocos>"
+  # <blocos> <por-hora> <maximo>
+  tempo: "<gray>Jogando: <white><blocos></white> <dark_gray>(mais <por-hora> por hora, até <maximo>)"
+  tempo-completo: "<gray>Jogando: <white><blocos></white> <dark_gray>(o máximo)"
+  comprados: "<gray>Comprados: <white><blocos>"
+  recebidos: "<gray>Recebidos: <white><blocos>"
+  retirados: "<gray>Retirados pela administração: <red>-<blocos>"
+  # <blocos> <lado>
+  livres: "<#00fb9a>Livres: <white><blocos></white>. <gray>Dá para um terreno de <lado>×<lado>."
+  livres-poucos: "<yellow>Livres: <white><blocos></white>. <gray>Ainda não dá para outro terreno."
+  # <blocos>
+  passou: "<yellow>Seus terrenos passam <white><blocos></white> do saldo. <gray>Ninguém tira nada de você, mas eles só crescem quando houver blocos livres."
+  # <quantidade>
+  sem-limite: "<gray><quantidade> terreno(s) sem limite de área não gastam blocos."
+  botoes: "<click:run_command:'/terreno listar tamanho'><#00bfff><u>[Meus terrenos]</u></#00bfff></click>"
+  botoes-loja: "<click:run_command:'/terreno listar tamanho'><#00bfff><u>[Meus terrenos]</u></#00bfff></click> <click:run_command:'/terreno comprar blocos'><#00fb9a><u>[Comprar blocos]</u></#00fb9a></click>"
+  # <jogador> <blocos> <total>
+  admin-deu: "<#00fb9a><jogador> recebeu <blocos> blocos e agora tem <total>."
+  admin-tirou: "<#00fb9a><jogador> perdeu <blocos> blocos e agora tem <total>."
+  # <blocos>
+  voce-recebeu: "<#00fb9a>A administração deu <white><blocos></white> blocos a você. <click:run_command:'/terreno saldo'><#00bfff><u>[Extrato]</u></#00bfff></click>"
+
+# /terreno regras. Em cada nome, "ligada" quer dizer que aquilo pode acontecer.
+regras:
+  # <terreno>
+  titulo: "<#00fb9a>▼ O que pode acontecer em <white><terreno></white>:"
+  # <estado> <nome> <explicacao> <propria>
+  linha: "<estado> <hover:show_text:'<explicacao>'><white><nome></white></hover><propria>"
+  # E também <regra> <valor>, o valor que o clique escolhe.
+  clicavel: "<click:run_command:'/terreno regras <regra> <valor>'><estado> <hover:show_text:'<explicacao><newline><yellow>Clique para mudar'><white><nome></white></hover></click><propria>"
+  travada: "<estado> <hover:show_text:'<explicacao><newline><red>Só a administração muda'><gray><nome></gray></hover> <dark_gray>(fixa)"
+  ligada: "<#00fb9a>[sim]</#00fb9a>"
+  desligada: "<red>[não]</red>"
+  mudada: " <dark_gray>(mudada por você ou por um administrador)"
+  igual: ""
+  rodape: "<gray>Clique para mudar. Para voltar uma regra ao começo: <white>/terreno regras [regra] padrao</white>."
+  rodape-membro: "<gray>Só o dono e os administradores do terreno mudam as regras."
+  # <terreno> <nome>
+  ligou: "<#00fb9a>Em <white><terreno></white>, agora pode: <white><nome></white>."
+  desligou: "<#00fb9a>Em <white><terreno></white>, não pode mais: <white><nome></white>."
+  # <nome>
+  nao-muda: "<red>A administração fixou esta regra: <white><nome></white>."
+  # <terreno>
+  pvp-ligado: "<red>⚔ O PvP foi ligado em <white><terreno></white>. Cuidado."
+  pvp-desligado: "<#00fb9a>O PvP foi desligado em <white><terreno></white>."
+  nome:
+    pvp: "Jogadores lutarem"
+    monstros: "Monstros aparecerem"
+    animais: "Animais aparecerem"
+    explosoes: "Explosões quebrarem blocos"
+    fogo: "Fogo se espalhar"
+    criaturas: "Criaturas mudarem blocos"
+    plantas: "Plantas crescerem"
+    folhas: "Folhas soltas caírem"
+    gelo: "Gelo e neve mudarem"
+    fome: "Sentir fome"
+    queda: "Se ferir ao cair"
+    perolas: "Visitantes chegarem com pérolas"
+    mapa: "Aparecer no mapa do navegador"
+  explicacao:
+    pvp: "Os dois jogadores precisam estar onde lutar é permitido."
+    monstros: "Geradores e ovos continuam funcionando."
+    animais: "Criar animais continua funcionando."
+    explosoes: "Só as que vêm de dentro ou de quem pode quebrar. Um lugar alugado fica sempre protegido."
+    fogo: "Queima blocos e passa de um para outro. Um lugar alugado fica sempre protegido."
+    criaturas: "Endermen, withers e outras. Um lugar alugado fica sempre protegido."
+    plantas: "Plantações, árvores, cipós e cogumelos. A farinha de osso sempre funciona."
+    folhas: "As que ficaram sem tronco por perto."
+    gelo: "Derreter perto da luz e se formar no frio."
+    fome: "Desligada, ninguém perde comida aqui."
+    queda: "Desligada, ninguém se machuca caindo aqui."
+    perolas: "Vale também para a fruta do coro. Quem pode abrir portas aqui sempre chega."
+    mapa: "Precisa de um mapa instalado no servidor."
+
+# O cartão de cada terreno no mapa do navegador. Aqui as cores não aparecem.
+mapa-web:
+  camada-terrenos: "Terrenos"
+  camada-vendas: "Terrenos à venda"
+  # <terreno> <dono>
+  titulo: "<terreno>, de <dono>"
+  dono: "Terreno de <dono>"
+  # <largura> <comprimento> <blocos> <nivel>
+  tamanho: "<nivel>, <largura>×<comprimento> (<blocos> blocos)"
+  # <quantidade> <nomes>
+  membros: "Membros: <quantidade>"
+  membros-nomes: "Membros: <nomes>"
+  # <acesso>
+  visitas: "Visitas: <acesso>"
+  # <nota> <quantidade>
+  nota: "Nota <nota> em <quantidade> avaliação(ões)"
+  # <preco> <id>
+  venda: "À venda por <preco>. No jogo: /terreno imobiliaria ver <id>"
+  leilao: "Em leilão, lance atual de <preco>. No jogo: /terreno imobiliaria ver <id>"
+
+# /terreno voar
+voo:
+  ligado: "<#00fb9a>Voo ligado. <gray>Nos seus terrenos, aperte o pulo duas vezes. Fora deles, você desce sem se machucar."
+  desligado: "<gray>Voo desligado."
+  pode: "<#00fb9a>Você pode voar aqui"
+  acabou: "<yellow>O voo acabou. Você vai descer sem se machucar."
+  nao-participa: "<red>Você só voa nos terrenos de que faz parte."
+  # <nivel>
+  nivel: "<red>Este terreno libera o voo no nível <white><nivel></white>. <click:run_command:'/terreno evoluir'><#00bfff><u>[Evoluir]</u></#00bfff></click>"
+  combate: "<red>Você está em combate. Espere um pouco para voar."
+
+# /terreno tutorial, que aparece sozinho para quem cria o primeiro terreno.
+tutorial:
+  # <progresso> <titulo>
+  titulo: "<progresso> <white><bold><titulo></bold></white>"
+  feito: "<#00fb9a>●</#00fb9a>"
+  falta: "<dark_gray>○</dark_gray>"
+  # <acao> <proximo>
+  botoes: "<acao>  <proximo>"
+  # <passo>
+  proximo: "<click:run_command:'/terreno tutorial <passo>'><#00bfff><u>[Próximo]</u></#00bfff></click>"
+  terminar: "<click:run_command:'/terreno tutorial <passo>'><#00bfff><u>[Terminar]</u></#00bfff></click>"
+  fim: "<#00fb9a>Pronto! <gray>Para ver tudo o que dá para fazer, use <click:run_command:'/terreno ajuda'><#00bfff>/terreno ajuda</#00bfff></click>. Para rever estes passos, <white>/terreno tutorial</white>."
+  passo:
+    limites:
+      titulo: "Seu terreno está protegido"
+      texto: "<gray>Só você constrói, quebra e abre baús aqui dentro. Para ver onde ele termina, mostre os limites."
+      acao: "<click:run_command:'/terreno mapa'><#00fb9a><u>[Mostrar os limites]</u></#00fb9a></click>"
+    amigos:
+      titulo: "Chame seus amigos"
+      texto: "<gray>Quem você convidar entra com um cargo, e você muda quando quiser. Em <white>/terreno quem</white> aparece todo mundo que tem acesso."
+      acao: "<click:suggest_command:'/trust '><#00fb9a><u>[Convidar alguém]</u></#00fb9a></click>"
+    regras:
+      titulo: "Escolha as regras"
+      texto: "<gray>PvP, monstros, fogo, fome: aqui dentro, quem decide é você."
+      acao: "<click:run_command:'/terreno regras'><#00fb9a><u>[Ver as regras]</u></#00fb9a></click>"
+    crescer:
+      titulo: "Faça o terreno crescer"
+      texto: "<gray>Você ganha blocos enquanto joga. Use-os para <white>expandir</white> ou criar outro terreno. Ao <white>evoluir</white>, cabe mais gente e aparecem recursos novos."
+      acao: "<click:run_command:'/terreno saldo'><#00fb9a><u>[Ver meus blocos]</u></#00fb9a></click>"
+    visitas:
+      titulo: "Receba visitas"
+      texto: "<gray>Marque por onde as pessoas chegam e abra o terreno quando estiver pronto. Ninguém mexe em nada."
+      acao: "<click:run_command:'/terreno entrada'><#00fb9a><u>[Chegar por aqui]</u></#00fb9a></click> <click:run_command:'/terreno acesso publico'><#00fb9a><u>[Abrir para todos]</u></#00fb9a></click>"
+    menu:
+      titulo: "Tudo em um lugar só"
+      texto: "<gray>Não precisa decorar comandos: <white>/terreno</white> abre um menu com tudo isto e muito mais."
+      acao: "<click:run_command:'/terreno'><#00fb9a><u>[Abrir o menu]</u></#00fb9a></click>"
+
+sub:
+  fora: "<red>Você não está dentro de um subterreno."
+  # <subterreno> <maximo>
+  problema:
+    fora: "<red>O subterreno precisa ficar inteiro dentro do terreno."
+    sobreposicao: "<red>A área invade outro subterreno. Para separar andares, mude a altura do outro com /terreno sub altura."
+    quantidade: "<red>Este terreno já tem o máximo de <maximo> subterrenos. Subir o nível libera mais."
+    nome: "<red>Este terreno já tem um subterreno chamado <white><subterreno></white>."
+  criar:
+    # <subterreno> <terreno>
+    como: "<#00fb9a>Criando o subterreno <white><subterreno></white>. <gray>Com a Pá de Proteção, clique com o botão direito em dois cantos dentro de <white><terreno></white>."
+    # <terreno>
+    fora: "<red>Clique dentro de <white><terreno></white>. <gray>Para desistir, use <click:run_command:'/terreno cancelar'><#00bfff>/terreno cancelar</#00bfff></click>."
+    # <subterreno>
+    primeiro-canto: "<#00fb9a>Primeiro canto de <white><subterreno></white> definido. <gray>Clique com o botão direito para definir o segundo."
+    # <subterreno> <blocos>
+    sucesso: "<#00fb9a>Subterreno <white><subterreno></white> criado com ■ <blocos> blocos.<newline><gray>Dentro dele, use <click:run_command:'/terreno sub restrito sim'><#00bfff>/terreno sub restrito sim</#00bfff></click> para deixar só quem você autorizar."
+  listar:
+    vazio: "<gray>Este terreno não tem subterrenos."
+    # <terreno> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Subterrenos de <white><terreno></white> (<quantidade> de <maximo>):"
+    # <subterreno> <x> <z> <blocos>
+    linha: "<#00bfff>◇ <subterreno> (<x>, <z>)</#00bfff>  <#00fb9a>■ <blocos>"
+  info:
+    # <subterreno> <terreno>
+    titulo: "<#00fb9a>▼ Subterreno <white><subterreno></white> de <terreno>"
+    # <x1> <z1> <x2> <z2> <de> <ate>
+    area: "<gray>De <x1>, <z1> até <x2>, <z2>. Altura: <de> até <ate>"
+    restrito: "<yellow>Restrito: só o dono, os administradores e quem foi autorizado podem mexer aqui."
+    # <jogadores>
+    autorizados: "<gray>Autorizados: <white><jogadores>"
+  # <subterreno>
+  renomeado: "<#00fb9a>O subterreno agora se chama <white><subterreno></white>."
+  altura:
+    invalida: "<red>Informe duas alturas, da menor para a maior, como 60 70. Você também pode usar base e topo."
+    # <subterreno> <de> <ate>
+    sucesso: "<#00fb9a><white><subterreno></white> agora vai de <de> até <ate>."
+  # <subterreno>
+  restrito:
+    ligado: "<#00fb9a><white><subterreno></white> agora é restrito. <gray>Use <#00bfff>/terreno sub autorizar</#00bfff> para liberar alguém."
+    desligado: "<#00fb9a><white><subterreno></white> voltou a seguir os cargos do terreno."
+  # <jogador> <subterreno>
+  autorizado: "<#00fb9a><white><jogador></white> pode fazer tudo em <white><subterreno></white>."
+  desautorizado: "<#00fb9a><white><jogador></white> não tem mais permissões próprias em <white><subterreno></white>."
+  deletar:
+    # <subterreno>
+    confirmar: "<yellow>Excluir o subterreno <white><subterreno></white>? As permissões dele se perdem. <click:run_command:'/terreno sub deletar confirmar'><red><u>[Confirmar]</u></red></click>"
+    sucesso: "<#00fb9a>Subterreno <white><subterreno></white> excluído."
+
+dinheiro:
+  # <preco>
+  pagou: "<gray>Você pagou <white><preco></white>."
+  # <preco> <saldo>
+  falta: "<red>Isto custa <white><preco></white>, e você tem <white><saldo></white>."
+  sem-economia: "<red>Isto é pago, e o servidor está sem economia. Avise a administração."
+  recusado: "<red>O pagamento foi recusado. Nada mudou."
+
+loja:
+  titulo: "<#00fb9a>▼ Loja: <gray>área, vagas e subterrenos valem para o terreno em que você está."
+  # <item> <preco> <comprar>
+  linha: "<#00bfff>● <white><item></white> <dark_gray>-</dark_gray> <yellow><preco></yellow> <comprar>"
+  botao: "<#00fb9a><u>[Comprar]</u>"
+  # <quantidade>
+  item:
+    area: "+<quantidade> blocos de área máxima"
+    membros: "+<quantidade> vaga(s) de membro"
+    subterrenos: "+<quantidade> subterreno(s)"
+    terrenos: "+<quantidade> terreno(s) para você"
+    blocos: "+<quantidade> blocos no seu saldo"
+  # <itens>
+  inexistente: "<red>A loja vende: <itens>."
+  # <maximo> <comprado>
+  maximo: "<red>Dá para comprar até <maximo>, e você já comprou <comprado>."
+  # <item> <preco>
+  confirmar: "<yellow>Comprar <white><item></white> por <white><preco></white>? <click:run_command:'/terreno comprar confirmar'><#00fb9a><u>[Comprar]</u></#00fb9a></click>"
+  comprou: "<#00fb9a>Você comprou <white><item></white> por <white><preco></white>."
+
+# O dinheiro que os membros juntam para o terreno.
+cofre:
+  # <terreno> <valor>
+  titulo: "<#00fb9a>▼ Cofre de <white><terreno></white>: <yellow><valor>"
+  # <valor> <jogador> <data>
+  entrou: "<green>+ <valor></green> <gray><jogador>, <data>"
+  saiu: "<red>- <valor></red> <gray><jogador>, <data>"
+  vazio: "<gray>Ninguém guardou nada aqui ainda."
+  # <retirar>
+  botoes: "<click:suggest_command:'/terreno cofre depositar '><hover:show_text:'Escreva o valor'><#00fb9a><u>[Depositar]</u></#00fb9a></hover></click> <retirar>"
+  botao-retirar: "<click:suggest_command:'/terreno cofre retirar '><hover:show_text:'Escreva o valor'><#00bfff><u>[Retirar]</u></#00bfff></hover></click>"
+  # <valor> <terreno>
+  depositou: "<#00fb9a>Você guardou <yellow><valor></yellow> no cofre de <white><terreno></white>."
+  retirou: "<#00fb9a>Você tirou <yellow><valor></yellow> do cofre de <white><terreno></white>."
+  # <valor> <terreno> <jogador>
+  alguem-depositou: "<gray><white><jogador></white> guardou <yellow><valor></yellow> no cofre de <white><terreno></white>."
+  alguem-retirou: "<gray><white><jogador></white> tirou <yellow><valor></yellow> do cofre de <white><terreno></white>."
+  # <cargo>
+  cargo: "<red>Só quem é <cargo> ou mais tira dinheiro do cofre."
+  # <valor>
+  falta: "<red>O cofre não tem <white><valor></white>."
+  valor-invalido: "<red>O valor precisa ser maior que zero."
+
+# A conversa de quem faz parte de um terreno.
+chat:
+  # <terreno> <jogador> <cargo> <texto>
+  linha: "<dark_gray>[<#00fb9a><terreno></#00fb9a>]</dark_gray> <white><hover:show_text:'<cargo>'><jogador></hover></white><dark_gray>:</dark_gray> <#b8f5dc><texto>"
+  onde: "<red>Vá até o terreno com que você quer conversar. Depois da primeira mensagem, dá para continuar de longe."
+  # <terreno>
+  ligado: "<#00fb9a>O que você escrever agora só vai para <white><terreno></white>. <click:run_command:'/terreno chat'><#00bfff><u>[Voltar ao normal]</u></#00bfff></click>"
+  desligado: "<#00fb9a>O que você escrever volta a ir para todos."
+  saiu-do-terreno: "<yellow>Você não faz mais parte daquele terreno, então a mensagem não foi enviada. O próximo texto vai para todos."
+
+aluguel:
+  # <subterreno>
+  ocupado: "<red><white><subterreno></white> está alugado. Espere o contrato acabar ou use /terreno aluguel cancelar."
+  sem-contrato: "<gray>Ninguém está alugando <white><subterreno></white>."
+  terreno-alugado: "<red>Este terreno tem inquilinos. Termine os contratos antes, com /terreno aluguel cancelar."
+  nao-e-seu: "<red>Este contrato não é seu."
+  # <jogador>
+  tem-contrato: "<red><white><jogador></white> aluga um lugar neste terreno. Termine o contrato antes."
+  autorizar-outro: "<red>Essa pessoa já tem acesso."
+  sim-ou-nao: "<red>Responda com sim ou nao."
+  # <minimo> <maximo>
+  prazo-invalido: "<red>Use diario, semanal, quinzenal, mensal ou um intervalo como 12h ou 10d, de <minimo> a <maximo>."
+  # <maximo>
+  preco-invalido: "<red>O preço pode ser de até <maximo>."
+  cobrancas-invalidas: "<red>Use de 1 a <maximo> cobranças, ou sempre para um tempo indeterminado."
+  cobrancas-sem-indeterminado: "<red>Use de 1 a <maximo> cobranças."
+  caucao-invalida: "<red>Com esse preço, a caução pode ser de até <maximo>."
+  regras-longas: "<red>As regras podem ter até <maximo> letras."
+  # <permissoes>
+  permissao-invalida: "<red>Escolha uma destas permissões: <permissoes>."
+  # <subterreno> <preco> <prazo>
+  oferecido: "<#00fb9a><white><subterreno></white> está para alugar por <white><preco></white> a cada <white><prazo></white>. <click:run_command:'/terreno aluguel contrato'><#00bfff><u>[Ver as condições]</u></#00bfff></click>"
+  # <jogador> <subterreno> <tempo>
+  proposto: "<#00fb9a>Proposta por <white><subterreno></white> enviada para <white><jogador></white>, que tem <white><tempo></white> para responder."
+  # <subterreno>
+  retirado: "<#00fb9a><white><subterreno></white> não está mais para alugar. Um contrato em andamento vai até o fim do que foi combinado ou, se não tiver fim marcado, até o próximo vencimento."
+  condicoes: "<#00fb9a>As condições de <white><subterreno></white> mudaram. <click:run_command:'/terreno aluguel contrato'><#00bfff><u>[Ver]</u></#00bfff></click>"
+  vale-depois: "<gray>O contrato em andamento não muda. As condições novas valem para o próximo."
+  so-aumenta: "<red>Durante o contrato você pode dar mais permissões, mas não tirar as combinadas."
+  # <jogador>
+  permissao-dada: "<#00fb9a><white><jogador></white> agora pode fazer mais no lugar alugado."
+  # <lugar> <preco> <prazo>
+  confirmar: "<yellow>Alugar <white><lugar></white>, pagando <white><preco></white> agora? <click:run_command:'/terreno aluguel alugar confirmar'><#00fb9a><u>[Alugar]</u></#00fb9a></click>"
+  # <onde>
+  bau-cheio: "<red>Os baús deste lugar precisam estar vazios para ele ser alugado. Há itens em <white><onde></white>. Avise o dono."
+  # <lugar> <prazo>
+  alugou: "<#00fb9a>Você alugou <white><lugar></white>. A próxima cobrança é daqui a <prazo>. <gray>Para dividir com alguém, use <#00bfff>/terreno aluguel autorizar</#00bfff>."
+  # <lugar>
+  recusou: "<#00fb9a>Você recusou a proposta por <white><lugar></white>."
+  # <lugar> <preco> <data>
+  pagou: "<#00fb9a>Você pagou <white><preco></white>, e <white><lugar></white> está pago até <white><data></white>."
+  # <lugar>
+  automatico:
+    ligado: "<#00fb9a>O contrato de <white><lugar></white> continua sozinho enquanto você tiver dinheiro."
+    desligado: "<#00fb9a>O contrato de <white><lugar></white> acaba no fim do que já foi combinado ou pago."
+  tempo-invalido: "<red>Use um tempo como 30m, 2h ou 7d."
+  nao-divide: "<red>Neste contrato só você pode usar o lugar."
+  # <jogador> <lugar> <tempo>
+  autorizado: "<#00fb9a><white><jogador></white> pode fazer em <white><lugar></white> o mesmo que você, até o fim do contrato."
+  autorizado-por: "<#00fb9a><white><jogador></white> pode fazer em <white><lugar></white> o mesmo que você, por <white><tempo></white>."
+  desautorizado: "<#00fb9a><white><jogador></white> não tem mais acesso a <white><lugar></white>."
+  sem-acesso: "<gray><white><jogador></white> não tem acesso a este lugar."
+  # <lugar> <jogador> <preco> <retido> <caucao>
+  cancelar:
+    inquilino: "<yellow>Deixar <white><lugar></white>? O que você já pagou não volta. Da caução, voltam <white><caucao></white> e ficam com o dono <white><retido></white>. <click:run_command:'/terreno aluguel cancelar confirmar'><red><u>[Confirmar]</u></red></click>"
+    dono: "<yellow>Terminar o contrato de <white><jogador></white> em <white><lugar></white>? O dono devolve <white><preco></white>, o valor do tempo que sobrou, e o inquilino recebe <white><caucao></white> da caução. <click:run_command:'/terreno aluguel cancelar confirmar'><red><u>[Confirmar]</u></red></click>"
+  cancelado: "<#00fb9a>O contrato de <white><lugar></white> terminou."
+  ainda-vale: "<gray>Seu contrato ainda vale. Para sair antes do fim, use /terreno aluguel cancelar."
+  # <lugar>
+  entregar: "<yellow>Já retirou tudo de <white><lugar></white>? Você perde o acesso, e o que sobrar nos baús vai para o seu guarda-volumes. <click:run_command:'/terreno aluguel entregar confirmar'><#00fb9a><u>[Já retirei]</u></#00fb9a></click>"
+  entregou: "<#00fb9a>Você entregou <white><lugar></white>."
+  # <quantidade>
+  guarda-volumes:
+    vazio: "<gray>Seu guarda-volumes está vazio."
+    tudo: "<#00fb9a>Você pegou tudo o que estava no guarda-volumes."
+    parte: "<yellow>Seu inventário encheu. Ainda há <white><quantidade></white> pilhas de itens guardadas, sem prazo para buscar."
+  # <maximo>
+  problema:
+    sem-oferta: "<red>Este subterreno não está para alugar."
+    sem-proposta: "<red>Você não tem uma proposta de aluguel para responder."
+    ocupado: "<red>Este subterreno já está alugado."
+    seu: "<red>O terreno já é seu."
+    muitos: "<red>Você já aluga o máximo de <maximo> lugares."
+    adiantado: "<red>Você pode deixar até <maximo> cobranças pagas."
+    sem-renovacao: "<red>O dono não vai renovar este contrato."
+    encerrando: "<red>Este contrato já terminou. Falta só a retirada dos itens."
+    sem-devolucao: "<red>O dono não tem o dinheiro para devolver o tempo que sobrou."
+    comprometido: "<red>Este terreno está em leilão ou tem parcelas a pagar, e não aceita novos inquilinos."
+  # O que acontece a seguir com um contrato. <tempo> <preco>
+  situacao:
+    ativo: "<green>ativo</green><gray>, próxima cobrança de <preco> em <tempo>"
+    acabando: "<green>ativo</green><gray>, acaba em <tempo>"
+    pagamento-pendente: "<yellow>pagamento pendente</yellow><gray>, <preco> há <tempo>"
+    inadimplente: "<red>inadimplente</red><gray>, deve <preco> há <tempo>"
+    encerramento: "<gold>encerrado</gold><gray>, <tempo> para retirar os itens"
+  meus:
+    vazio: "<gray>Você não aluga nada. Veja o que está livre com <click:run_command:'/terreno aluguel listar'><#00bfff>/terreno aluguel listar</#00bfff></click>."
+    titulo: "<#00fb9a>▼ Você aluga:"
+    # <lugar> <preco> <prazo> <situacao> <id>
+    linha: "<#00bfff>◇ <white><lugar></white> <gray>por <preco> a cada <prazo>:</gray> <situacao> <click:run_command:'/terreno visitar #<id>'><#00fb9a><u>[Ir]</u></#00fb9a></click>"
+    # <lugar> <jogador> <preco> <prazo> <tempo> <id>
+    proposta: "<#00bfff>◇ <white><jogador></white> <gray>oferece <white><lugar></white> por <preco> a cada <prazo>. Vale por <tempo>.</gray> <click:run_command:'/terreno aluguel aceitar <id>'><#00fb9a><u>[Ver e aceitar]</u></#00fb9a></click> <click:run_command:'/terreno aluguel recusar <id>'><red><u>[Recusar]</u></red></click>"
+    # <quantidade>
+    guardados: "<yellow>Há <white><quantidade></white> pilhas de itens no seu guarda-volumes. <click:run_command:'/terreno aluguel buscar'><#00fb9a><u>[Buscar]</u></#00fb9a></click>"
+  livres:
+    # <quantidade>
+    titulo: "<#00fb9a>▼ Subterrenos para alugar: <quantidade>"
+    # <lugar> <dono> <preco> <prazo> <onde> <id>
+    linha: "<#00bfff>◇ <white><lugar></white> <gray>de <dono>, em <onde>:</gray> <yellow><preco></yellow> <gray>a cada <prazo></gray> <click:run_command:'/terreno visitar #<id>'><#00fb9a><u>[Ir]</u></#00fb9a></click>"
+  contrato:
+    # <lugar> <dono>
+    titulo: "<#00fb9a>▼ Contrato de <white><lugar></white>, com <white><dono></white>:"
+    # <preco> <prazo>
+    preco: "<gray>Aluguel: <white><preco></white> a cada <white><prazo></white>"
+    # <quantidade> <tempo>
+    duracao: "<gray>Duração: <white><quantidade></white> cobrança(s), <white><tempo></white> ao todo"
+    indeterminado: "<gray>Duração: <white>tempo indeterminado</white>"
+    # <preco>
+    caucao: "<gray>Caução: <white><preco></white>, guardada até o fim"
+    # <permissoes>
+    permissoes: "<gray>Quem aluga pode: <permissoes>"
+    divide: "<gray>Dividir com outras pessoas: <green>sim"
+    nao-divide: "<gray>Dividir com outras pessoas: <red>não"
+    # <texto>
+    regras: "<gray>Regras do dono: <white><texto>"
+    # <jogador> <data>
+    inquilino: "<gray>Alugado por <white><jogador></white> desde <white><data></white>"
+    # <situacao>
+    situacao: "<gray>Situação: <situacao>"
+    # <jogadores>
+    convidados: "<gray>Também têm acesso: <white><jogadores>"
+  pagamentos:
+    vazio: "<gray>Você nunca pagou nem recebeu um aluguel."
+    titulo: "<#00fb9a>▼ Últimos pagamentos:"
+    # <data> <lugar> <preco> <motivo> <jogador>
+    pagou: "<gray><data> <red>-<preco></red> para <white><jogador></white>, <motivo> de <white><lugar></white>"
+    recebeu: "<gray><data> <#00fb9a>+<preco></#00fb9a> de <white><jogador></white>, <motivo> de <white><lugar></white>"
+    caucao: "<gray><data> <red>-<preco></red>, caução guardada de <white><lugar></white>"
+    caucao-devolvida: "<gray><data> <#00fb9a>+<preco></#00fb9a>, caução devolvida de <white><lugar></white>"
+    motivo:
+      contrato: "aluguel"
+      cobranca: "cobrança"
+      devolucao: "devolução"
+      multa: "multa"
+      caucao: "desconto da caução"
+  # Avisos que também vão para o correio. Em todos: <lugar> <jogador>
+  dono:
+    # <preco>
+    alugou: "<#00fb9a><white><jogador></white> alugou <white><lugar></white> por <white><preco></white>."
+    recebeu: "<#00fb9a><white><jogador></white> pagou <white><preco></white> pelo aluguel de <white><lugar></white>."
+    recusou: "<gray><white><jogador></white> recusou a proposta por <white><lugar></white>."
+    sem-resposta: "<gray><white><jogador></white> não respondeu à proposta por <white><lugar></white>."
+    # <preco> <tempo>
+    pendente: "<yellow><white><jogador></white> não tinha <white><preco></white> para o aluguel de <white><lugar></white>. O plugin vai continuar tentando."
+    # <preco> <multa> <tempo>
+    inadimplente: "<yellow><white><jogador></white> continua sem pagar <white><lugar></white> e agora deve <white><preco></white>."
+    # <devolvido> <retido>
+    acabou: "<gray>O contrato de <white><jogador></white> em <white><lugar></white> acabou. O lugar fica livre depois da retirada dos itens."
+    saiu: "<gray><white><jogador></white> deixou <white><lugar></white> antes do fim do contrato."
+    cancelado: "<gray>A administração encerrou o contrato de <white><jogador></white> em <white><lugar></white>. Você devolveu <white><devolvido></white>."
+    sem-pagamento: "<gray>O contrato de <white><jogador></white> em <white><lugar></white> terminou por falta de pagamento. Você recebeu <white><retido></white> da caução."
+    livre: "<#00fb9a><white><lugar></white> está livre de novo."
+  inquilino:
+    # <preco> <prazo> <tempo> <id>
+    proposta: "<#00fb9a><white><jogador></white> oferece <white><lugar></white> a você por <white><preco></white> a cada <white><prazo></white>. Você tem <tempo> para responder. <click:run_command:'/terreno aluguel aceitar <id>'><#00fb9a><u>[Ver e aceitar]</u></#00fb9a></click> <click:run_command:'/terreno aluguel recusar <id>'><red><u>[Recusar]</u></red></click>"
+    # <tempo> <preco>
+    vai-cobrar: "<yellow>A próxima cobrança de <white><lugar></white> é em <white><tempo></white>: <white><preco></white>."
+    vai-acabar: "<yellow>O contrato de <white><lugar></white> acaba em <white><tempo></white>. Para ficar, use /terreno aluguel pagar lá dentro."
+    cobrado: "<#00fb9a>Você pagou <white><preco></white> pelo aluguel de <white><lugar></white>. A próxima cobrança é em <white><tempo></white>."
+    pendente: "<red>Faltou dinheiro para o aluguel de <white><lugar></white>: <white><preco></white>. Pague em até <white><tempo></white> para não perder o lugar. O plugin tenta de novo sozinho."
+    # <multa>
+    inadimplente: "<red>O aluguel de <white><lugar></white> continua atrasado. Com a multa de <multa>, você deve <white><preco></white>. Faltam <white><tempo></white> para o contrato acabar."
+    inadimplente-suspenso: "<red>O aluguel de <white><lugar></white> continua atrasado. Com a multa de <multa>, você deve <white><preco></white>. Até pagar, você não constrói nem quebra ali. Faltam <white><tempo></white> para o contrato acabar."
+    # <tempo>
+    renova: "<#00fb9a>O dono voltou a aceitar que o contrato de <white><lugar></white> continue."
+    nao-renova: "<yellow>O dono não vai renovar o contrato de <white><lugar></white>. Ele vale pelo menos até o próximo vencimento, em <white><tempo></white>."
+    permissao: "<#00fb9a>O dono deu mais permissões a você em <white><lugar></white>."
+    # <devolvido> <retido> <caucao> <tempo>
+    acabou: "<yellow>Seu contrato em <white><lugar></white> acabou."
+    saiu: "<yellow>Você deixou <white><lugar></white>."
+    cancelado: "<red>Seu contrato em <white><lugar></white> foi cancelado. Você recebeu <white><devolvido></white> pelo tempo que sobrou."
+    sem-pagamento: "<red>Seu contrato em <white><lugar></white> terminou por falta de pagamento."
+    caucao: "<gray>Da caução de <white><lugar></white>, <white><caucao></white> voltaram para você e <white><retido></white> ficaram com o dono."
+    retirada: "<yellow>Você tem <white><tempo></white> para retirar suas coisas de <white><lugar></white>. Ao terminar, use /terreno aluguel entregar lá dentro."
+    retirada-acabando: "<yellow>Faltam <white><tempo></white> para retirar suas coisas de <white><lugar></white>. O que sobrar nos baús vai para o seu guarda-volumes."
+    # <quantidade>
+    guardado: "<yellow><white><quantidade></white> pilhas de itens que estavam em <white><lugar></white> foram para o seu guarda-volumes. <click:run_command:'/terreno aluguel buscar'><#00fb9a><u>[Buscar]</u></#00fb9a></click>"
+
+imobiliaria:
+  # O nome de quem vende nos anúncios e contratos do próprio servidor.
+  servidor: "Servidor"
+  # Em todas as mensagens sobre um anúncio: <id> <titulo> <terreno> <dono> <preco> <largura> <comprimento> <blocos>
+  # <onde> <nivel> <categoria>
+  anunciou: "<#00fb9a><white><titulo></white> está à venda por <white><preco></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+  mudou-preco: "<#00fb9a><white><titulo></white> agora custa <white><preco></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+  complete: "<gray>Complete o anúncio com <#00bfff>/terreno imobiliaria titulo</#00bfff>, <#00bfff>/terreno imobiliaria descricao</#00bfff>, <#00bfff>/terreno imobiliaria categoria</#00bfff> e <#00bfff>/terreno imobiliaria ponto</#00bfff>, que marca de onde se vê melhor. Quem comprar fica com o que houver nos baús, então tire suas coisas antes."
+  anuncio-mudou: "<#00fb9a>O anúncio de <white><titulo></white> mudou. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+  retirou: "<#00fb9a><white><titulo></white> saiu da imobiliária."
+  # <data>
+  destacou: "<#00fb9a><white><titulo></white> aparece antes dos outros até <white><data></white>."
+  so-o-dono: "<red>Só o dono do terreno pode fazer isso."
+  # <maximo>
+  texto-longo: "<red>Use até <maximo> letras."
+  preco-invalido: "<red>O valor precisa ser maior que zero e de até <maximo>."
+  pontos-demais: "<red>Um anúncio pode ter até <maximo> pontos de vista. Use <#00bfff>/terreno imobiliaria ponto limpar</#00bfff> para recomeçar."
+  # <categorias>
+  categoria-invalida: "<red>Escolha uma destas categorias: <categorias>."
+  # <filtros>
+  busca-invalida: "<red>Não entendi a busca. Use filtros como preco:..5000 tamanho:100.. categoria:rural. Os filtros são: <filtros>."
+  alugar-dividido: "<red>Este terreno já tem subterrenos. Vá até o que você quer alugar e use /terreno aluguel oferecer."
+  # <terreno> <preco> <venda>
+  comprou: "<#00fb9a><white><terreno></white> agora é seu, por <white><preco></white>. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Ver o contrato]</u></#00bfff></click>"
+  tipo:
+    direta: "Compra direta"
+    proposta: "Proposta aceita"
+    leilao: "Leilão"
+    parcelada: "Compra parcelada"
+  resumo:
+    titulo: "<#00fb9a>▼ Imobiliária:"
+    # <vendas> <leiloes> <alugueis>
+    mercado: "<gray>No mercado: <white><vendas></white> anúncio(s), <white><leiloes></white> em leilão, e <white><alugueis></white> lugar(es) para alugar"
+    # <anuncios> <propostas> <parcelas>
+    seu: "<gray>Seus: <white><anuncios></white> anúncio(s), <white><propostas></white> proposta(s), <white><parcelas></white> compra(s) ou venda(s) em parcelas"
+    comandos: "<click:run_command:'/terreno imobiliaria listar'><#00fb9a><u>[À venda]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria leiloes'><#00fb9a><u>[Leilões]</u></#00fb9a></click> <click:run_command:'/terreno aluguel listar'><#00fb9a><u>[Para alugar]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria anuncios'><#00fb9a><u>[Meus anúncios]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria propostas'><#00fb9a><u>[Propostas]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria historico'><#00fb9a><u>[Histórico]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria favoritos'><#00fb9a><u>[Favoritos]</u></#00fb9a></click>"
+  # O que ainda precisa de um sim
+  confirmar:
+    compra: "<yellow>Comprar <white><titulo></white> por <white><preco></white>? <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+    # <entrada> <quantidade> <parcela> <dias> <total> <tolerancia>
+    parcelado: "<yellow>Comprar <white><titulo></white> com <white><entrada></white> agora e <white><quantidade></white> parcela(s) de <white><parcela></white> a cada <white><dias></white> dia(s)? O total é <white><total></white>. Uma parcela atrasada por mais de <white><tolerancia></white> devolve o terreno a quem vendeu, sem devolver o que foi pago. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+    # <valor> <tempo>
+    destaque: "<yellow>Pagar <white><valor></white> para deixar <white><titulo></white> em destaque por <white><tempo></white>? <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+    # <jogador> <valor>
+    aceitar: "<yellow>Vender <white><titulo></white> para <white><jogador></white> por <white><valor></white>? O que houver nos baús vai junto. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+    aceitar-contraproposta: "<yellow>Comprar <white><titulo></white> por <white><valor></white>? <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+    # <terreno> <inicial> <aumento> <tempo> <minimo>
+    leilao: "<yellow>Leiloar <white><terreno></white> por <white><tempo></white>? Lance inicial <white><inicial></white>, aumento de <white><aumento></white>, preço mínimo <white><minimo></white>. Depois do primeiro lance não dá para cancelar, e até o fim o terreno não muda de tamanho nem de dono. Quem ganhar fica com o que houver nos baús. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+    # <valor> <maximo>
+    lance: "<yellow>Dar um lance de <white><valor></white> em <white><titulo></white>? O plugin guarda <white><maximo></white> e cobre os outros até esse valor. Se você não ganhar, tudo volta. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirmar]</u></#00fb9a></click>"
+  catalogo:
+    # <quantidade>
+    titulo: "<#00fb9a>▼ À venda: <quantidade>"
+    destaque: "<gold>★ </gold>"
+    # <destaque>
+    linha: "<#00bfff>◇ <destaque><white><titulo></white> <gray>(<categoria>, ■ <blocos> blocos, de <dono>):</gray> <yellow><preco></yellow> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+    leilao: "<#00bfff>◇ <destaque><white><titulo></white> <gray>(<categoria>, ■ <blocos> blocos, de <dono>):</gray> <gold>leilão, <preco></gold> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+  anuncios:
+    titulo: "<#00fb9a>▼ Seus anúncios: <quantidade>"
+  favoritos:
+    titulo: "<#00fb9a>▼ Seus favoritos: <quantidade>"
+    guardou: "<#00fb9a><white><titulo></white> está nos seus favoritos. <gray>Você recebe um aviso se o preço baixar."
+    tirou: "<gray><white><titulo></white> saiu dos seus favoritos."
+  anuncio:
+    titulo: "<#00fb9a>▼ <white><titulo></white> <gray>(<categoria>)"
+    # <descricao>
+    descricao: "<white><descricao>"
+    lugar: "<gray>Terreno <white><terreno></white> (<nivel>), de <white><dono></white>, em <white><onde></white>: ■ <blocos> blocos (<largura>×<comprimento>)"
+    # <avaliacao>
+    preco: "<gray>Preço: <yellow><preco></yellow>. Estimativa do plugin: <avaliacao>"
+    preco-negociavel: "<gray>Preço: <yellow><preco></yellow>, negociável. Estimativa do plugin: <avaliacao>"
+    # <entrada> <quantidade> <parcela> <dias> <total>
+    parcelas: "<gray>Ou <white><entrada></white> de entrada e <white><quantidade></white> parcela(s) de <white><parcela></white> a cada <white><dias></white> dia(s). Total: <white><total></white>. <click:run_command:'/terreno imobiliaria comprar <id> parcelado'><#00fb9a><u>[Comprar assim]</u></#00fb9a></click>"
+    opcoes: "<click:run_command:'/terreno imobiliaria comprar <id>'><#00fb9a><u>[Comprar]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria visitar <id>'><#00fb9a><u>[Visitar]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria proposta <id> '><#00bfff><u>[Fazer proposta]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria favoritar <id>'><#00bfff><u>[Favorito]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria valorizacao <id>'><#00bfff><u>[Vendas anteriores]</u></#00bfff></click>"
+  proposta:
+    vazio: "<gray>Você não tem propostas em aberto."
+    titulo: "<#00fb9a>▼ Propostas em aberto:"
+    # Em todas: <proposta> <jogador> <valor> <tempo>
+    de-comprador: "de <white><jogador></white>"
+    de-voce: "feita por você"
+    # <de>
+    responder: "<#00bfff>◇ <white><valor></white> <gray>por <white><titulo></white>, <de>. Vale por <tempo>.</gray> <click:run_command:'/terreno imobiliaria aceitar <proposta>'><#00fb9a><u>[Aceitar]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria contraproposta <proposta> '><#00bfff><u>[Outro valor]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria recusar <proposta>'><red><u>[Recusar]</u></red></click>"
+    esperando: "<#00bfff>◇ <white><valor></white> <gray>por <white><titulo></white>, <de>, esperando a resposta do outro lado por <tempo>.</gray> <click:run_command:'/terreno imobiliaria recusar <proposta>'><red><u>[Desistir]</u></red></click>"
+    enviou: "<#00fb9a>Você ofereceu <white><valor></white> por <white><titulo></white>. O dono tem <white><tempo></white> para responder. <gray>O dinheiro só sai se a proposta for aceita."
+    espere: "<red>Agora é a vez de o outro lado responder."
+    respondeu: "<#00fb9a>Você respondeu com <white><valor></white>."
+    recusou: "<gray>Você recusou a proposta de <white><jogador></white>."
+    desistiu: "<gray>Você desistiu da proposta de <white><valor></white>."
+    # <terreno> <jogador> <preco> <venda>
+    vendeu: "<#00fb9a>Você vendeu <white><terreno></white> para <white><jogador></white> por <white><preco></white>. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Ver o contrato]</u></#00bfff></click>"
+  leilao:
+    # <minimo> <maximo>
+    duracao-invalida: "<red>Um leilão dura de <minimo> a <maximo>. Use um tempo como 12h ou 3d."
+    aumento-invalido: "<red>Com esse lance inicial, o aumento precisa ser de pelo menos <minimo>."
+    # <terreno> <data>
+    criou: "<#00fb9a>O leilão de <white><terreno></white> começou e termina em <white><data></white>."
+    cancelou: "<gray>O leilão de <white><terreno></white> foi cancelado."
+    # <titulo> <preco> <tempo> <id>
+    comecou: "<gold>⚖ Leilão de <white><titulo></white>, com lance inicial de <white><preco></white>, por <white><tempo></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+    prorrogado: "<yellow>O leilão de <white><titulo></white> recebeu um lance no fim e continua por <white><tempo></white>."
+    vazio: "<gray>Nenhum terreno está em leilão."
+    titulo: "<#00fb9a>▼ Leilões:"
+    # Nas próximas: <lance> <proximo> <aumento> <lider> <tempo> <reserva> <seu-maximo>
+    linha: "<#00bfff>◇ <white><titulo></white> <gray>(■ <blocos> blocos):</gray> <gold><lance></gold> <gray>próximo lance a partir de <proximo>, acaba em <tempo></gray> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+    situacao: "<gray>Leilão: <gold><lance></gold> de <white><lider></white>. Próximo lance a partir de <white><proximo></white>. Acaba em <white><tempo></white>. <reserva>"
+    sem-reserva: "<gray>Sem preço mínimo."
+    reserva-atingida: "<green>O preço mínimo já foi atingido."
+    reserva-nao-atingida: "<yellow>O preço mínimo ainda não foi atingido."
+    voce-lidera: "<#00fb9a>Você está na frente. O plugin cobre os outros até <white><seu-maximo></white>."
+    opcoes: "<click:suggest_command:'/terreno imobiliaria lance <id> '><#00fb9a><u>[Dar um lance]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria visitar <id>'><#00fb9a><u>[Visitar]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria lances <id>'><#00bfff><u>[Ver os lances]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria favoritar <id>'><#00bfff><u>[Favorito]</u></#00bfff></click>"
+    sem-lances: "<gray>Ninguém deu lances em <white><titulo></white> ainda."
+    lances: "<#00fb9a>▼ Últimos lances em <white><titulo></white>:"
+    # <jogador> <valor> <data>
+    linha-lance: "<gray><data></gray> <white><jogador></white> <gold><valor></gold>"
+    lance-baixo: "<red>O lance precisa ser de pelo menos <proximo>, e o máximo não pode ser menor que o lance."
+    aumente-o-maximo: "<red>Você já está na frente. Para subir, use um máximo maior que <seu-maximo>."
+    deu-lance: "<#00fb9a>Seu lance em <white><titulo></white> está na frente, com <white><lance></white>."
+    aumentou: "<#00fb9a>Seu máximo em <white><titulo></white> agora é <white><seu-maximo></white>."
+    coberto: "<yellow>O máximo de outra pessoa cobriu o seu lance em <white><titulo></white>, que agora está em <white><lance></white>. Seu dinheiro voltou. <click:suggest_command:'/terreno imobiliaria lance <id> '><#00fb9a><u>[Dar outro]</u></#00fb9a></click>"
+  parcelas:
+    desligado: "<red>As vendas parceladas estão desligadas neste servidor."
+    # <entrada> <parcelas> <juros>
+    condicoes-invalidas: "<red>A entrada vai de <entrada>% a 99%, com até <parcelas> parcelas e até <juros>% de juros."
+    # <quantidade> <parcela> <dias>
+    comecou: "<gray>Faltam <white><quantidade></white> parcela(s) de <white><parcela></white>, cobradas sozinhas a cada <white><dias></white> dia(s). Veja em <#00bfff>/terreno imobiliaria parcelas</#00bfff>."
+    vazio: "<gray>Você não tem parcelas a pagar nem a receber."
+    titulo: "<#00fb9a>▼ Parcelas:"
+    # <id> <terreno> <jogador> <parcela> <pagas> <quantidade> <falta> <data> <tempo>
+    a-pagar: "<#00bfff>◇ <white><terreno></white> <gray><pagas>/<quantidade> pagas, próxima de <parcela> em <data>, faltam <falta>.</gray> <click:run_command:'/terreno imobiliaria pagar <id>'><#00fb9a><u>[Pagar uma]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria quitar <id>'><#00bfff><u>[Quitar]</u></#00bfff></click>"
+    atrasada: "<#00bfff>◇ <white><terreno></white> <red>está com uma parcela de <parcela> atrasada. Você perde o terreno em <tempo>.</red> <click:run_command:'/terreno imobiliaria pagar <id>'><#00fb9a><u>[Pagar]</u></#00fb9a></click>"
+    a-receber: "<#00bfff>◇ <white><terreno></white> <gray>de <white><jogador></white>: <pagas>/<quantidade> pagas, faltam <falta>"
+    nenhuma: "<red>Você não tem parcelas deste terreno."
+    pagou: "<#00fb9a>Parcela de <white><terreno></white> paga. Faltam <white><falta></white>, e a próxima é em <white><data></white>."
+  historico:
+    titulo: "<#00fb9a>▼ Suas negociações: <quantidade>"
+    # <venda> <terreno> <vendedor> <comprador> <preco> <data> <tipo>
+    comprou: "<gray><data></gray> <red>-<preco></red> <white><terreno></white> <gray>de <vendedor>, <tipo></gray> <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contrato]</u></#00bfff></click>"
+    vendeu: "<gray><data></gray> <#00fb9a>+<preco></#00fb9a> <white><terreno></white> <gray>para <comprador>, <tipo></gray> <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contrato]</u></#00bfff></click>"
+  # O livro do contrato. Em cada página: <venda> <data> <tipo> <vendedor> <comprador> <terreno> <mundo> <de>
+  # <ate> <blocos> <preco> <imposto>
+  contrato:
+    inexistente: "<red>Você não faz parte de uma venda com o número <venda>."
+    inventario-cheio: "<red>Abra um espaço no inventário para receber o livro."
+    livro: "<#00fb9a>O contrato <white><venda></white> está no seu inventário."
+    titulo: "Contrato <venda>"
+    pagina-partes: "<bold>Contrato <venda></bold><newline><newline><tipo><newline><data><newline><newline>Vendedor:<newline><vendedor><newline><newline>Comprador:<newline><comprador>"
+    pagina-terreno: "<bold>O terreno</bold><newline><newline><terreno><newline><newline>Mundo: <mundo><newline>De <de><newline>Até <ate><newline><blocos> blocos"
+    pagina-valores: "<bold>Os valores</bold><newline><newline>Preço:<newline><preco><newline><newline>Imposto:<newline><imposto>"
+  avaliacao:
+    # <terreno> <total>
+    titulo: "<#00fb9a>▼ Estimativa de <white><terreno></white>: <yellow><total>"
+    # <tamanho> <lugar> <melhorias> <blocos>
+    partes: "<gray>Área (■ <blocos> blocos): <white><tamanho></white>. Lugar: <white><lugar></white>. Nível: <white><melhorias></white>"
+    # <preco>
+    vizinhos: "<gray>Perto daqui, os terrenos foram vendidos por <white><preco></white> por bloco, em média."
+  valorizacao:
+    vazio: "<gray><white><terreno></white> nunca foi vendido pela imobiliária. A estimativa é de <white><avaliacao></white>."
+    titulo: "<#00fb9a>▼ Vendas de <white><terreno></white>:"
+    # <data> <preco> <bloco> <variacao>
+    linha: "<gray><data></gray> <yellow><preco></yellow> <gray>(<bloco> por bloco)</gray> <variacao>"
+    # <porcento>
+    subiu: "<green>▲ <porcento>%"
+    caiu: "<red>▼ <porcento>%"
+    igual: "<gray>= 0%"
+  mercado:
+    # <dias>
+    titulo: "<#00fb9a>▼ O mercado nos últimos <dias> dias:"
+    vazio: "<gray>Nenhum terreno foi vendido."
+    # <quantidade> <total>
+    vendas: "<gray><white><quantidade></white> venda(s), <white><total></white> ao todo"
+    # <preco> <variacao>
+    bloco: "<gray>Preço médio por bloco: <white><preco></white></gray> <variacao>"
+  imposto:
+    desligado: "<gray>Este servidor não cobra imposto dos terrenos."
+    # <preco> <tempo> <isento>
+    resumo: "<gray>Você paga <white><preco></white> de imposto a cada <white><tempo></white>. Os primeiros <isento> blocos são isentos."
+    # <divida>
+    divida: "<red>Você deve <white><divida></white> e não pode anunciar terrenos. <click:run_command:'/terreno imobiliaria impostos pagar'><#00fb9a><u>[Pagar]</u></#00fb9a></click>"
+    sem-divida: "<gray>Você não deve nada."
+    # <preco>
+    pagou: "<#00fb9a>Você pagou <white><preco></white> de imposto e não deve mais nada."
+    cobrado: "<gray>Você pagou <white><preco></white> de imposto pelos seus terrenos."
+    # <preco> <divida>
+    ficou-devendo: "<red>Faltou dinheiro para o imposto de <white><preco></white>. Você deve <white><divida></white> e não pode anunciar terrenos. <click:run_command:'/terreno imobiliaria impostos pagar'><#00fb9a><u>[Pagar]</u></#00fb9a></click>"
+  visita:
+    # <titulo> <tempo> <id>
+    comecou: "<#00fb9a>Você está visitando <white><titulo></white> por <white><tempo></white>. <gray>Aqui você só abre portas. <click:run_command:'/terreno imobiliaria voltar'><#00bfff><u>[Voltar]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver o anúncio]</u></#00bfff></click>"
+    # <ponto> <pontos> <proximo>
+    ponto: "<gray>Ponto de vista <white><ponto></white> de <pontos>. <click:run_command:'/terreno imobiliaria visitar <id> <proximo>'><#00bfff><u>[Próximo]</u></#00bfff></click>"
+    acabando: "<yellow>A visita acaba em <tempo>."
+    acabou: "<gray>A visita acabou, e você voltou para onde estava."
+    nenhuma: "<gray>Você não está em uma visita guiada."
+  # Por que algo foi recusado. <anuncios> <propostas> <divida>
+  problema:
+    sem-anuncio: "<red>Este terreno não está à venda."
+    seu: "<red>O dono não pode fazer isso no próprio terreno."
+    alugado: "<red>Este terreno tem inquilinos. Os contratos precisam acabar antes."
+    comprometido: "<red>Este terreno está em leilão ou tem parcelas a pagar."
+    mudou: "<red>O anúncio ou o terreno mudou desde que você viu. Confira de novo."
+    muitos-anuncios: "<red>Cada jogador pode ter até <anuncios> anúncios."
+    limite-terrenos: "<red>Quem vai comprar já tem o máximo de terrenos."
+    limite-blocos: "<red>Quem vai comprar não tem saldo de blocos para este terreno."
+    divida: "<red>Há <divida> de imposto em atraso. Pague com /terreno imobiliaria impostos pagar."
+    em-leilao: "<red>Este terreno está em leilão."
+    sem-leilao: "<red>Este terreno não está em leilão, ou o leilão acabou."
+    tem-lances: "<red>Este leilão já tem lances e não pode mais mudar."
+    lance-baixo: "<red>O lance é baixo demais."
+    nao-negocia: "<red>O dono não aceita propostas por este terreno."
+    sem-proposta: "<red>Essa proposta não existe mais, ou não é sua."
+    ja-propos: "<red>Você já tem uma proposta em aberto por este terreno."
+    muitas-propostas: "<red>Você pode ter até <propostas> propostas em aberto."
+    comprador-sem-dinheiro: "<red>O comprador não tem esse dinheiro agora. A proposta continua aberta, e ele foi avisado."
+    so-a-vista: "<red>Este terreno não é vendido em parcelas."
+  # Avisos que também vão para o correio.
+  aviso:
+    # <terreno> <jogador> <preco> <recebido> <id>
+    vendeu: "<#00fb9a><white><terreno></white> foi vendido para <white><jogador></white> por <white><preco></white>. Você recebeu <white><recebido></white>. <click:run_command:'/terreno imobiliaria contrato <id>'><#00bfff><u>[Contrato]</u></#00bfff></click>"
+    vendido-a-outro: "<gray><white><terreno></white> foi vendido para outra pessoa, e sua proposta acabou."
+    # <titulo> <preco> <antes> <id>
+    baixou: "<#00fb9a><white><titulo></white>, dos seus favoritos, baixou de <antes> para <white><preco></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+    saiu-do-mercado: "<gray><white><titulo></white> saiu do mercado, e sua proposta acabou."
+    # <titulo> <terreno> <jogador> <preco> <numero> <tempo>
+    proposta: "<#00fb9a><white><jogador></white> oferece <white><preco></white> por <white><titulo></white>. Você tem <tempo> para responder. <click:run_command:'/terreno imobiliaria aceitar <numero>'><#00fb9a><u>[Aceitar]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria contraproposta <numero> '><#00bfff><u>[Outro valor]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria recusar <numero>'><red><u>[Recusar]</u></red></click>"
+    contraproposta: "<#00fb9a>Resposta sobre <white><titulo></white>: o outro lado quer <white><preco></white>. Você tem <tempo> para responder. <click:run_command:'/terreno imobiliaria aceitar <numero>'><#00fb9a><u>[Aceitar]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria contraproposta <numero> '><#00bfff><u>[Outro valor]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria recusar <numero>'><red><u>[Recusar]</u></red></click>"
+    # <venda>
+    aceita: "<#00fb9a>Sua proposta de <white><preco></white> foi aceita, e <white><terreno></white> agora é seu. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contrato]</u></#00bfff></click>"
+    sem-dinheiro: "<yellow>O dono quer aceitar sua proposta de <white><preco></white> por <white><titulo></white>, mas você não tem o dinheiro. A proposta continua aberta."
+    recusada: "<gray>Sua proposta de <white><preco></white> por <white><titulo></white> foi recusada."
+    desistiu: "<gray><white><jogador></white> desistiu da proposta de <white><preco></white> por <white><titulo></white>."
+    expirou: "<gray>Ninguém respondeu à proposta de <white><preco></white> por <white><titulo></white>, e ela acabou."
+    # <titulo> <id> <preco> <minimo> <tempo>
+    foi-a-leilao: "<yellow><white><titulo></white> foi a leilão, e sua proposta acabou. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[Ver]</u></#00bfff></click>"
+    # <devolvido>
+    superado: "<yellow>Seu lance em <white><titulo></white> foi superado: agora está em <white><preco></white>. Você recebeu <white><devolvido></white> de volta. <click:suggest_command:'/terreno imobiliaria lance <id> '><#00fb9a><u>[Dar outro]</u></#00fb9a></click>"
+    # <jogador>
+    lance: "<#00fb9a><white><jogador></white> deu um lance em <white><titulo></white>, que está em <white><preco></white>."
+    # <venda>
+    ganhou-leilao: "<#00fb9a>Você ganhou o leilão de <white><terreno></white> por <white><preco></white>. Do seu máximo, voltaram <white><devolvido></white>. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contrato]</u></#00bfff></click>"
+    leilao-sem-lances: "<gray>O leilão de <white><terreno></white> acabou sem lances. O terreno continua seu."
+    leilao-sem-reserva: "<gray>O leilão de <white><terreno></white> acabou em <white><preco></white>, abaixo do preço mínimo. O terreno continua seu."
+    reserva-nao-atingida: "<gray>O leilão de <white><titulo></white> acabou abaixo do preço mínimo do dono. Você recebeu <white><devolvido></white> de volta."
+    leilao-cancelado: "<gray>O leilão de <white><titulo></white> foi cancelado. Você recebeu <white><devolvido></white> de volta."
+    # <terreno> <jogador> <preco> <pagas> <parcelas> <falta> <tempo> <prazo> <id>
+    quitou: "<#00fb9a><white><terreno></white> está quitado. Ele é todo seu."
+    foi-quitado: "<#00fb9a><white><jogador></white> terminou de pagar <white><terreno></white>."
+    parcela-paga: "<#00fb9a>Você pagou a parcela <pagas>/<parcelas> de <white><terreno></white>: <white><preco></white>. A próxima é em <prazo>."
+    parcela-atrasada: "<red>Faltou dinheiro para a parcela de <white><terreno></white>: <white><preco></white>. O plugin tenta de novo sozinho. Em <white><tempo></white> o terreno volta para quem vendeu. <click:run_command:'/terreno imobiliaria pagar <id>'><#00fb9a><u>[Pagar]</u></#00fb9a></click>"
+    comprador-atrasado: "<yellow><white><jogador></white> atrasou uma parcela de <white><terreno></white>. Se não pagar em <tempo>, o terreno volta para você."
+    # <quantidade>
+    perdeu: "<red><white><terreno></white> voltou para quem vendeu, por falta de pagamento. O que havia nos baús (<white><quantidade></white> pilhas de itens) está no seu guarda-volumes. <click:run_command:'/terreno aluguel buscar'><#00fb9a><u>[Buscar]</u></#00fb9a></click>"
+    voltou: "<#00fb9a><white><terreno></white> voltou para você, porque <white><jogador></white> não pagou as parcelas. O que você já recebeu continua seu."
+    parcelas-canceladas: "<gray>A administração mexeu em <white><terreno></white>, e as parcelas que faltavam foram canceladas."
+logs:
+  # <terreno>
+  vazio: "<gray>Nada foi registrado em <white><terreno></white> com esses filtros."
+  titulo: "<#00fb9a>▼ Registros de <white><terreno></white>:"
+  # <data> <jogador> <acao> <bloco> <lugar>
+  linha: "<gray><data> <white><jogador></white> <acao> <white><bloco></white> <dark_gray><lugar>"
+  linha-desfeita: "<dark_gray><st><data> <jogador> <acao> <bloco> <lugar></st>"
+  # <acoes>
+  acao-desconhecida: "<red>Ações: <acoes>."
+  tempo-invalido: "<red>Use um tempo como 30m, 12h ou 7d."
+  # <maximo>
+  raio-invalido: "<red>O raio vai de 1 a <maximo> blocos."
+  acao:
+    quebrar: "<red>quebrou"
+    colocar: "<#00fb9a>colocou"
+    mudar: "<yellow>mudou"
+    bau: "<#00bfff>abriu"
+    matar: "<red>matou"
+    invasao: "<red>foi barrado:"
+  # O que os donos e a administração fazem.
+  gestao:
+    CLAIM_CREATED: "criou o terreno"
+    CLAIM_DELETED: "excluiu o terreno"
+    CLAIM_ABANDONED: "abandonou o terreno"
+    CLAIM_RESTORED: "restaurou o terreno"
+    CLAIM_RENAMED: "mudou o nome"
+    CLAIM_DESCRIBED: "mudou a descrição"
+    CLAIM_RESIZED: "mudou o tamanho"
+    CLAIM_TRANSFERRED: "transferiu o terreno"
+    CLAIM_LEVEL_UP: "subiu o nível"
+    CLAIM_EXTRAS: "comprou espaço"
+    CLAIM_PAINTED: "mudou a cor"
+    CLAIM_PURGED: "terreno abandonado apagado"
+    CLAIMS_BOUGHT: "comprou mais terrenos"
+    VISIT_RULES_CHANGED: "mudou a visitação"
+    MEMBER_INVITED: "convidou alguém"
+    MEMBER_JOINED: "entrou no terreno"
+    MEMBER_LEFT: "saiu do terreno"
+    MEMBER_REMOVED: "removeu um membro"
+    MEMBER_ROLE_CHANGED: "mudou um cargo"
+    PERMISSION_CHANGED: "mudou uma permissão"
+    SUBDIVISION_CREATED: "criou um subterreno"
+    SUBDIVISION_DELETED: "excluiu um subterreno"
+    SUBDIVISION_RENAMED: "mudou o nome de um subterreno"
+    SUBDIVISION_RESIZED: "mudou a altura de um subterreno"
+    SUBDIVISION_RESTRICTED: "mudou a restrição de um subterreno"
+    RENTAL_OFFERED: "pôs um subterreno para alugar"
+    RENTAL_WITHDRAWN: "tirou um subterreno do aluguel"
+    RENTAL_TERMS: "mudou as condições de um aluguel"
+    RENTAL_PROPOSED: "propôs um aluguel"
+    RENTAL_CLOSING: "contrato encerrado, com a retirada dos itens"
+    RENTAL_ENDED: "subterreno alugado ficou livre"
+    RENTAL_STARTED: "alugou um subterreno"
+    RENTAL_EXPIRED: "contrato encerrado"
+    RENTAL_CANCELLED: "cancelou um contrato"
+    PORTAL_CREATED: "criou um portal"
+    PORTAL_REMOVED: "removeu um portal"
+    REPUTATION_ADJUSTED: "mudou uma reputação"
+    ADMIN_REMOVED: "retirado do dono pela administração"
+    ENTRY_FORCED: "levou alguém para dentro"
+    WORLD_REASSIGNED: "passou os terrenos para outro mundo"
+    BYPASS_ON: "ligou o bypass"
+    BYPASS_OFF: "desligou o bypass"
+    ROLLBACK: "desfez mudanças de blocos"
+    ROLLBACK_UNDONE: "refez o que um rollback desfez"
+    INACTIVITY_FIRST_WARNING: "primeiro aviso de inatividade"
+    INACTIVITY_SECOND_WARNING: "segundo aviso de inatividade"
+    INACTIVITY_REVIEW: "parado: esperando a administração"
+    INACTIVITY_KEPT: "mantido pela administração"
+    INACTIVITY_ENDED: "voltou a ter atividade"
+
+visita:
+  # Aparecem no meio da tela de quem entra no terreno de outra pessoa. <terreno> <dono>
+  titulo: "<#00fb9a><terreno>"
+  subtitulo: "<white>Você entrou no terreno de <yellow><dono></yellow>"
+  # Quando o dono ligou o PvP em /terreno regras.
+  subtitulo-pvp: "<white>Terreno de <yellow><dono></yellow> <red>⚔ aqui o PvP está ligado"
+  # Aparecem acima da barra de itens. <terreno> <dono>
+  entrou: "<#00fb9a><terreno> <gray>de <dono>"
+  saiu: "<gray>Área livre"
+  bloqueado: "<red>Você foi bloqueado no terreno <white><terreno></white>."
+  # <terreno> <texto> <jogador>
+  boas-vindas: "<#00fb9a><terreno>: <white><texto>"
+  # <terreno>
+  chegou: "<#00fb9a>Você chegou em <white><terreno></white>. <gray>Se gostar, use <click:suggest_command:'/terreno avaliar 5'><#00bfff>/terreno avaliar</#00bfff></click>."
+  fechado: "<red><white><terreno></white> não recebe visitas."
+  inexistente: "<red>Não encontrei um terreno chamado <white><terreno></white> que você possa visitar."
+  varios: "<#00fb9a>Há mais de um terreno com <white><terreno></white> no nome. Clique em um:"
+  # <terreno> <dono> <onde>
+  opcao: "<#00bfff>○ <white><terreno></white> <gray>de <dono>, em <onde>"
+  # <jogador> <terreno>
+  dono-avisado: "<gray><white><jogador></white> está visitando <white><terreno></white>."
+  # <jogador> <terreno> <permissao> <x> <y> <z>
+  invasao: "<red>⚠ <white><jogador></white> está insistindo em mexer em <white><terreno></white> (<permissao>), em <x>, <y>, <z>."
+  pedido:
+    # <terreno> <segundos>
+    enviado: "<#00fb9a>Pedido de visita enviado para <white><terreno></white>. <gray>Vale por <segundos> s."
+    repetido: "<red>Você já pediu para visitar <white><terreno></white>."
+    ninguem: "<red>Ninguém de <white><terreno></white> está no servidor para autorizar a visita."
+    # <jogador> <terreno> <aceitar> <recusar>
+    recebido: "<#00fb9a><white><jogador></white> quer visitar <white><terreno></white>. <aceitar> <recusar>"
+    inexistente: "<gray>Esse pedido de visita não existe mais."
+    # <jogador>
+    aceitou: "<#00fb9a>Você autorizou a visita de <white><jogador></white>."
+    recusou: "<gray>Você recusou a visita de <white><jogador></white>."
+    # <terreno>
+    foi-recusado: "<red>Sua visita a <white><terreno></white> foi recusada."
+
+central:
+  vazia: "<gray>Nenhum terreno recebe visitas com esses filtros."
+  # <quantidade>
+  titulo: "<#00fb9a>▼ Central de terrenos (<quantidade>): <gray>clique para visitar."
+  # <terreno> <dono> <categoria> <visitantes> <visitas> <favoritos> <nota> <descricao>
+  linha: "<hover:show_text:'<gray><descricao>'><#00bfff>○ <white><terreno></white> <gray>de <dono></gray> <dark_gray>[<categoria>]</dark_gray> <#00fb9a>☻ <visitantes></#00fb9a></hover>"
+  linha-avaliada: "<hover:show_text:'<gray><descricao>'><#00bfff>○ <white><terreno></white> <gray>de <dono></gray> <dark_gray>[<categoria>]</dark_gray> <#00fb9a>☻ <visitantes></#00fb9a> <yellow>★ <nota></yellow></hover>"
+
+categoria:
+  residencial: "residencial"
+  comercial: "comercial"
+  agricola: "agrícola"
+  construcao: "construção"
+  turistico: "turístico"
+  nenhuma: "sem categoria"
+  # <terreno> <categoria>
+  mudou: "<#00fb9a>Categoria de <white><terreno></white>: <white><categoria></white>."
+
+favorito:
+  vazio: "<gray>Você não tem terrenos favoritos. Dentro de um, use <click:run_command:'/terreno favorito adicionar'><#00bfff>/terreno favorito adicionar</#00bfff></click>."
+  # <quantidade>
+  titulo: "<#00fb9a>▼ Seus favoritos (<quantidade>): <gray>clique para visitar."
+  # <terreno>
+  adicionado: "<#00fb9a><white><terreno></white> está nos seus favoritos."
+  removido: "<gray><white><terreno></white> saiu dos seus favoritos."
+  ja-tem: "<gray><white><terreno></white> já está nos seus favoritos."
+  nao-tem: "<gray><white><terreno></white> não está nos seus favoritos."
+
+avaliacao:
+  # <maximo>
+  longa: "<red>O comentário pode ter até <maximo> caracteres."
+  propria: "<red>Você faz parte deste terreno, então não pode avaliar."
+  sem-visita: "<red>Conheça o terreno antes: a visita conta quando você sai dele."
+  # <terreno> <nota>
+  feita: "<#00fb9a>Você deu nota <white><nota></white> para <white><terreno></white>."
+  # <terreno>
+  nenhuma: "<gray>Ninguém avaliou <white><terreno></white> ainda."
+  # <terreno> <nota> <quantidade>
+  titulo: "<#00fb9a>▼ Avaliações de <white><terreno></white>: <yellow>★ <nota></yellow> <gray>(<quantidade>)"
+  # <jogador> <estrelas> <comentario> <data>
+  linha: "<yellow><estrelas></yellow> <white><jogador></white> <gray><comentario>"
+
+acesso:
+  nome:
+    privado: "privado"
+    publico: "público"
+    autorizacao: "com autorização"
+    convite: "só convidados"
+  # <terreno> <acesso>
+  mudou: "<#00fb9a>Visitas a <white><terreno></white>: <white><acesso></white>."
+
+boasvindas:
+  # <texto>
+  mudou: "<#00fb9a>Quem entrar vai ler: <white><texto></white>"
+  removida: "<#00fb9a>Mensagem de boas-vindas removida."
+  # <maximo>
+  longa: "<red>A mensagem pode ter até <maximo> caracteres."
+
+entrada:
+  # <terreno>
+  mudou: "<#00fb9a>Os visitantes de <white><terreno></white> agora chegam aqui."
+  removida: "<#00fb9a>Os visitantes de <white><terreno></white> voltaram a chegar no centro."
+
+bloqueio:
+  # <jogador> <terreno>
+  bloqueou: "<#00fb9a><white><jogador></white> não entra mais em <white><terreno></white>."
+  desbloqueou: "<#00fb9a><white><jogador></white> pode entrar em <white><terreno></white> de novo."
+  e-membro: "<red><white><jogador></white> faz parte do terreno. Remova antes com /terreno membro remover."
+  nao-esta: "<red><white><jogador></white> não está bloqueado aqui."
+  # <terreno> <jogadores>
+  vazio: "<gray>Ninguém está bloqueado em <white><terreno></white>."
+  lista: "<#00fb9a>Bloqueados em <white><terreno></white>: <white><jogadores>"
+
+convidado:
+  # <jogador> <terreno>
+  adicionou: "<#00fb9a><white><jogador></white> pode visitar <white><terreno></white> quando quiser."
+  removeu: "<#00fb9a><white><jogador></white> não é mais convidado de <white><terreno></white>."
+  nao-esta: "<red><white><jogador></white> não está entre os convidados."
+  # <jogador> <terreno> <id>
+  recebeu: "<#00fb9a><white><jogador></white> convidou você para visitar <white><terreno></white>. <click:run_command:'/terreno visitar #<id>'><u>[Visitar]</u></click>"
+  # <terreno> <jogadores>
+  vazio: "<gray><white><terreno></white> não tem convidados."
+  lista: "<#00fb9a>Convidados de <white><terreno></white>: <white><jogadores>"
+
+visitantes:
+  # <terreno> <visitas> <visitantes>
+  vazio: "<gray>Ninguém visitou <white><terreno></white> ainda."
+  titulo: "<#00fb9a>▼ Livro de visitantes de <white><terreno></white>: <gray><visitas> visita(s) de <visitantes> pessoa(s)"
+  # <jogador> <visitas> <data> <tempo>
+  linha: "<white> ☻ <jogador> <gray>última em <data>, <visitas> visita(s), <tempo> no total"
+
+portal:
+  # <terreno>
+  criado: "<#00fb9a>Portal para <white><terreno></white> criado aqui."
+  removido: "<#00fb9a>O portal para <white><terreno></white> foi removido."
+  mesmo: "<red>Escolha outro terreno como destino."
+  ocupado: "<red>Já existe um portal neste bloco."
+  # <maximo>
+  limite: "<red>Este terreno pode ter até <maximo> portais."
+  # <terreno>
+  vazio: "<gray><white><terreno></white> não tem portais."
+  titulo: "<#00fb9a>▼ Portais de <white><terreno></white>:"
+  # <terreno> <x> <y> <z>
+  linha: "<light_purple>◈ <white><terreno></white> <gray>em <x>, <y>, <z>"
+
+inatividade:
+  # Para o dono, na hora ou pelo correio. <terreno> <dias>
+  aviso:
+    primeiro-aviso: "<yellow>Ninguém aparece em <white><terreno></white> há <dias> dias. Entrar no servidor já mantém o terreno ativo."
+    segundo-aviso: "<gold>Segundo aviso: ninguém aparece em <white><terreno></white> há <dias> dias."
+    revisao: "<red>Ninguém aparece em <white><terreno></white> há <dias> dias, e a administração vai decidir o que fazer com ele."
+    # Aqui <dias> é por quanto tempo ele pode ser restaurado.
+    liberado: "<red><white><terreno></white> foi liberado por inatividade. Peça à administração em até <dias> dias se quiser o terreno de volta."
+  # Para a administração. <quantidade>
+  pendentes: "<yellow>⚠ <quantidade> terreno(s) parado(s) esperam uma decisão. <click:run_command:'/terreno admin inativos'><#00fb9a><u>[Ver]</u></#00fb9a></click>"
+  # <terreno> <dono> <dias> <id>
+  revisar: "<yellow>⚠ <white><terreno></white>, de <dono>, está parado há <dias> dias. <click:run_command:'/terreno admin inativos'><#00fb9a><u>[Ver]</u></#00fb9a></click>"
+  vazio: "<#00fb9a>Nenhum terreno está parado."
+  # <quantidade>
+  titulo: "<#00fb9a>▼ Terrenos parados <gray>(<quantidade>):"
+  # <id> <terreno> <dono> <dias> <situacao>
+  linha: "<gray>#<id> <white><terreno></white> de <dono>, há <dias> dias: <situacao>"
+  linha-revisao: "<gray>#<id> <white><terreno></white> de <dono>, há <dias> dias: <situacao> <click:run_command:'/terreno admin ir <id>'><#00bfff><u>[Ir]</u></#00bfff></click> <click:run_command:'/terreno admin inativo liberar <id>'><red><u>[Liberar]</u></red></click> <click:run_command:'/terreno admin inativo manter <id>'><#00fb9a><u>[Manter]</u></#00fb9a></click>"
+  situacao:
+    primeiro-aviso: "<yellow>primeiro aviso"
+    segundo-aviso: "<gold>segundo aviso"
+    revisao: "<red>decida"
+    mantido: "<#00fb9a>mantido"
+  # <id>
+  nao-parado: "<red>O terreno <id> não está mais parado."
+  # <terreno>
+  cedo: "<red><white><terreno></white> ainda está no prazo dos avisos."
+  # <terreno> <dono> <dias>
+  confirmar: "<yellow>Tirar <white><terreno></white> de <white><dono></white> por inatividade? Dá para restaurar por <dias> dias. <click:run_command:'/terreno admin inativo liberar confirmar'><red><u>[Liberar]</u></red></click>"
+  # <terreno>
+  liberado: "<#00fb9a><white><terreno></white> está livre. <gray>Se for preciso, use /terreno admin abandonados."
+  mantido: "<#00fb9a><white><terreno></white> continua com o dono, e a contagem recomeçou."
+
+rollback:
+  vazio: "<gray>Não há blocos para desfazer com esses filtros."
+  # <maximo>
+  demais: "<red>São mais de <maximo> registros. Use um tempo ou raio menor."
+  # <blocos> <registros>
+  previa: "<yellow>É assim que <white><blocos></white> bloco(s) vão ficar. Só você está vendo. Itens de baús não voltam. <click:run_command:'/terreno admin rollback confirmar'><#00fb9a><u>[Desfazer]</u></#00fb9a></click> <click:run_command:'/terreno admin rollback cancelar'><red><u>[Cancelar]</u></red></click>"
+  cancelado: "<gray>Prévia encerrada. Nada mudou."
+  em-andamento: "<red>Já há um rollback em andamento. Espere terminar."
+  comecou: "<gray>Trabalhando..."
+  # <blocos> <pulados>
+  feito: "<#00fb9a><white><blocos></white> bloco(s) voltaram. <gray><pulados> ficaram como estão, porque mudaram depois ou têm itens. <click:run_command:'/terreno admin rollback desfazer'><#00bfff><u>[Refazer]</u></#00bfff></click>"
+  refeito: "<#00fb9a><white><blocos></white> bloco(s) ficaram como antes do rollback. <gray><pulados> não mudaram."
+  nada-a-refazer: "<gray>Você não fez nenhum rollback desde que o servidor ligou."
+
+# Escreva [terreno], [visitar] ou [aluguel] na primeira linha de uma placa.
+placa:
+  criada: "<#00fb9a>Placa pronta. Um clique direito nela já funciona."
+  sem-permissao: "<red>Você não pode criar placas do plugin."
+  sem-terreno: "<gray>O terreno desta placa não existe mais."
+  # <terreno>
+  varios: "<red>Há mais de um terreno chamado <white><terreno></white>. Escreva o número dele, como #12."
+  # <terreno> <dono> <visitantes>
+  terreno:
+    linha-1: "<dark_green>[Terreno]"
+    linha-2: "<terreno>"
+    linha-3: "<dono>"
+    linha-4: "<visitantes> visitante(s)"
+  visitar:
+    linha-1: "<dark_blue>[Visitar]"
+    linha-2: "<terreno>"
+    linha-3: "<dono>"
+    linha-4: "<visitantes> visitante(s)"
+  # Também <subterreno> <preco> <prazo>
+  aluguel:
+    linha-1: "<dark_green>[Alugue]"
+    linha-2: "<subterreno>"
+    linha-3: "<preco>"
+    linha-4: "a cada <prazo>"
+  # Também <subterreno> <inquilino>
+  alugado:
+    linha-1: "<dark_red>[Alugado]"
+    linha-2: "<subterreno>"
+    linha-3: "<inquilino>"
+    linha-4: ""
+  # Também <subterreno>
+  sem-oferta:
+    linha-1: "<dark_gray>[Aluguel]"
+    linha-2: "<subterreno>"
+    linha-3: "não está"
+    linha-4: "para alugar"
+  vazia:
+    linha-1: "<dark_gray>[Terreno]"
+    linha-2: "não existe"
+    linha-3: "mais"
+    linha-4: ""
+
+explorar:
+  # <blocos>
+  titulo: "<#00fb9a>▼ Terrenos em volta: <gray>cada quadrado tem <blocos> blocos, e o norte fica em cima."
+  livre: "<dark_gray>▒"
+  voce: "<white>█"
+  seu: "<yellow>█"
+  membro: "<#00fb9a>█"
+  aberto: "<#00bfff>█"
+  fechado: "<red>█"
+  # <terreno> <dono> <onde>
+  detalhe: "<white><terreno></white><newline><gray>de <dono>, em <onde>"
+  legenda: "<white>█</white> <gray>você</gray> <yellow>█</yellow> <gray>seu</gray> <#00fb9a>█</#00fb9a> <gray>participa</gray> <#00bfff>█</#00bfff> <gray>aberto</gray> <red>█</red> <gray>fechado"
+
+estatisticas:
+  # <terreno>
+  titulo: "<#00fb9a>▼ Estatísticas de <white><terreno></white>:"
+  # <blocos> <maximo> <dias>
+  espaco: "<gray>Área: <white><blocos></white> de <maximo> blocos. Criado há <white><dias></white> dia(s)."
+  # <membros> <subterrenos> <alugados>
+  pessoas: "<gray>Membros: <white><membros></white>. Subterrenos: <white><subterrenos></white>, <alugados> alugado(s)."
+  # <visitas> <visitantes> <favoritos> <nota>
+  visitas: "<gray>Visitas: <white><visitas></white> de <white><visitantes></white> pessoa(s). Favorito de <white><favoritos></white>. Nota: <yellow><nota></yellow>"
+  # <colocados> <quebrados> <aluguel>
+  atividade: "<gray>Blocos colocados: <white><colocados></white>. Quebrados: <white><quebrados></white>. Recebido em aluguel: <white><aluguel></white>"
+
+cor:
+  # <cores>
+  opcoes: "<gray>Cores: <white><cores></white>."
+  # <terreno> <cor>
+  mudou: "<#00fb9a>Os limites de <white><terreno></white> agora são da cor <white><cor></white>. <gray>Veja com <click:run_command:'/terreno mapa'><#00bfff>/terreno mapa</#00bfff></click>."
+  removida: "<#00fb9a>Os limites de <white><terreno></white> voltaram à cor comum."
+
+anuncio:
+  fechado: "<red>Só terrenos públicos podem ser anunciados. Use /terreno acesso publico."
+  # <terreno> <preco>
+  confirmar: "<yellow>Anunciar <white><terreno></white> para todo o servidor por <white><preco></white>? <click:run_command:'/terreno anunciar confirmar'><#00fb9a><u>[Anunciar]</u></#00fb9a></click>"
+  # <terreno> <dono> <descricao> <id>
+  texto: "<gradient:#d600d6:#ffe94d>★ Conheça <terreno></gradient> <gray>de <dono>. <descricao></gray> <click:run_command:'/terreno visitar #<id>'><#00fb9a><u>[Visitar]</u></#00fb9a></click>"
+
+reputacao:
+  # <jogador> <pontos> <titulo>
+  titulo: "<#00fb9a>▼ Reputação de <white><jogador></white>: <white><pontos></white> ponto(s), <titulo>"
+  # <pontos> <motivo> <data>
+  ganhou: "<gray><data> <#00fb9a>+<pontos></#00fb9a> por <motivo>"
+  perdeu: "<gray><data> <red>-<pontos></red> por <motivo>"
+  motivo:
+    avaliacao: "uma avaliação"
+    aluguel: "um aluguel"
+    negociacao: "uma negociação"
+    conquista: "uma conquista"
+    administracao: "decisão da administração"
+
+conquista:
+  # <conquista>
+  desbloqueada: "<yellow>★ Conquista desbloqueada: <white><conquista></white>!"
+  # <jogador> <quantidade> <total>
+  titulo: "<#00fb9a>▼ Conquistas de <white><jogador></white>: <quantidade> de <total>"
+  # <conquista> <descricao> <atual> <meta>
+  completa: "<yellow>★ <white><conquista></white> <gray><descricao>"
+  falta: "<dark_gray>☆ <gray><conquista></gray> <descricao> (<atual>/<meta>)"
+  nome:
+    primeiro-terreno: "Lar, doce lar"
+    primeira-visita: "Pode entrar"
+    terreno-famoso: "Ponto turístico"
+    boa-vizinhanca: "Boa vizinhança"
+    dez-homes: "Pé na estrada"
+    explorador: "Explorador"
+    primeiro-subterreno: "Cada um no seu canto"
+    em-ascensao: "Em ascensão"
+    critico: "Crítico"
+    inquilino: "Inquilino"
+    bom-senhorio: "Bom senhorio"
+  descricao:
+    primeiro-terreno: "Crie seu primeiro terreno."
+    primeira-visita: "Receba seu primeiro visitante."
+    terreno-famoso: "Receba 25 visitantes diferentes em seus terrenos."
+    boa-vizinhanca: "Convide 5 jogadores."
+    dez-homes: "Crie 10 homes."
+    explorador: "Visite 10 terrenos diferentes."
+    primeiro-subterreno: "Crie um subterreno."
+    em-ascensao: "Suba 3 níveis de terreno."
+    critico: "Avalie 5 terrenos."
+    inquilino: "Alugue um subterreno."
+    bom-senhorio: "Leve 5 contratos até o fim."
+
+preferencia:
+  titulo: "<#00fb9a>▼ Preferências: <gray>clique para mudar."
+  # <preferencia> <id>
+  ligada: "<click:run_command:'/terreno preferencias <id>'><#00fb9a>✔</#00fb9a> <white><preferencia></white></click>"
+  desligada: "<click:run_command:'/terreno preferencias <id>'><red>✘</red> <gray><preferencia></gray></click>"
+  # <preferencia>
+  ligou: "<#00fb9a>Ligado: <white><preferencia></white>."
+  desligou: "<gray>Desligado: <white><preferencia></white>."
+  nome:
+    pedidos-de-teleporte: "receber pedidos de teleporte"
+    correio: "receber correio de jogadores"
+    aviso-ao-entrar: "ver o nome do terreno ao entrar"
+    alerta-de-invasao: "saber quando alguém insiste em mexer no seu terreno"
+    aviso-de-visita: "saber quando alguém visita seu terreno"
+    anuncios: "ver anúncios de terrenos"
+
+correio:
+  # <quantidade>
+  por-ler: "<#00fb9a>✉ Você tem <white><quantidade></white> mensagem(ns) nova(s). <click:run_command:'/correio'><u>[Ler]</u></click>"
+  vazio: "<gray>Sua caixa está vazia."
+  titulo: "<#00fb9a>▼ Correio:"
+  # <jogador> <texto> <data> <id>
+  nova: "<#00bfff>✉ <white><jogador></white> <dark_gray><data></dark_gray> <white><texto></white> <click:suggest_command:'/correio enviar <jogador> '><#00fb9a><u>[Responder]</u></#00fb9a></click> <click:run_command:'/correio apagar <id>'><red><u>[Apagar]</u></red></click>"
+  lida: "<gray>✉ <jogador> <dark_gray><data></dark_gray> <texto> <click:suggest_command:'/correio enviar <jogador> '><#00fb9a><u>[Responder]</u></#00fb9a></click> <click:run_command:'/correio apagar <id>'><red><u>[Apagar]</u></red></click>"
+  aviso: "<gray>● <dark_gray><data></dark_gray> <texto>"
+  # <jogador>
+  enviado: "<#00fb9a>Mensagem enviada para <white><jogador></white>."
+  nao-recebe: "<red><white><jogador></white> não está recebendo mensagens."
+  cheio: "<red>A caixa de <white><jogador></white> está cheia."
+  chegou: "<#00fb9a>✉ Mensagem nova de <white><jogador></white>. <click:run_command:'/correio'><u>[Ler]</u></click>"
+  # <maximo>
+  longa: "<red>A mensagem pode ter até <maximo> caracteres."
+  apagada: "<gray>Mensagem apagada."
+  limpar: "<yellow>Apagar todas as suas mensagens? <click:run_command:'/correio limpar confirmar'><red><u>[Apagar]</u></red></click>"
+  limpo: "<#00fb9a>Sua caixa foi esvaziada."
+
+teleporte:
+  # <segundos>
+  esperando: "<#00fb9a>Você vai em <white><segundos></white> s. <gray>Fique parado."
+  # <preco>
+  pagou: "<gray>Você pagou <white><preco></white>."
+  cancelado:
+    andou: "<red>Teleporte cancelado porque você se mexeu."
+    dano: "<red>Teleporte cancelado porque você levou dano."
+  recusado:
+    # <tempo>
+    combate: "<red>Você acabou de lutar. Espere <white><tempo></white>."
+    intervalo: "<red>Espere <white><tempo></white> para usar isto de novo."
+    mundo: "<red>Não dá para se teleportar neste mundo ou para ele."
+    # <terreno>
+    terreno: "<red>O destino fica no terreno <white><terreno></white>, que está fechado para você."
+    bloqueado: "<red>Você foi bloqueado no terreno <white><terreno></white>."
+    # <preco>
+    dinheiro: "<red>Isto custa <white><preco></white>, e você não tem esse valor."
+    sem-economia: "<red>Isto é pago, e o servidor está sem economia. Avise a administração."
+    destino: "<red>O destino não existe mais."
+    perigo: "<red>Não há um lugar seguro perto do destino."
+    servidor: "<red>O servidor não deixou o teleporte acontecer."
+
+tpa:
+  # <jogador> <segundos>
+  enviado: "<#00fb9a>Pedido enviado para <white><jogador></white>. <gray>Vale por <segundos> s. Para desistir, use <click:run_command:'/tpcancel'><#00bfff>/tpcancel</#00bfff></click>."
+  # <jogador> <segundos> <aceitar> <recusar>
+  recebido: "<#00fb9a><white><jogador></white> quer ir até você. <gray>Vale por <segundos> s.</gray> <aceitar> <recusar>"
+  recebido-aqui: "<#00fb9a><white><jogador></white> quer que você vá até lá. <gray>Vale por <segundos> s.</gray> <aceitar> <recusar>"
+  botao-aceitar: "<#00fb9a><u>[Aceitar]</u>"
+  botao-recusar: "<red><u>[Recusar]</u>"
+  nenhum: "<gray>Você não tem pedidos de teleporte."
+  # <jogador>
+  aceitou: "<#00fb9a>Você aceitou o pedido de <white><jogador></white>."
+  recusou: "<gray>Você recusou o pedido de <white><jogador></white>."
+  foi-aceito: "<#00fb9a><white><jogador></white> aceitou seu pedido."
+  foi-recusado: "<red><white><jogador></white> recusou seu pedido."
+  foi-cancelado: "<gray><white><jogador></white> desistiu do pedido de teleporte."
+  expirou: "<gray>Seu pedido para <white><jogador></white> expirou sem resposta."
+  cancelou: "<#00fb9a>Pedidos e teleportes cancelados."
+  nada-a-cancelar: "<gray>Você não tem nada para cancelar."
+  bloqueou: "<#00fb9a><white><jogador></white> não pode mais mandar pedidos nem correio para você."
+  desbloqueou: "<#00fb9a><white><jogador></white> foi desbloqueado."
+  # <jogadores>
+  bloqueados: "<gray>Bloqueados: <white><jogadores></white>. Use <#00bfff>/tpblock <jogador></#00bfff> para desbloquear."
+  sem-bloqueados: "<gray>Você não bloqueou ninguém. Use <#00bfff>/tpblock <jogador></#00bfff> para bloquear."
+  recebendo: "<#00fb9a>Você voltou a receber pedidos de teleporte."
+  nao-recebendo: "<#00fb9a>Você não recebe mais pedidos de teleporte. <gray>Use /tptoggle para voltar."
+  # <jogador>
+  problema:
+    voce-mesmo: "<red>Escolha outra pessoa."
+    nao-recebe: "<red><white><jogador></white> não está recebendo pedidos."
+    repetido: "<red>Você já tem um pedido sem resposta para <white><jogador></white>."
+
+back:
+  voltou: "<#00fb9a>Você voltou para onde estava."
+  nenhum: "<gray>Não há um lugar para onde voltar."
+
+home:
+  # <home>
+  criada: "<#00fb9a>Home <white><home></white> criada aqui."
+  movida: "<#00fb9a>Home <white><home></white> trazida para cá."
+  excluida: "<#00fb9a>Home <white><home></white> excluída."
+  chegou: "<#00fb9a>Você chegou em <white><home></white>."
+  principal: "<#00fb9a><white><home></white> agora é a sua home principal."
+  descrita: "<#00fb9a>Descrição de <white><home></white> atualizada."
+  inexistente: "<red>Você não tem uma home chamada <white><home></white>."
+  nome-repetido: "<red>Você já tem uma home chamada <white><home></white>."
+  # <antigo> <home>
+  renomeada: "<#00fb9a>A home <white><antigo></white> agora se chama <white><home></white>."
+  nenhuma: "<gray>Você ainda não tem homes. Use <click:suggest_command:'/sethome '><#00bfff>/sethome</#00bfff></click> para criar uma aqui."
+  sem-principal: "<gray>Diga para qual home ir, ou escolha a principal com <#00bfff>/homes principal</#00bfff>."
+  nome-invalido: "<red>Use até 24 letras sem acento, números, hífen ou sublinhado, sem espaços."
+  # <maximo>
+  limite: "<red>Você já tem o máximo de <white><maximo></white> homes."
+  descricao-longa: "<red>A descrição pode ter até <maximo> caracteres."
+  # <terreno>
+  terreno-alheio: "<red>Você não pode criar uma home no terreno <white><terreno></white>."
+  # <home> <jogador>
+  compartilhada: "<#00fb9a><white><jogador></white> agora pode ir até <white><home></white>."
+  descompartilhada: "<#00fb9a><white><jogador></white> não pode mais ir até <white><home></white>."
+  ja-compartilhada: "<red><white><jogador></white> já pode ir até <white><home></white>."
+  nao-estava-compartilhada: "<red><white><home></white> não é compartilhada com <white><jogador></white>."
+  recebida: "<#00fb9a><white><jogador></white> compartilhou a home <white><home></white> com você. <click:run_command:'/homes amigos'><gray><u>[Ver]</u></gray></click>"
+  nao-compartilhada: "<red><white><jogador></white> não compartilhou uma home chamada <white><home></white> com você."
+  lista:
+    # <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Suas homes (<quantidade> de <maximo>):"
+    # <home> <lugar> <descricao>
+    principal: "<yellow>★ <click:run_command:'/home'><white><home></white></click> <gray><lugar></gray> <dark_gray><descricao>"
+    linha: "<#00bfff>⌂ <white><home></white> <gray><lugar></gray> <dark_gray><descricao>"
+  amigos:
+    vazio: "<gray>Ninguém compartilhou uma home com você."
+    titulo: "<#00fb9a>▼ Homes dos seus amigos:"
+    # <home> <jogador> <descricao>
+    linha: "<#00bfff>⌂ <white><home></white> de <white><jogador></white> <dark_gray><descricao></dark_gray> <gray>/home <jogador> <home>"
+  historico:
+    vazio: "<gray>Ninguém usou suas homes ainda."
+    titulo: "<#00fb9a>▼ Últimas idas às suas homes:"
+    # <data> <jogador> <home>
+    linha: "<gray><data> <white><jogador></white> foi até <white><home></white>"
+
+warp:
+  nenhum: "<gray>Não há warps disponíveis para você."
+  titulo: "<#00fb9a>▼ Warps:"
+  # <warp> <descricao> <preco>
+  linha: "<#00bfff>➤ <white><warp></white> <gray><descricao>"
+  linha-paga: "<#00bfff>➤ <white><warp></white> <yellow>(<preco>)</yellow> <gray><descricao>"
+  # <warp>
+  chegou: "<#00fb9a>Você chegou em <white><warp></white>."
+  inexistente: "<red>Não há um warp chamado <white><warp></white>."
+  sem-permissao: "<red>Você não pode usar o warp <white><warp></white>."
+  repetido: "<red>Já existe um warp chamado <white><warp></white>."
+  criado: "<#00fb9a>Warp <white><warp></white> criado aqui."
+  excluido: "<#00fb9a>Warp <white><warp></white> excluído."
+  movido: "<#00fb9a>Warp <white><warp></white> trazido para cá."
+  alterado: "<#00fb9a>Warp <white><warp></white> atualizado."
+  aberto: "<#00fb9a>Todos podem usar o warp <white><warp></white>."
+  fechado: "<#00fb9a>Agora o warp <white><warp></white> exige a permissão."
+  # <warp> <preco>
+  custo: "<#00fb9a>Usar o warp <white><warp></white> agora custa <white><preco></white>."
+  # <warp> <tempo>
+  espera: "<#00fb9a>O intervalo do warp <white><warp></white> agora é de <white><tempo></white>."
+  sem-item: "<red>Segure o item que vai ser o ícone."
+  permissao-invalida: "<red>Use só letras, números, ponto, hífen e sublinhado."
+
+protecao:
+  # Aparece acima da barra de itens. <terreno>
+  negado: "<red>Você não tem permissão no terreno <white><terreno></white>."
+  # Mostrada a quem tenta entrar enquanto a proteção está parada por uma falha.
+  entrada-bloqueada: "<red>O servidor está em manutenção: a proteção dos terrenos não iniciou."
+
+admin:
+  reload:
+    sucesso: "<prefixo><green>Configurações recarregadas."
+    # <motivo>
+    erro: "<prefixo><red>Nada foi alterado. Corrija o problema e tente de novo: <motivo>"
+    protecao-parada: "<prefixo><red>A proteção dos terrenos falhou e ninguém novo pode entrar. Veja o console."
+    # <antigo> <novo>
+    reinicio-necessario: "<prefixo><yellow>O arquivo do banco só muda de <antigo> para <novo> quando o servidor reiniciar."
+  bypass:
+    ligado: "<prefixo><yellow>Bypass ligado. Suas ações nos terrenos dos outros ficam registradas."
+    desligado: "<prefixo><green>Bypass desligado."
+  abandonados:
+    vazio: "<prefixo><gray>Não há terrenos abandonados."
+    # <quantidade>
+    titulo: "<prefixo><gray>Terrenos abandonados: <quantidade>"
+    # <id> <terreno> <dono> <mundo> <x> <z> <restaurar>
+    linha: "<gray>#<id> <white><terreno></white> de <dono>, em <mundo> (<x>, <z>) <restaurar>"
+    botao: "<#00fb9a><u>[Restaurar]</u>"
+    # <id>
+    inexistente: "<prefixo><red>Não há terreno abandonado com o número <id>."
+    # <terreno> <dono>
+    restaurado: "<prefixo><green>O terreno <terreno> voltou para <dono>."
+    area-ocupada: "<prefixo><red>A área de <terreno> já tem outro terreno."
+  terreno:
+    # <id>
+    inexistente: "<red>Não há terreno com o número <id>. Veja em /terreno admin listar."
+    # <quantidade>
+    todos: "<#00fb9a>▼ Todos os terrenos <gray>(<quantidade>):"
+    # <jogador> <quantidade>
+    de-jogador: "<#00fb9a>▼ Terrenos de <white><jogador></white> <gray>(<quantidade>):"
+    # <id> <terreno> <dono> <onde> <blocos> <nivel>
+    linha: "<gray>#<id> <white><hover:show_text:'<nivel>, <blocos> blocos'><terreno></hover></white> de <dono>, em <onde> <click:run_command:'/terreno admin ir <id>'><#00bfff><u>[Ir]</u></#00bfff></click>"
+    # <jogador> <lugar> <cargo> <permissoes>
+    permissoes: "<#00fb9a>▼ <white><jogador></white> em <white><lugar></white> <gray>(<cargo>):<newline><permissoes>"
+    bloqueado: "<red>Esse jogador está bloqueado neste terreno."
+    sem-sobreposicoes: "<#00fb9a>Nenhum terreno está em cima de outro."
+    # <quantidade>
+    sobreposicoes: "<red>⚠ <quantidade> par(es) de terrenos no mesmo lugar:"
+    historico: "<#00fb9a>▼ O que foi feito nos terrenos:"
+    historico-vazio: "<gray>Não há registros aqui."
+    # <terreno> <dono> <dias>
+    confirmar-remocao: "<yellow>Tirar <white><terreno></white> de <white><dono></white>? Os aluguéis terminam, e dá para restaurar por <dias> dias. <click:run_command:'/terreno admin deletar confirmar'><red><u>[Tirar]</u></red></click>"
+    # <terreno> <id>
+    removido: "<#00fb9a><white><terreno></white> não é mais de ninguém. <click:suggest_command:'/terreno admin restaurar <id>'><#00bfff><u>[Restaurar]</u></#00bfff></click>"
+    # <terreno>
+    dono-removido: "<yellow>A administração tirou <white><terreno></white> de você. Fale com a equipe se tiver dúvidas."
+    foi-levado: "<yellow>A administração levou você para <white><terreno></white>."
+    # <jogador> <terreno>
+    levou: "<#00fb9a><white><jogador></white> está em <white><terreno></white>."
+  numeros:
+    titulo: "<#00fb9a>▼ Números do servidor:"
+    # <terrenos> <donos> <blocos> <abandonados>
+    terrenos: "<gray>Terrenos: <white><terrenos></white> de <white><donos></white> dono(s), com <white><blocos></white> blocos. Abandonados: <white><abandonados></white>"
+    # <niveis>
+    niveis: "<gray>Níveis: <white><niveis>"
+    # <membros> <subterrenos> <alugados>
+    pessoas: "<gray>Membros: <white><membros></white>. Subterrenos: <white><subterrenos></white>, <white><alugados></white> alugado(s)"
+    # <visitas> <registros>
+    registros: "<gray>Visitas: <white><visitas></white>. Registros guardados: <white><registros></white>"
+  importar:
+    sem-arquivos: "<red>Não achei os arquivos do GriefPrevention em plugins/GriefPreventionData. Se ele guarda os dados em MySQL, esta importação não serve."
+    lendo: "<gray>Lendo os terrenos do GriefPrevention..."
+    nada: "<#00fb9a>Não há nada novo para trazer."
+    titulo: "<#00fb9a>▼ O que vem do GriefPrevention:"
+    # <terrenos> <subterrenos> <pessoas>
+    terrenos: "<gray>Terrenos: <white><terrenos></white>, com <white><subterrenos></white> subterreno(s) e <white><pessoas></white> permissão(ões) de jogadores."
+    # <jogadores> <blocos>
+    blocos: "<gray>Saldo: <white><jogadores></white> jogador(es) recebem <white><blocos></white> blocos ao todo."
+    # <quantidade> <motivo>
+    fora: "<yellow>Ficam de fora: <white><quantidade></white> <motivo>."
+    # <numero> <onde>
+    fora-lugar: "<gray>○ #<numero> em <onde>"
+    # <quantidade>
+    fora-mais: "<gray>E mais <quantidade>. A lista completa está no console."
+    motivo:
+      administracao: "terreno(s) da administração, que não têm dono"
+      mundo: "em mundo que não está carregado"
+      ocupado: "em cima de um terreno que já existe aqui"
+      repetido: "que já vieram antes"
+      sem-terreno: "parte(s) de um terreno que não foi encontrado"
+    # <quantidade>
+    grupos: "<yellow><quantidade> permissão(ões) eram de grupos, que não existem aqui. Elas não vêm."
+    # <arquivos>
+    ilegiveis: "<red>Não consegui ler: <white><arquivos>"
+    confirmar: "<yellow>Um backup é feito antes. <click:run_command:'/terreno admin importar griefprevention confirmar'><#00fb9a><u>[Importar]</u></#00fb9a></click>"
+    importando: "<gray>Fazendo o backup e importando..."
+    # <terrenos> <arquivo>
+    pronto: "<#00fb9a>Pronto: <white><terrenos></white> terreno(s) importado(s). O backup de antes é <white><arquivo></white>."
+    tire-o-outro: "<yellow>Agora desligue o servidor e tire o GriefPrevention da pasta plugins, ou os dois vão proteger os mesmos lugares."
+  # <jogador> <pontos> <titulo>
+  reputacao: "<#00fb9a><white><jogador></white> agora tem <white><pontos></white> ponto(s): <titulo>"
+  mundos:
+    titulo: "<#00fb9a>▼ Mundos com terrenos:"
+    # <mundo> <quantidade> <identificador>
+    linha: "<gray>○ <white><mundo></white>: <quantidade> terreno(s)"
+    perdido: "<red>⚠ Mundo que não existe mais: <quantidade> terreno(s). <gray>Se ele foi copiado ou recriado, <click:suggest_command:'/terreno admin mundos associar <identificador> '><#00bfff><u>[escolha o mundo novo]</u></#00bfff></click>"
+    inexistente: "<red>Não encontrei esse mundo. Veja em /terreno admin mundos."
+    # <mundo>
+    existe: "<red>O mundo <white><mundo></white> ainda existe. Só dá para mudar os terrenos de um mundo que sumiu."
+    ocupado: "<red>Em <white><mundo></white> já há terrenos no mesmo lugar."
+    # <mundo> <quantidade>
+    associado: "<#00fb9a><quantidade> terreno(s) agora ficam em <white><mundo></white>."
+  backup:
+    iniciado: "<prefixo><gray>Criando backup..."
+    # <arquivo>
+    sucesso: "<prefixo><green>Backup criado: <arquivo>"
+    erro: "<prefixo><red>O backup falhou. Veja o motivo no console."
+  status:
+    # <versao>
+    titulo: "<prefixo><gray>Versão <versao>"
+    # <esquema> <tamanho>
+    banco: "<gray>Banco de dados: <green>conectado</green>, estrutura <esquema>, <tamanho> KB"
+    banco-erro: "<gray>Banco de dados: <red>sem resposta</red>. Veja o motivo no console."
+    # <modulo> <estado>
+    modulo: "<gray>Módulo <modulo>: <estado>"
+  estado:
+    ativo: "<green>ativo"
+    desativado: "<dark_gray>desativado na configuração"
+    falhou: "<red>falhou ao iniciar (veja o console)"
+    dependencia: "<yellow>parado: depende de um módulo que não está ativo"

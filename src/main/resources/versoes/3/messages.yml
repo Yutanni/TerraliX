@@ -1,0 +1,434 @@
+# TerraliX - mensagens
+# Formato MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# <prefixo> pode ser usado em qualquer mensagem. Os outros marcadores disponíveis
+# estão indicados acima de cada mensagem.
+# Se você apagar uma mensagem, o plugin usa o texto original.
+
+# Não altere: o plugin usa este número para reconhecer o formato do arquivo.
+versao-mensagens: 3
+
+prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
+
+so-jogadores: "<red>Só jogadores podem usar este comando."
+erro-ao-gravar: "<red>Não foi possível salvar. Tente de novo e, se continuar, avise a administração."
+# <comando>
+uso: "<gray>Use <#00bfff><comando>"
+# <jogador>
+jogador-desconhecido: "<red>Ninguém chamado <white><jogador></white> entrou neste servidor."
+nada-a-confirmar: "<red>Não há nada para confirmar, ou o prazo acabou. Repita o comando."
+
+ajuda:
+  titulo: "<#00fb9a>▼ Comandos disponíveis:"
+  # <comando> <descricao>
+  linha: "<#00bfff><comando></#00bfff> <dark_gray>-</dark_gray> <gray><descricao>"
+  # <pagina> <paginas> <anterior> <proxima>
+  paginas: "<#00fb9a>Página <white><pagina></white>/<paginas> <anterior><proxima>"
+  anterior: "<white>◄ anterior "
+  proxima: "<white>próxima ► "
+  descricao:
+    ajuda: "mostra esta lista"
+    proteger: "entrega a Pá de Proteção"
+    criar: "escolhe o nome do próximo terreno"
+    cancelar: "cancela a seleção"
+    deletar: "exclui o terreno em que você está"
+    info: "mostra os dados do terreno em que você está"
+    listar: "lista os seus terrenos"
+    mapa: "mostra os limites dos terrenos próximos"
+    nome: "muda o nome do terreno"
+    descricao: "muda a descrição; sem texto, remove"
+    expandir: "aumenta o terreno para onde você olha, ou na direção escolhida"
+    reduzir: "diminui o terreno"
+    evoluir: "sobe o nível do terreno"
+    transferir: "passa o terreno para outro jogador"
+    abandonar: "deixa o terreno e libera a área"
+    trust: "convida um jogador como construtor"
+    untrust: "tira um jogador do terreno"
+    membro-listar: "mostra quem faz parte do terreno"
+    membro-adicionar: "convida um jogador"
+    membro-remover: "tira um jogador do terreno"
+    membro-promover: "sobe o cargo de um membro"
+    membro-rebaixar: "desce o cargo de um membro"
+    membro-cargo: "escolhe o cargo de um membro"
+    membro-cancelar: "cancela um convite sem resposta"
+    membro-convites: "mostra os últimos convites do terreno"
+    convites: "mostra os convites que você recebeu"
+    sair: "deixa de fazer parte do terreno em que você está"
+    permissao: "mostra o que cada um pode fazer no terreno"
+    permissao-cargo: "muda o que um cargo pode fazer"
+    permissao-jogador: "muda o que um jogador pode fazer"
+    sub-criar: "cria um subterreno com dois cliques da ferramenta"
+    sub-listar: "lista os subterrenos do terreno"
+    sub-info: "mostra os dados do subterreno em que você está"
+    sub-nome: "muda o nome do subterreno"
+    sub-altura: "muda a altura do subterreno"
+    sub-restrito: "limita o subterreno a quem for autorizado"
+    sub-autorizar: "libera tudo no subterreno para um jogador"
+    sub-desautorizar: "tira as permissões dadas a um jogador no subterreno"
+    sub-permissao: "mostra e muda as permissões só do subterreno"
+    sub-deletar: "exclui o subterreno"
+    bypass: "liga ou desliga o acesso a todos os terrenos"
+    status: "mostra o estado do plugin"
+    reload: "recarrega config.yml e messages.yml"
+    backup: "cria um backup do banco de dados"
+    abandonados: "lista os terrenos abandonados"
+    restaurar: "devolve um terreno abandonado ao dono"
+
+# Nomes dos cargos nas mensagens. Nos comandos, use sempre os nomes originais em minúsculas.
+cargo:
+  dono: "<gold>Dono</gold>"
+  administrador: "<red>Administrador</red>"
+  moderador: "<#00bfff>Moderador</#00bfff>"
+  construtor: "<yellow>Construtor</yellow>"
+  membro: "<#00fb9a>Membro</#00fb9a>"
+  visitante: "<gray>Visitante</gray>"
+
+# O item que /proteger entrega.
+ferramenta:
+  nome: "<gradient:#d600d6:#ffe94d>Pá de Proteção"
+  descricao: "<gray>Clique com o botão direito em dois cantos."
+  entregue: "<#00fb9a>Você recebeu a Pá de Proteção."
+  ja-tem: "<gray>Você já tem uma Pá de Proteção."
+  sem-espaco: "<red>Seu inventário está cheio."
+  aguarde: "<red>Espere um minuto para pedir outra Pá de Proteção."
+
+selecao:
+  # <x> <z>
+  primeiro-canto: "<#00fb9a>Primeiro canto do terreno definido. <gray>Clique com o botão direito para definir o segundo canto."
+  outro-canto: "<gray>O primeiro canto continua marcado. Clique em outro lugar para o segundo."
+  # <terreno>
+  ocupado: "<red>Este lugar já faz parte do terreno <white><terreno></white>."
+  cancelada: "<#00fb9a>Seleção de área para o terreno cancelada."
+  nenhuma: "<gray>Você não tem nada selecionado."
+
+terreno:
+  desativado: "<red>Os terrenos estão desativados neste servidor."
+  fora: "<red>Você não está dentro de um terreno."
+  nao-e-seu: "<red>Este terreno não é seu."
+  cargo-insuficiente: "<red>Seu cargo neste terreno não permite isso."
+  salvando: "<yellow>A alteração anterior deste terreno ainda está sendo salva. Tente de novo."
+  # Todas aceitam <largura> <comprimento> <blocos>, os tamanhos da área marcada.
+  problema:
+    mundo: "Não é permitido criar terrenos neste mundo."
+    # <lado>
+    estreito: "A área tem <largura>×<comprimento> blocos, e cada lado precisa ter pelo menos <lado>."
+    # <maximo>
+    grande: "A área tem <blocos> blocos (<largura>×<comprimento>), e o limite é <maximo>."
+    # <quantidade>
+    quantidade: "Você já tem o máximo de <quantidade> terrenos."
+    # <saldo>
+    saldo: "Seus terrenos passariam do seu saldo de <saldo> blocos."
+    sobreposicao: "A área invade outro terreno."
+    subterreno: "Um subterreno ficaria de fora. Exclua o subterreno antes."
+    nome: "O dono já tem um terreno com este nome."
+  criar:
+    como: "<gray>Com a Pá de Proteção na mão, clique com o botão direito em dois cantos opostos. Se não tiver uma, use <click:run_command:'/proteger'><#00bfff>/proteger</#00bfff></click>."
+    # <terreno>
+    nome-escolhido: "<#00fb9a>Seu próximo terreno vai se chamar <white><terreno></white>."
+    # <motivo>
+    recusado: "<red><motivo>"
+    # <terreno> <blocos>
+    sucesso: "<#00fb9a>Você reivindicou <white><terreno></white> com sucesso usando ■ <blocos> blocos.<newline><gray>Dentro dele, use <click:suggest_command:'/terreno nome '><#00bfff>/terreno nome</#00bfff></click> para mudar o nome e <click:suggest_command:'/trust '><#00bfff>/trust</#00bfff></click> para convidar alguém."
+  deletar:
+    # <terreno>
+    confirmar: "<yellow>Excluir <white><terreno></white>? Isso não pode ser desfeito. <click:run_command:'/terreno deletar confirmar'><red><u>[Confirmar]</u></red></click>"
+    nada-a-confirmar: "<red>Não há exclusão para confirmar. Use /terreno deletar dentro do terreno."
+    # <terreno>
+    sucesso: "<#00fb9a>Terreno <white><terreno></white> excluído."
+  info:
+    # <terreno> <id>
+    titulo: "<#00fb9a>▼ Terreno <white><terreno></white> <dark_gray>#<id>"
+    # <descricao>
+    descricao: "<gray><italic><descricao>"
+    # <dono>
+    dono: "<gray>Dono: <white><dono>"
+    # <largura> <comprimento> <blocos> <x1> <z1> <x2> <z2>
+    area: "<gray>Área: <#00fb9a>■ <blocos> (<largura>×<comprimento>)</#00fb9a>, de <x1>, <z1> até <x2>, <z2>"
+    # <nivel> <area>
+    nivel: "<gray>Nível: <white><nivel></white>, até <area> blocos"
+    # <membros> <maximo-membros> <subterrenos> <maximo-subterrenos>
+    pessoas: "<gray>Membros: <white><membros></white> de <maximo-membros>. Subterrenos: <white><subterrenos></white> de <maximo-subterrenos>"
+    # <cargo>
+    seu-cargo: "<gray>Seu cargo aqui: <cargo>"
+    # <data>
+    criado: "<gray>Criado em <white><data>"
+  listar:
+    vazio: "<gray>Você ainda não tem terrenos."
+    # <jogador> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Lista dos terrenos de <jogador> (<quantidade> de <maximo>):"
+    # Só aparece quando há um saldo de blocos no config.yml. <usados> <saldo>
+    saldo: "<gray>Blocos usados: <white><usados></white> de <saldo>"
+    # <opcoes>
+    ordem: "<white> (<opcoes>)"
+    # <opcao>
+    ordem-atual: "<#00fb9a><u><opcao></u>"
+    ordem-outra: "<white><hover:show_text:'Clique para ordenar assim'><opcao></hover>"
+    por:
+      mundo: "mundo"
+      tamanho: "tamanho"
+      subterrenos: "subterrenos"
+      nome: "nome"
+    # <mundo> <terreno> <x> <z> <blocos> <largura> <comprimento> <subterrenos> <membros>
+    linha: "<#00bfff><hover:show_text:'O mundo, o nome e o centro do terreno'>○ <mundo>/<terreno> (<x>, <z>)</hover></#00bfff>  <#00fb9a><hover:show_text:'Blocos usados'>■ <blocos> (<largura>×<comprimento>)</hover>  <hover:show_text:'Subterrenos'>◇ <subterrenos></hover>  <hover:show_text:'Membros'>☻ <membros></hover>"
+    # <pagina> <paginas> <anterior> <proxima> <numeros>
+    paginas: "<#00fb9a>Página <white><pagina></white>/<paginas> <anterior><proxima><white>(<numeros>)"
+    anterior: "<white>◄ "
+    proxima: "<white>► "
+    # <opcao>
+    pagina-atual: "<#00fb9a><opcao>"
+    pagina-outra: "<white><opcao>"
+  mapa:
+    # <distancia>
+    vazio: "<gray>Não há terrenos a até <distancia> blocos."
+    # <quantidade>
+    mostrando: "<#00fb9a>Mostrando <quantidade> terreno(s): <gray><yellow>amarelo</yellow> é seu, <green>verde</green> é onde você participa, <red>vermelho</red> é de outra pessoa."
+  nome:
+    # <terreno>
+    sucesso: "<#00fb9a>O terreno agora se chama <white><terreno></white>."
+    invalido: "<red>Use até 32 caracteres: letras, números, espaço, hífen, apóstrofo e sublinhado."
+    # <terreno>
+    repetido: "<red>Você já tem um terreno chamado <terreno>."
+  descricao:
+    sucesso: "<#00fb9a>Descrição atualizada."
+    removida: "<#00fb9a>Descrição removida."
+    # <maximo>
+    longa: "<red>A descrição pode ter até <maximo> caracteres."
+  tamanho:
+    # <motivo>
+    recusado: "<red><motivo>"
+    sumiria: "<red>O terreno não tem esse tanto de blocos para tirar."
+    # <direcoes>
+    direcao: "<red>Direções: <direcoes>."
+    # <terreno> <blocos> <largura> <comprimento>
+    expandido: "<#00fb9a><white><terreno></white> agora tem ■ <blocos> blocos (<largura>×<comprimento>)."
+    reduzido: "<#00fb9a><white><terreno></white> agora tem ■ <blocos> blocos (<largura>×<comprimento>). O que ficou de fora não está mais protegido."
+  nivel:
+    # <nivel>
+    maximo: "<gray>Este terreno já está no nível mais alto: <white><nivel></white>."
+    # <nivel> <proximo> <area> <membros> <subterrenos>
+    proximo: "<#00fb9a>De <white><nivel></white> para <white><proximo></white>: <gray>até <area> blocos, <membros> membros e <subterrenos> subterrenos."
+    # <dias>
+    falta-tempo: "<red>O terreno precisa existir por mais <dias> dia(s)."
+    # <experiencia> <atual>
+    falta-experiencia: "<red>Você precisa de <experiencia> níveis de experiência e tem <atual>."
+    # <proximo> <experiencia>
+    confirmar: "<yellow>Evoluir gasta <white><experiencia></white> níveis da sua experiência. <click:run_command:'/terreno evoluir confirmar'><#00fb9a><u>[Evoluir]</u></#00fb9a></click>"
+    # <terreno> <nivel>
+    sucesso: "<#00fb9a><white><terreno></white> agora é <white><nivel></white>! <gray>Use <#00bfff>/terreno expandir</#00bfff> para crescer."
+  transferir:
+    # <jogador>
+    offline: "<red><white><jogador></white> precisa estar no servidor para receber o terreno."
+    ja-e-dono: "<red><white><jogador></white> já é dono deste terreno."
+    # <terreno> <jogador>
+    confirmar: "<yellow>Passar <white><terreno></white> para <white><jogador></white>? Você perde o acesso a ele. <click:run_command:'/terreno transferir confirmar'><red><u>[Confirmar]</u></red></click>"
+    # <jogador>
+    aguardando: "<gray>Esperando <white><jogador></white> aceitar."
+    # <jogador> <terreno> <blocos>
+    oferta: "<#00fb9a><white><jogador></white> quer passar o terreno <white><terreno></white> (■ <blocos> blocos) para você. <click:run_command:'/terreno transferencia aceitar'><u>[Aceitar]</u></click> <click:run_command:'/terreno transferencia recusar'><red><u>[Recusar]</u></red></click>"
+    sem-oferta: "<red>Ninguém está passando um terreno para você, ou o prazo acabou."
+    # <terreno>
+    recebido: "<#00fb9a>O terreno <white><terreno></white> agora é seu."
+    # <terreno> <jogador>
+    sucesso: "<#00fb9a>O terreno <white><terreno></white> agora é de <white><jogador></white>."
+    recusou: "<gray>Você recusou o terreno."
+    # <jogador>
+    foi-recusado: "<red><white><jogador></white> recusou o terreno."
+    # Todas aceitam <jogador> <terreno>.
+    problema:
+      quantidade: "<red><jogador> já tem o máximo de terrenos."
+      saldo: "<red><jogador> não tem saldo de blocos para este terreno."
+      nome: "<red><jogador> já tem um terreno chamado <terreno>. Mude o nome antes."
+  abandonar:
+    # <terreno> <dias>
+    confirmar: "<yellow>Abandonar <white><terreno></white>? A área fica livre para qualquer um. Por <dias> dias, só a administração pode trazer o terreno de volta. <click:run_command:'/terreno abandonar confirmar'><red><u>[Confirmar]</u></red></click>"
+    # <terreno>
+    sucesso: "<#00fb9a>Você abandonou <white><terreno></white>."
+
+membro:
+  desativado: "<red>Os membros estão desativados neste servidor."
+  # <cargos>
+  cargo-desconhecido: "<red>Cargos: <cargos>."
+  # <cargo>
+  cargo-alto: "<red>Você não pode mexer no cargo <cargo>."
+  # <jogador>
+  nao-participa: "<red><white><jogador></white> não faz parte deste terreno."
+  e-o-dono: "<red><white><jogador></white> é o dono do terreno."
+  # <jogador> <cargo>
+  no-topo: "<red><white><jogador></white> já tem o cargo mais alto."
+  no-fundo: "<red><white><jogador></white> já tem o cargo mais baixo. Para tirar do terreno, use /terreno membro remover."
+  # <jogador> <cargo>
+  cargo-mudou: "<#00fb9a><white><jogador></white> agora é <cargo>."
+  # <terreno> <cargo>
+  voce-mudou: "<#00fb9a>Você agora é <cargo> no terreno <white><terreno></white>."
+  # <jogador> <terreno>
+  removido: "<#00fb9a><white><jogador></white> não faz mais parte de <white><terreno></white>."
+  saiu: "<gray><white><jogador></white> saiu do terreno <white><terreno></white>."
+  # <terreno>
+  voce-saiu: "<gray>Você não faz mais parte do terreno <white><terreno></white>."
+  sair:
+    dono: "<red>Você é o dono. Use /terreno transferir ou /terreno abandonar."
+    nao-participa: "<red>Você não faz parte deste terreno."
+    # <terreno>
+    confirmar: "<yellow>Sair de <white><terreno></white>? Para voltar, você precisa de outro convite. <click:run_command:'/terreno sair confirmar'><red><u>[Sair]</u></red></click>"
+  listar:
+    # <terreno> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Membros de <white><terreno></white> (<quantidade> de <maximo>):"
+    # <jogador> <cargo>
+    linha: "<white> ☻ <jogador> <dark_gray>-</dark_gray> <cargo>"
+    convidado: "<gray> ☻ <jogador> <dark_gray>-</dark_gray> <cargo> <dark_gray>(convite sem resposta)"
+
+convite:
+  # <terreno> <jogador> <cargo> <horas> <aceitar> <recusar>
+  recebido: "<#00fb9a><white><jogador></white> convidou você para o terreno <white><terreno></white> como <cargo>. <gray>Vale por <horas> h.</gray> <aceitar> <recusar>"
+  botao-aceitar: "<#00fb9a><u>[Aceitar]</u>"
+  botao-recusar: "<red><u>[Recusar]</u>"
+  nenhum: "<gray>Você não tem convites."
+  inexistente: "<red>Esse convite não existe mais."
+  # <jogador> <cargo>
+  enviado: "<#00fb9a>Convite enviado para <white><jogador></white> como <cargo>."
+  offline: "<gray>A pessoa não está no servidor e vai ver o convite quando entrar."
+  # <jogador>
+  nao-enviado: "<red>Não há convite sem resposta para <white><jogador></white>."
+  cancelado: "<#00fb9a>O convite de <white><jogador></white> foi cancelado."
+  # <terreno> <cargo>
+  aceito: "<#00fb9a>Você agora é <cargo> no terreno <white><terreno></white>."
+  # <terreno>
+  recusado: "<gray>Você recusou o convite para <white><terreno></white>."
+  sem-vaga: "<red><white><terreno></white> já está com o máximo de membros."
+  foi-cancelado: "<gray>O convite para o terreno <white><terreno></white> foi cancelado."
+  expirou: "<gray>O convite para o terreno <white><terreno></white> expirou."
+  # <jogador> <terreno>
+  foi-aceito: "<#00fb9a><white><jogador></white> entrou no terreno <white><terreno></white>."
+  foi-recusado: "<gray><white><jogador></white> recusou o convite para <white><terreno></white>."
+  expirou-enviado: "<gray>O convite de <white><jogador></white> para <white><terreno></white> expirou sem resposta."
+  # <jogador>
+  problema:
+    ja-participa: "<red><white><jogador></white> já faz parte deste terreno."
+    ja-convidado: "<red><white><jogador></white> já tem um convite sem resposta."
+    muitos: "<red>Este terreno tem convites demais sem resposta. Cancele um com /terreno membro cancelar."
+    lotado: "<red>Não há mais vagas de membro, contando os convites sem resposta. Subir o nível do terreno abre mais vagas."
+  historico:
+    vazio: "<gray>Este terreno nunca enviou convites."
+    # <terreno>
+    titulo: "<#00fb9a>▼ Últimos convites de <white><terreno></white>:"
+    # <data> <jogador> <cargo> <autor> <estado>
+    linha: "<gray><data> <white><jogador></white> como <cargo>, por <autor>: <estado>"
+  estado:
+    pendente: "<yellow>sem resposta"
+    aceito: "<#00fb9a>aceito"
+    recusado: "<red>recusado"
+    cancelado: "<gray>cancelado"
+    expirado: "<gray>expirado"
+
+permissao:
+  # <lugar>
+  titulo: "<#00fb9a>▼ Permissões em <white><lugar></white>:"
+  # <alvo> <permissoes>
+  linha: "<white><alvo></white><dark_gray>:</dark_gray> <permissoes>"
+  # <permissao>
+  permitida: "<#00fb9a>✔<permissao></#00fb9a>"
+  negada: "<dark_gray>✘<permissao></dark_gray>"
+  # <permissoes>
+  desconhecida: "<red>Permissões: <permissoes>."
+  valor-desconhecido: "<red>Use permitir, negar ou padrao."
+  voce-nao-tem: "<red>Você não pode dar uma permissão que você mesmo não tem."
+  # <alvo> <permissao> <lugar>
+  mudou-permitir: "<#00fb9a>Em <white><lugar></white>, <alvo> agora pode: <white><permissao></white>."
+  mudou-negar: "<#00fb9a>Em <white><lugar></white>, <alvo> não pode mais: <white><permissao></white>."
+  mudou-padrao: "<#00fb9a>Em <white><lugar></white>, <alvo> voltou ao padrão em: <white><permissao></white>."
+
+sub:
+  fora: "<red>Você não está dentro de um subterreno."
+  # <subterreno> <maximo>
+  problema:
+    fora: "<red>O subterreno precisa ficar inteiro dentro do terreno."
+    sobreposicao: "<red>A área invade outro subterreno. Para separar andares, mude a altura do outro com /terreno sub altura."
+    quantidade: "<red>Este terreno já tem o máximo de <maximo> subterrenos. Subir o nível libera mais."
+    nome: "<red>Este terreno já tem um subterreno chamado <white><subterreno></white>."
+  criar:
+    # <subterreno> <terreno>
+    como: "<#00fb9a>Criando o subterreno <white><subterreno></white>. <gray>Com a Pá de Proteção, clique com o botão direito em dois cantos dentro de <white><terreno></white>."
+    # <terreno>
+    fora: "<red>Clique dentro de <white><terreno></white>. <gray>Para desistir, use <click:run_command:'/terreno cancelar'><#00bfff>/terreno cancelar</#00bfff></click>."
+    # <subterreno>
+    primeiro-canto: "<#00fb9a>Primeiro canto de <white><subterreno></white> definido. <gray>Clique com o botão direito para definir o segundo."
+    # <subterreno> <blocos>
+    sucesso: "<#00fb9a>Subterreno <white><subterreno></white> criado com ■ <blocos> blocos.<newline><gray>Dentro dele, use <click:run_command:'/terreno sub restrito sim'><#00bfff>/terreno sub restrito sim</#00bfff></click> para deixar só quem você autorizar."
+  listar:
+    vazio: "<gray>Este terreno não tem subterrenos."
+    # <terreno> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Subterrenos de <white><terreno></white> (<quantidade> de <maximo>):"
+    # <subterreno> <x> <z> <blocos>
+    linha: "<#00bfff>◇ <subterreno> (<x>, <z>)</#00bfff>  <#00fb9a>■ <blocos>"
+  info:
+    # <subterreno> <terreno>
+    titulo: "<#00fb9a>▼ Subterreno <white><subterreno></white> de <terreno>"
+    # <x1> <z1> <x2> <z2> <de> <ate>
+    area: "<gray>De <x1>, <z1> até <x2>, <z2>. Altura: <de> até <ate>"
+    restrito: "<yellow>Restrito: só o dono, os administradores e quem foi autorizado podem mexer aqui."
+    # <jogadores>
+    autorizados: "<gray>Autorizados: <white><jogadores>"
+  # <subterreno>
+  renomeado: "<#00fb9a>O subterreno agora se chama <white><subterreno></white>."
+  altura:
+    invalida: "<red>Informe duas alturas, da menor para a maior, como 60 70. Você também pode usar base e topo."
+    # <subterreno> <de> <ate>
+    sucesso: "<#00fb9a><white><subterreno></white> agora vai de <de> até <ate>."
+  # <subterreno>
+  restrito:
+    ligado: "<#00fb9a><white><subterreno></white> agora é restrito. <gray>Use <#00bfff>/terreno sub autorizar</#00bfff> para liberar alguém."
+    desligado: "<#00fb9a><white><subterreno></white> voltou a seguir os cargos do terreno."
+  # <jogador> <subterreno>
+  autorizado: "<#00fb9a><white><jogador></white> pode fazer tudo em <white><subterreno></white>."
+  desautorizado: "<#00fb9a><white><jogador></white> não tem mais permissões próprias em <white><subterreno></white>."
+  deletar:
+    # <subterreno>
+    confirmar: "<yellow>Excluir o subterreno <white><subterreno></white>? As permissões dele se perdem. <click:run_command:'/terreno sub deletar confirmar'><red><u>[Confirmar]</u></red></click>"
+    sucesso: "<#00fb9a>Subterreno <white><subterreno></white> excluído."
+
+protecao:
+  # Aparece acima da barra de itens. <terreno>
+  negado: "<red>Você não tem permissão no terreno <white><terreno></white>."
+  # Mostrada a quem tenta entrar enquanto a proteção está parada por uma falha.
+  entrada-bloqueada: "<red>O servidor está em manutenção: a proteção dos terrenos não iniciou."
+
+admin:
+  reload:
+    sucesso: "<prefixo><green>Configurações recarregadas."
+    # <motivo>
+    erro: "<prefixo><red>Nada foi alterado. Corrija o problema e tente de novo: <motivo>"
+    protecao-parada: "<prefixo><red>A proteção dos terrenos falhou e ninguém novo pode entrar. Veja o console."
+    # <antigo> <novo>
+    reinicio-necessario: "<prefixo><yellow>O arquivo do banco só muda de <antigo> para <novo> quando o servidor reiniciar."
+  bypass:
+    ligado: "<prefixo><yellow>Bypass ligado. Suas ações nos terrenos dos outros ficam registradas."
+    desligado: "<prefixo><green>Bypass desligado."
+  abandonados:
+    vazio: "<prefixo><gray>Não há terrenos abandonados."
+    # <quantidade>
+    titulo: "<prefixo><gray>Terrenos abandonados: <quantidade>"
+    # <id> <terreno> <dono> <mundo> <x> <z> <restaurar>
+    linha: "<gray>#<id> <white><terreno></white> de <dono>, em <mundo> (<x>, <z>) <restaurar>"
+    botao: "<#00fb9a><u>[Restaurar]</u>"
+    # <id>
+    inexistente: "<prefixo><red>Não há terreno abandonado com o número <id>."
+    # <terreno> <dono>
+    restaurado: "<prefixo><green>O terreno <terreno> voltou para <dono>."
+    area-ocupada: "<prefixo><red>A área de <terreno> já tem outro terreno."
+  backup:
+    iniciado: "<prefixo><gray>Criando backup..."
+    # <arquivo>
+    sucesso: "<prefixo><green>Backup criado: <arquivo>"
+    erro: "<prefixo><red>O backup falhou. Veja o motivo no console."
+  status:
+    # <versao>
+    titulo: "<prefixo><gray>Versão <versao>"
+    # <esquema> <tamanho>
+    banco: "<gray>Banco de dados: <green>conectado</green>, estrutura <esquema>, <tamanho> KB"
+    banco-erro: "<gray>Banco de dados: <red>sem resposta</red>. Veja o motivo no console."
+    # <modulo> <estado>
+    modulo: "<gray>Módulo <modulo>: <estado>"
+  estado:
+    ativo: "<green>ativo"
+    desativado: "<dark_gray>desativado na configuração"
+    falhou: "<red>falhou ao iniciar (veja o console)"
+    dependencia: "<yellow>parado: depende de um módulo que não está ativo"

@@ -1,0 +1,477 @@
+# TerraliX - main configuration
+# After editing it, use /claim admin reload.
+# The names of the options stay in Portuguese in every language, so the file is the same
+# on any server. The comments explain what each one does.
+
+# Do not change this: the plugin uses this number to recognize the file format.
+versao-config: 11
+
+# The language of messages, menus and commands: en (English) or pt (Portuguese, with commands
+# such as /terreno criar). It only changes when the server restarts, and so do the comments in this file.
+idioma: en
+
+# Turns each module on or off.
+modulos:
+  backup: true
+  terrenos: true
+  # How many blocks each player can add up in claims (/claim balance). When off, each claim only
+  # follows the area of its own level.
+  saldo: true
+  # Needs the terrenos module.
+  protecao: true
+  # Members and invites. When off, current members keep their access, but nobody changes the list.
+  membros: true
+  # Flying inside your own claim (/claim fly).
+  voo: true
+  # Teleport requests (/tpa) and /back. Homes and warps need it.
+  teleporte: true
+  homes: true
+  warps: true
+  # The plugin's prices and the shop (/claim shop). It only charges with Vault and an economy plugin.
+  economia: true
+  # Renting subclaims between players. Also needs Vault.
+  aluguel: true
+  # Buying and selling claims: listings, offers, auctions and installments. Also needs Vault.
+  imobiliaria: true
+  # Money the members keep together (/claim vault). Also needs Vault.
+  cofre: true
+  # Talking only to people in the claim (/claim chat).
+  chat: true
+  # Record of blocks, chests and animal deaths (/claim logs). Rollback needs it.
+  registros: true
+  # Visits, visitor book, directory, favorites and ratings. Needs the teleporte module.
+  visitas: true
+  reputacao: true
+  conquistas: true
+  # Messages between players and notices for people who were offline.
+  correio: true
+  # Portals between claims and [claim], [visit] and [rent] signs. They need the visitas module.
+  portais: true
+  placas: true
+  anuncios: true
+  # Claims on the browser map. Needs squaremap or BlueMap.
+  mapa: true
+  # The first steps for people who create their first claim (/claim tutorial).
+  tutorial: true
+  # Warns owners who have been away for a long time. It never deletes anything by itself.
+  inatividade: true
+  # The /claim menus. When off, /claim shows the list of commands.
+  menus: true
+
+banco-de-dados:
+  # Name of the SQLite file, inside the plugins/TerraliX folder.
+  # Changing this value requires restarting the server.
+  arquivo: terralix.db
+
+backup:
+  # Time between automatic backups, in hours (1 to 168).
+  intervalo-horas: 6
+  # How many automatic backups to keep (1 to 500). The oldest ones are deleted.
+  manter: 20
+
+terrenos:
+  # Item that creates claims: right-click each corner. /protect gives one for free.
+  ferramenta: GOLDEN_SHOVEL
+  # Worlds where claims can be created, for example [world, world_nether].
+  # Empty allows all of them.
+  mundos-permitidos: []
+  limites:
+    # Smallest width and smallest length, in blocks.
+    lado-minimo: 5
+    # How many claims each player can have.
+    quantidade: 3
+  # For how many days to keep the data of an abandoned claim (1 to 3650). During that time, the
+  # staff can bring it back with /claim admin restore.
+  guardar-abandonados-dias: 30
+
+# Blocks each player can use in claims. A claim at a level with no area limit, such as
+# Kingdom, does not use the balance.
+saldo:
+  # How many blocks everyone starts with.
+  inicial: 3000
+  # How many blocks are earned per hour played. People standing idle earn nothing. 0 turns it off.
+  por-hora: 500
+  # How much can be earned just by playing. Buying and receiving from the staff do not have this limit.
+  maximo-por-tempo: 30000
+
+# Claim levels, numbered from 1 up. Every claim starts at 1, and the owner raises it
+# with /claim upgrade. You can change, remove or add levels.
+#   area: maximum size, in square blocks
+#   membros and subterrenos: how many members and subclaims the claim can have
+#   (in these three, the word ilimitado removes the limit)
+#   experiencia: game experience levels the owner spends to go up
+#   dias: minimum age of the claim, in days
+#   dinheiro: how much it costs to go up, if there is an economy (optional)
+#   recursos: what the level unlocks besides space (optional): boas-vindas (welcome message),
+#   cor (color), portal, voar (fly) and anuncio (advertising).
+#   A feature that no level lists is available to every claim.
+# A limit lower than the previous level's is ignored: going up a level never takes space away.
+niveis:
+  1:
+    nome: Camp
+    area: 1000
+    membros: 10
+    subterrenos: 2
+    experiencia: 0
+    dias: 0
+    dinheiro: 0
+    recursos: [boas-vindas]
+  2:
+    nome: Village
+    area: 3000
+    membros: 15
+    subterrenos: 5
+    experiencia: 30
+    dias: 3
+    dinheiro: 0
+    recursos: [cor]
+  3:
+    nome: City
+    area: 6000
+    membros: 25
+    subterrenos: 10
+    experiencia: 60
+    dias: 14
+    dinheiro: 0
+    recursos: [portal, voar]
+  4:
+    nome: Kingdom
+    area: ilimitado
+    membros: ilimitado
+    subterrenos: 20
+    experiencia: 100
+    dias: 45
+    dinheiro: 0
+    recursos: [anuncio]
+
+# What each role can do in a claim whose owner has not changed anything. The owner can always do
+# everything. Permissions: construir (build), quebrar (break), baus (chests), fornalhas (furnaces), animais (animals),
+# portas (doors), redstone, veiculos (vehicles), colheita (harvest) and mecanismos (mechanisms).
+cargos:
+  visitante: []
+  membro: [portas, redstone, mecanismos, fornalhas, veiculos, colheita]
+  construtor: [construir, quebrar, baus, fornalhas, animais, portas, redstone, veiculos, colheita, mecanismos]
+  moderador: [construir, quebrar, baus, fornalhas, animais, portas, redstone, veiculos, colheita, mecanismos]
+  administrador: [construir, quebrar, baus, fornalhas, animais, portas, redstone, veiculos, colheita, mecanismos]
+
+convites:
+  # When an unanswered invite expires (1 to 720).
+  expiram-em-horas: 24
+  # How many unanswered invites each claim can have (1 to 100).
+  pendentes-por-terreno: 5
+
+# Glowing blocks that show the borders. Only the person who created or checked the claim sees them.
+destaque:
+  # For how long the borders are shown (0 to 300). Use 0 to turn them off.
+  duracao-segundos: 60
+  # How far away the borders are shown, in blocks (8 to 96).
+  alcance: 48
+
+# Players without access never change anything in someone else's claim while the protecao module is
+# on. The options below are about what happens without a player acting directly.
+protecao:
+  # If protection fails to start, nobody can join the server until the problem is solved.
+  bloquear-entrada-se-falhar: true
+  # Explosions do not break blocks or hurt animals, even the ones caused by the owner.
+  explosoes: true
+  # Fire does not spread or burn blocks. The owner can still light fires.
+  fogo: true
+  # Water and lava do not flow in from outside.
+  liquidos: true
+  # Pistons outside do not push or pull blocks of the claim.
+  pistoes: true
+  # Hoppers and copper golems do not carry items across the border.
+  funis: true
+  # Dispensers outside do not shoot inside.
+  dispensers: true
+  # Endermen, withers and other monsters do not change blocks.
+  criaturas: true
+
+# What can happen inside a claim. The owner changes it with /claim rules.
+regras:
+  # How each rule starts. The rules explosoes, fogo and criaturas start as set in protecao.
+  padrao:
+    # Players hurting each other.
+    pvp: true
+    # Monsters spawning on their own.
+    monstros: true
+    # Animals spawning on their own.
+    animais: true
+    # Plants growing.
+    plantas: true
+    # Leaves without a log decaying.
+    folhas: true
+    # Ice and snow forming or melting.
+    gelo: true
+    # Players getting hungry.
+    fome: true
+    # Players getting hurt by falling.
+    queda: true
+    # Visitors arriving with ender pearls or chorus fruit.
+    perolas: true
+    # The claim showing on the browser map.
+    mapa: true
+  # Rules the owners cannot change, for example [explosoes, pvp].
+  travadas: []
+
+voo:
+  # Who can fly in a claim: membro (member), construtor (builder), moderador (moderator), administrador (administrator) or dono (owner).
+  # The claim level also needs the voar feature, except for people with terralix.terreno.voar.livre.
+  cargo-minimo: membro
+
+mapa:
+  # How often the map receives what changed (5 to 3600).
+  atualizar-segundos: 30
+  # Whether claims closed to visitors are shown too.
+  mostrar-fechados: true
+  # Whether the names of the members are shown. When off, only how many there are.
+  mostrar-membros: false
+
+teleporte:
+  # For how long the player stands still before leaving (0 to 60). Moving or taking damage cancels it.
+  espera-segundos: 3
+  # For how long someone who fought another player cannot teleport (0 to 300). 0 turns it off.
+  combate-segundos: 15
+  # Whether fighting monsters also counts as combat.
+  combate-com-monstros: false
+  # Worlds nobody can leave or arrive in with TerraliX commands.
+  mundos-bloqueados: []
+  # If true, /home and /back also lead into other people's closed claims.
+  entrar-em-terreno-fechado: false
+  # If the destination is dangerous, how far to look for a safe spot, in blocks (0 to 8).
+  procurar-ate: 4
+  # Time between two teleports of the same kind, in seconds (0 to 86400).
+  intervalo-segundos:
+    tpa: 30
+    home: 10
+    warp: 10
+    back: 30
+    visita: 30
+  # When an unanswered teleport request expires, in seconds (10 to 600).
+  pedido-expira-segundos: 60
+  # What saves a place for /back.
+  back:
+    ao-teleportar: true
+    ao-morrer: true
+    # Teleports made by other plugins.
+    outros-plugins: true
+
+homes:
+  # How many homes each player can have (0 to 1000). The permission terralix.homes.limite.<number>
+  # raises the limit of whoever has it.
+  limite: 5
+
+# Prices in server money. Everything here needs Vault and an economy plugin; 0 is free.
+economia:
+  # How much each square block costs when creating and expanding a claim.
+  criar-por-bloco: 0
+  expandir-por-bloco: 0
+  # What can be bought with /claim buy. It adds to the limit of the claim level.
+  #   quantidade: how much comes in each purchase
+  #   maximo: how much can be accumulated; 0 takes the item out of the shop
+  loja:
+    area:
+      quantidade: 500
+      preco: 2500
+      maximo: 10000
+    membros:
+      quantidade: 1
+      preco: 1000
+      maximo: 20
+    subterrenos:
+      quantidade: 1
+      preco: 1500
+      maximo: 10
+    # Raises how many claims the player can have.
+    terrenos:
+      quantidade: 1
+      preco: 10000
+      maximo: 3
+    # Raises the player's block balance, to use in any claim.
+    blocos:
+      quantidade: 1000
+      preco: 4000
+      maximo: 50000
+  cofre:
+    # Lowest role that takes money from the vault: membro (member), construtor (builder), moderador (moderator), administrador (administrator) or dono (owner).
+    # Every member can deposit.
+    cargo-para-retirar: administrador
+
+aluguel:
+  preco-maximo: 1000000
+  # Shortest and longest period an owner can offer.
+  prazo-minimo-horas: 1
+  prazo-maximo-dias: 90
+  # How many subclaims each player can rent at the same time.
+  por-jogador: 5
+  # How many charges a tenant can have paid, counting the current one.
+  periodos-adiantados: 3
+  # How long before each due date the tenant is warned, in hours (0 to 720). 0 turns it off.
+  avisar-horas-antes: 24
+  # How many charges a contract with an end date can have (1 to 1000).
+  cobrancas-maximo: 52
+  # Whether a contract can have no end date.
+  tempo-indeterminado: true
+  # The highest deposit an owner can ask for, in rents (0 to 100). 0 turns the deposit off.
+  caucao-maxima: 3
+  # For how many hours an offer made to a player waits for an answer (1 to 720).
+  proposta-expira-horas: 48
+  # What happens when the tenant does not have the money on the due date. The hours count from it, without
+  # the time the server is off or has no economy plugin.
+  atraso:
+    # How often, in hours, the plugin tries to charge again (1 to 24).
+    tentar-a-cada-horas: 1
+    # After how many hours the tenant is in default (1 to 720).
+    inadimplencia-horas: 24
+    # The late fee, as a percentage of the rent (0 to 100). 0 turns it off.
+    multa-porcento: 10
+    # Whether a tenant in default can no longer build and break.
+    suspender-construcao: true
+    # Whether the contract ends for lack of payment, and after how many hours (1 to 2160). This is never
+    # longer than the time between the charges of the contract.
+    encerrar: true
+    encerrar-horas: 72
+  # How many hours the tenant has to take the items out after the contract ends (0 to 2160). Whatever is left in
+  # the chests goes to their storage.
+  retirada-horas: 72
+
+imobiliaria:
+  # The highest price of a listing, an offer or a bid.
+  preco-maximo: 1000000000
+  anuncios-por-jogador: 5
+  # The categories of the listings. Add your own: the word people type and the name that is shown.
+  categorias:
+    residencial: Residential
+    comercial: Commercial
+    industrial: Industrial
+    rural: Rural
+    premium: Premium
+    publico: Public
+  # How many viewpoints a listing can have (0 to 20). The guided visit goes through them.
+  pontos-de-vista: 5
+  # How long a guided visit lasts, in seconds (10 to 3600). At the end, the person goes back to where they were.
+  visita-segundos: 120
+  # For how many hours an offer waits for an answer (1 to 720), and how many open offers each player can have.
+  proposta-expira-horas: 48
+  propostas-por-jogador: 10
+  # The part of each sale that leaves circulation, as a percentage (0 to 90). 0 turns it off.
+  imposto-de-venda-porcento: 0
+  # A featured listing shows up before the others.
+  destaque:
+    preco: 500
+    dias: 3
+  leilao:
+    duracao-minima-minutos: 60
+    duracao-maxima-dias: 7
+    # The smallest raise between two bids, as a percentage of the starting bid (1 to 100).
+    aumento-minimo-porcento: 5
+    # A bid placed with fewer seconds left than this extends the auction to this time (0 to 3600). 0 turns it off.
+    prorrogar-segundos: 60
+    # Whether everyone on the server is told when an auction starts.
+    anunciar: true
+  # Selling in installments. The claim changes owner at the down payment and is the guarantee until the last installment.
+  parcelamento:
+    ligado: true
+    entrada-minima-porcento: 20
+    parcelas-maximo: 24
+    juros-maximo-porcento: 50
+    # How often, in hours, the plugin tries to charge an overdue installment (1 to 24).
+    tentar-a-cada-horas: 1
+    # After how many hours overdue the claim goes back to the seller (1 to 2160). The time the server is
+    # off or has no economy plugin does not count. Items in the chests go to the buyer's storage.
+    tolerancia-horas: 72
+  # The estimated value of a claim. It is only a suggestion: people sell for whatever price they want.
+  avaliacao:
+    preco-por-bloco: 10
+    # How much more a claim at spawn is worth, as a percentage. It drops with distance until it is gone at the radius.
+    perto-do-spawn-porcento: 50
+    raio-do-spawn: 2000
+    # Sales up to this distance, in blocks, also count.
+    raio-das-vendas: 500
+  # Charged from time to time to people who have claims. A debt never takes a claim from anyone: it only
+  # keeps them from listing until it is paid.
+  imposto-de-propriedade:
+    # How much each square block costs. 0 turns it off.
+    por-bloco: 0
+    a-cada-dias: 7
+    # How many blocks of each player are tax-free.
+    isento-blocos: 1000
+
+registros:
+  # For how many days to keep block changes (1 to 3650). What owners and the staff do
+  # in the claims is kept forever.
+  guardar-dias: 30
+  # Whether opening chests is recorded too.
+  baus: true
+  rollback:
+    # How many blocks a rollback can change at once.
+    maximo-de-blocos: 20000
+    # More blocks per tick finish sooner, but may freeze the server.
+    blocos-por-tick: 200
+
+visitas:
+  # How long someone needs to stay to count as a visit.
+  permanencia-minima-segundos: 10
+  # When an unanswered visit request expires.
+  pedido-expira-segundos: 120
+  # The notice for people entering someone else's claim. Each player can turn theirs off with
+  # /claim preferences. The texts are under visita, in messages.yml.
+  aviso-de-entrada:
+    # Shows the claim name and the owner in the middle of the screen. When off, they only show above the hotbar.
+    na-tela: true
+    som: true
+    # People who leave and come back before this time do not see the big notice again (0 to 3600).
+    repetir-depois-de-segundos: 30
+  # Warns the people who take care of the claim when the same person is stopped several times.
+  alerta-de-invasao:
+    # How many times, within the interval. At most one warning per person in each interval.
+    tentativas: 5
+    intervalo-segundos: 120
+
+reputacao:
+  # How many points someone can earn per day; 0 removes the limit. The staff does not count.
+  limite-diario: 10
+  # Title of people with at least that many points. Just for show.
+  titulos:
+    0: "<gray>Newcomer"
+    10: "<#00fb9a>Neighbor"
+    30: "<#00bfff>Well known"
+    75: "<yellow>Respected"
+    150: "<gradient:#d600d6:#ffe94d>Legendary"
+
+correio:
+  # How many messages from players fit in each mailbox.
+  maximo-de-mensagens: 50
+  # Time between two messages from the same person.
+  intervalo-segundos: 15
+  # When to delete old messages.
+  guardar-dias: 30
+
+portais:
+  # How many portals each claim can have (0 to 100).
+  por-terreno: 2
+
+anuncios:
+  preco: 500
+  # Time between two ads from the same player.
+  intervalo-minutos: 60
+
+# Claims whose owner is gone. The plugin only warns: the staff frees the land, with
+# /claim admin inactive.
+inatividade:
+  # Days without joining the server, in ascending order.
+  primeiro-aviso-dias: 30
+  segundo-aviso-dias: 45
+  # From here on the claim shows up in the staff list.
+  liberacao-dias: 60
+  # If true, a member who still plays keeps the claim active.
+  considerar-membros: true
+
+integracoes:
+  # Creates the %terralix_...% placeholders if PlaceholderAPI is on the server.
+  placeholderapi: true
+  # Tells CoreProtect, if it is on the server, which blocks a TerraliX rollback changes.
+  coreprotect: true
+  # They show the claims on the browser map, with the mapa module on.
+  squaremap: true
+  bluemap: true

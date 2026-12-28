@@ -1,0 +1,477 @@
+# TerraliX - configuração principal
+# Depois de editar, use /terreno admin reload.
+# Cada fase do plugin acrescenta as próprias opções aqui: tudo o que está neste
+# arquivo já funciona.
+
+# Não altere: o plugin usa este número para reconhecer o formato do arquivo.
+versao-config: 11
+
+# O idioma das mensagens, dos menus e dos comandos: pt (português) ou en (inglês, com comandos
+# como /claim create). Só muda quando o servidor reinicia, e os comentários deste arquivo também.
+idioma: pt
+
+# Liga ou desliga cada módulo.
+modulos:
+  backup: true
+  terrenos: true
+  # Quantos blocos cada jogador pode somar nos terrenos (/terreno saldo). Desligado, cada terreno
+  # só obedece à área do próprio nível.
+  saldo: true
+  # Precisa do módulo terrenos.
+  protecao: true
+  # Membros e convites. Desligado, os membros atuais mantêm o acesso, mas ninguém muda a lista.
+  membros: true
+  # Voar dentro do próprio terreno (/terreno voar).
+  voo: true
+  # Pedidos de teleporte (/tpa) e /back. Homes e warps precisam dele.
+  teleporte: true
+  homes: true
+  warps: true
+  # Preços do plugin e a loja (/terreno loja). Só cobra se houver Vault e um plugin de economia.
+  economia: true
+  # Aluguel de subterrenos entre jogadores. Também precisa do Vault.
+  aluguel: true
+  # Compra e venda de terrenos: anúncios, propostas, leilões e parcelas. Também precisa do Vault.
+  imobiliaria: true
+  # Dinheiro que os membros guardam juntos (/terreno cofre). Também precisa do Vault.
+  cofre: true
+  # Conversar só com quem faz parte do terreno (/terreno chat).
+  chat: true
+  # Registro de blocos, baús e mortes de animais (/terreno logs). O rollback precisa dele.
+  registros: true
+  # Visitas, livro de visitantes, central, favoritos e avaliações. Precisa do módulo teleporte.
+  visitas: true
+  reputacao: true
+  conquistas: true
+  # Mensagens entre jogadores e avisos para quem não estava no servidor.
+  correio: true
+  # Portais entre terrenos e placas [terreno], [visitar] e [aluguel]. Precisam do módulo visitas.
+  portais: true
+  placas: true
+  anuncios: true
+  # Os terrenos no mapa do navegador. Precisa do squaremap ou do BlueMap.
+  mapa: true
+  # Os primeiros passos para quem cria o primeiro terreno (/terreno tutorial).
+  tutorial: true
+  # Avisa donos parados há muito tempo. Nunca exclui nada sozinho.
+  inatividade: true
+  # Os menus de /terreno. Desligado, /terreno mostra a lista de comandos.
+  menus: true
+
+banco-de-dados:
+  # Nome do arquivo SQLite, dentro da pasta plugins/TerraliX.
+  # Mudar este valor exige reiniciar o servidor.
+  arquivo: terralix.db
+
+backup:
+  # Intervalo entre backups automáticos, em horas (1 a 168).
+  intervalo-horas: 6
+  # Quantos backups automáticos guardar (1 a 500). Os mais antigos são apagados.
+  manter: 20
+
+terrenos:
+  # Item que cria terrenos: um clique direito em cada canto. /proteger entrega um de graça.
+  ferramenta: GOLDEN_SHOVEL
+  # Mundos em que se pode criar terrenos, por exemplo [world, world_nether].
+  # Vazio libera todos.
+  mundos-permitidos: []
+  limites:
+    # Menor largura e menor comprimento, em blocos.
+    lado-minimo: 5
+    # Quantos terrenos cada jogador pode ter.
+    quantidade: 3
+  # Por quantos dias guardar os dados de um terreno abandonado (1 a 3650). Nesse prazo, a
+  # administração pode trazê-lo de volta com /terreno admin restaurar.
+  guardar-abandonados-dias: 30
+
+# Blocos que cada jogador pode usar nos terrenos. Um terreno de um nível sem limite de área, como o
+# Reino, não gasta saldo.
+saldo:
+  # Com quantos blocos todos começam.
+  inicial: 3000
+  # Quantos blocos se ganha por hora de jogo. Quem fica parado não ganha. 0 desliga.
+  por-hora: 500
+  # Quanto se pode juntar só jogando. Comprar e receber da administração não têm esse limite.
+  maximo-por-tempo: 30000
+
+# Níveis de um terreno, numerados de 1 em diante. Todo terreno começa no 1, e o proprietário sobe
+# com /terreno evoluir. Você pode mudar, tirar ou acrescentar níveis.
+#   area: tamanho máximo, em blocos quadrados
+#   membros e subterrenos: quantos o terreno pode ter
+#   (nesses três, a palavra ilimitado tira o limite)
+#   experiencia: níveis de experiência do jogo que o proprietário gasta para subir
+#   dias: idade mínima do terreno
+#   dinheiro: quanto custa subir, se houver economia (opcional)
+#   recursos: o que o nível libera além de espaço (opcional): boas-vindas, cor, portal,
+#   voar e anuncio.
+#   Um recurso que nenhum nível cita vale para todos os terrenos.
+# Um limite menor que o do nível anterior é ignorado: subir de nível nunca tira espaço.
+niveis:
+  1:
+    nome: Acampamento
+    area: 1000
+    membros: 10
+    subterrenos: 2
+    experiencia: 0
+    dias: 0
+    dinheiro: 0
+    recursos: [boas-vindas]
+  2:
+    nome: Vila
+    area: 3000
+    membros: 15
+    subterrenos: 5
+    experiencia: 30
+    dias: 3
+    dinheiro: 0
+    recursos: [cor]
+  3:
+    nome: Cidade
+    area: 6000
+    membros: 25
+    subterrenos: 10
+    experiencia: 60
+    dias: 14
+    dinheiro: 0
+    recursos: [portal, voar]
+  4:
+    nome: Reino
+    area: ilimitado
+    membros: ilimitado
+    subterrenos: 20
+    experiencia: 100
+    dias: 45
+    dinheiro: 0
+    recursos: [anuncio]
+
+# O que cada cargo pode fazer em um terreno em que o proprietário não mudou nada. O proprietário
+# sempre pode tudo. Permissões: construir, quebrar, baus, fornalhas, animais, portas, redstone,
+# veiculos, colheita e mecanismos.
+cargos:
+  visitante: []
+  membro: [portas, redstone, mecanismos, fornalhas, veiculos, colheita]
+  construtor: [construir, quebrar, baus, fornalhas, animais, portas, redstone, veiculos, colheita, mecanismos]
+  moderador: [construir, quebrar, baus, fornalhas, animais, portas, redstone, veiculos, colheita, mecanismos]
+  administrador: [construir, quebrar, baus, fornalhas, animais, portas, redstone, veiculos, colheita, mecanismos]
+
+convites:
+  # Quando um convite sem resposta deixa de valer (1 a 720).
+  expiram-em-horas: 24
+  # Quantos convites sem resposta cada terreno pode ter (1 a 100).
+  pendentes-por-terreno: 5
+
+# Blocos brilhantes que mostram os limites. Só quem criou ou consultou vê.
+destaque:
+  # Por quanto tempo os limites aparecem (0 a 300). Use 0 para desligar.
+  duracao-segundos: 60
+  # Distância até onde os limites aparecem, em blocos (8 a 96).
+  alcance: 48
+
+# Jogadores sem acesso nunca mexem no terreno dos outros enquanto o módulo protecao estiver
+# ligado. As opções abaixo tratam do que acontece sem um jogador agir direto.
+protecao:
+  # Se a proteção falhar ao iniciar, ninguém entra no servidor até o problema ser resolvido.
+  bloquear-entrada-se-falhar: true
+  # Explosões não quebram blocos nem ferem animais, inclusive as causadas pelo próprio dono.
+  explosoes: true
+  # O fogo não se espalha nem queima blocos. O dono ainda pode acender fogo.
+  fogo: true
+  # Água e lava não entram vindas de fora.
+  liquidos: true
+  # Pistões de fora não empurram nem puxam blocos do terreno.
+  pistoes: true
+  # Funis e golems de cobre não levam itens através da divisa.
+  funis: true
+  # Dispensers de fora não disparam para dentro.
+  dispensers: true
+  # Endermen, withers e outros monstros não mudam blocos.
+  criaturas: true
+
+# O que pode acontecer dentro de um terreno. O dono muda com /terreno regras.
+regras:
+  # Como cada regra começa. As regras explosoes, fogo e criaturas começam como está em protecao.
+  padrao:
+    # Jogadores se ferirem.
+    pvp: true
+    # Monstros aparecerem sozinhos.
+    monstros: true
+    # Animais aparecerem sozinhos.
+    animais: true
+    # Plantas crescerem.
+    plantas: true
+    # Folhas sem tronco caírem.
+    folhas: true
+    # Gelo e neve se formarem ou derreterem.
+    gelo: true
+    # Jogadores sentirem fome.
+    fome: true
+    # Jogadores se ferirem ao cair.
+    queda: true
+    # Visitantes chegarem com pérolas do End ou frutas do coro.
+    perolas: true
+    # O terreno aparecer no mapa do navegador.
+    mapa: true
+  # Regras que os donos não podem mudar, por exemplo [explosoes, pvp].
+  travadas: []
+
+voo:
+  # Quem voa em um terreno: membro, construtor, moderador, administrador ou dono. O nível do
+  # terreno também precisa ter o recurso voar, a não ser para quem tem terralix.terreno.voar.livre.
+  cargo-minimo: membro
+
+mapa:
+  # De quanto em quanto tempo o mapa recebe o que mudou (5 a 3600).
+  atualizar-segundos: 30
+  # Se os terrenos fechados a visitas também aparecem.
+  mostrar-fechados: true
+  # Se aparecem os nomes dos membros. Desligado, aparece só quantos são.
+  mostrar-membros: false
+
+teleporte:
+  # Por quanto tempo o jogador fica parado antes de ir (0 a 60). Andar ou levar dano cancela.
+  espera-segundos: 3
+  # Por quanto tempo quem lutou com outro jogador não pode se teleportar (0 a 300). 0 desliga.
+  combate-segundos: 15
+  # Se lutar com monstros também conta como combate.
+  combate-com-monstros: false
+  # Mundos de onde ninguém sai e onde ninguém chega por comandos do TerraliX.
+  mundos-bloqueados: []
+  # Se true, /home e /back também levam para dentro de terrenos fechados de outras pessoas.
+  entrar-em-terreno-fechado: false
+  # Se o destino for perigoso, até que distância procurar um lugar seguro, em blocos (0 a 8).
+  procurar-ate: 4
+  # Tempo entre dois teleportes do mesmo tipo, em segundos (0 a 86400).
+  intervalo-segundos:
+    tpa: 30
+    home: 10
+    warp: 10
+    back: 30
+    visita: 30
+  # Quando um pedido de teleporte sem resposta deixa de valer, em segundos (10 a 600).
+  pedido-expira-segundos: 60
+  # O que guarda um lugar para o /back.
+  back:
+    ao-teleportar: true
+    ao-morrer: true
+    # Teleportes feitos por outros plugins.
+    outros-plugins: true
+
+homes:
+  # Quantas homes cada jogador pode ter (0 a 1000). A permissão terralix.homes.limite.<número>
+  # aumenta o limite de quem a tiver.
+  limite: 5
+
+# Preços em dinheiro do servidor. Tudo aqui precisa do Vault e de um plugin de economia; 0 é de graça.
+economia:
+  # Quanto custa cada bloco quadrado ao criar e ao expandir um terreno.
+  criar-por-bloco: 0
+  expandir-por-bloco: 0
+  # O que se compra com /terreno comprar. Soma ao limite do nível do terreno.
+  #   quantidade: quanto vem em cada compra
+  #   maximo: quanto se pode acumular; 0 tira o item da loja
+  loja:
+    area:
+      quantidade: 500
+      preco: 2500
+      maximo: 10000
+    membros:
+      quantidade: 1
+      preco: 1000
+      maximo: 20
+    subterrenos:
+      quantidade: 1
+      preco: 1500
+      maximo: 10
+    # Aumenta quantos terrenos o jogador pode ter.
+    terrenos:
+      quantidade: 1
+      preco: 10000
+      maximo: 3
+    # Aumenta o saldo de blocos do jogador, para usar em qualquer terreno.
+    blocos:
+      quantidade: 1000
+      preco: 4000
+      maximo: 50000
+  cofre:
+    # Menor cargo que tira dinheiro do cofre: membro, construtor, moderador, administrador ou dono.
+    # Depositar é livre para todos os membros.
+    cargo-para-retirar: administrador
+
+aluguel:
+  preco-maximo: 1000000
+  # Menor e maior prazo que um dono pode oferecer.
+  prazo-minimo-horas: 1
+  prazo-maximo-dias: 90
+  # Quantos subterrenos cada jogador pode alugar ao mesmo tempo.
+  por-jogador: 5
+  # Quantas cobranças um inquilino pode deixar pagas, contando a atual.
+  periodos-adiantados: 3
+  # Quanto antes de cada vencimento o inquilino é avisado, em horas (0 a 720). 0 desliga.
+  avisar-horas-antes: 24
+  # Quantas cobranças um contrato com fim marcado pode ter (1 a 1000).
+  cobrancas-maximo: 52
+  # Se um contrato pode ser por tempo indeterminado.
+  tempo-indeterminado: true
+  # A maior caução que um dono pode pedir, em aluguéis (0 a 100). 0 desliga a caução.
+  caucao-maxima: 3
+  # Por quantas horas uma proposta feita a um jogador espera resposta (1 a 720).
+  proposta-expira-horas: 48
+  # O que acontece quando o inquilino não tem o dinheiro no vencimento. As horas contam a partir dele, sem
+  # o tempo com o servidor desligado ou sem o plugin de economia.
+  atraso:
+    # De quantas em quantas horas o plugin tenta cobrar de novo (1 a 24).
+    tentar-a-cada-horas: 1
+    # Depois de quantas horas começa a inadimplência (1 a 720).
+    inadimplencia-horas: 24
+    # A multa da inadimplência, em porcentagem do aluguel (0 a 100). 0 desliga.
+    multa-porcento: 10
+    # Se quem está inadimplente deixa de construir e quebrar.
+    suspender-construcao: true
+    # Se o contrato termina por falta de pagamento, e depois de quantas horas (1 a 2160). O prazo nunca é
+    # maior que o intervalo entre as cobranças do contrato.
+    encerrar: true
+    encerrar-horas: 72
+  # Quantas horas o inquilino tem para retirar os itens depois do fim do contrato (0 a 2160). O que sobrar nos
+  # baús vai para o guarda-volumes dele.
+  retirada-horas: 72
+
+imobiliaria:
+  # O maior preço de um anúncio, de uma proposta ou de um lance.
+  preco-maximo: 1000000000
+  anuncios-por-jogador: 5
+  # As categorias dos anúncios. Acrescente as suas: a palavra que se digita e o nome que aparece.
+  categorias:
+    residencial: Residencial
+    comercial: Comercial
+    industrial: Industrial
+    rural: Rural
+    premium: Premium
+    publico: Público
+  # Quantos pontos de vista um anúncio pode ter (0 a 20). A visita guiada passa por eles.
+  pontos-de-vista: 5
+  # Quanto tempo dura uma visita guiada, em segundos (10 a 3600). No fim, a pessoa volta para onde estava.
+  visita-segundos: 120
+  # Por quantas horas uma proposta espera resposta (1 a 720), e quantas cada jogador pode ter em aberto.
+  proposta-expira-horas: 48
+  propostas-por-jogador: 10
+  # A parte de cada venda que sai de circulação, em porcentagem (0 a 90). 0 desliga.
+  imposto-de-venda-porcento: 0
+  # Um anúncio em destaque aparece antes dos outros.
+  destaque:
+    preco: 500
+    dias: 3
+  leilao:
+    duracao-minima-minutos: 60
+    duracao-maxima-dias: 7
+    # O menor aumento entre dois lances, em porcentagem do lance inicial (1 a 100).
+    aumento-minimo-porcento: 5
+    # Um lance dado com menos segundos do que isto estica o leilão até sobrar este tempo (0 a 3600). 0 desliga.
+    prorrogar-segundos: 60
+    # Se todos no servidor são avisados quando um leilão começa.
+    anunciar: true
+  # Vender em parcelas. O terreno muda de dono na entrada e serve de garantia até a última parcela.
+  parcelamento:
+    ligado: true
+    entrada-minima-porcento: 20
+    parcelas-maximo: 24
+    juros-maximo-porcento: 50
+    # De quantas em quantas horas o plugin tenta cobrar uma parcela atrasada (1 a 24).
+    tentar-a-cada-horas: 1
+    # Depois de quantas horas de atraso o terreno volta para quem vendeu (1 a 2160). O tempo com o servidor
+    # desligado ou sem o plugin de economia não conta. Os itens dos baús vão para o guarda-volumes do comprador.
+    tolerancia-horas: 72
+  # O valor estimado de um terreno. É só uma sugestão: cada um vende pelo preço que quiser.
+  avaliacao:
+    preco-por-bloco: 10
+    # Quanto vale a mais um terreno no spawn, em porcentagem. Diminui com a distância até sumir no raio.
+    perto-do-spawn-porcento: 50
+    raio-do-spawn: 2000
+    # Vendas a até esta distância, em blocos, também entram na conta.
+    raio-das-vendas: 500
+  # Cobrado de tempos em tempos de quem tem terrenos. Uma dívida nunca tira o terreno de ninguém: ela só
+  # impede de anunciar até ser paga.
+  imposto-de-propriedade:
+    # Quanto custa cada bloco quadrado. 0 desliga.
+    por-bloco: 0
+    a-cada-dias: 7
+    # Quantos blocos de cada jogador não pagam.
+    isento-blocos: 1000
+
+registros:
+  # Por quantos dias guardar mudanças de blocos (1 a 3650). O que os donos e a administração
+  # fazem nos terrenos fica para sempre.
+  guardar-dias: 30
+  # Se abrir baús também é registrado.
+  baus: true
+  rollback:
+    # Quantos blocos um rollback pode mudar de uma vez.
+    maximo-de-blocos: 20000
+    # Mais blocos por tick terminam antes, mas podem travar o servidor.
+    blocos-por-tick: 200
+
+visitas:
+  # Quanto tempo alguém precisa ficar para contar como visita.
+  permanencia-minima-segundos: 10
+  # Quando um pedido de visita sem resposta deixa de valer.
+  pedido-expira-segundos: 120
+  # O aviso para quem entra no terreno de outra pessoa. Cada jogador pode desligar o seu com
+  # /terreno preferencias. Os textos ficam em visita, no messages.yml.
+  aviso-de-entrada:
+    # Mostra o nome do terreno e o dono no meio da tela. Desligado, eles aparecem só acima da barra de itens.
+    na-tela: true
+    som: true
+    # Quem sai e volta antes deste tempo não vê o aviso do meio da tela de novo (0 a 3600).
+    repetir-depois-de-segundos: 30
+  # Avisa quem cuida do terreno quando a mesma pessoa é barrada várias vezes.
+  alerta-de-invasao:
+    # Quantas vezes, dentro do intervalo. Sai no máximo um aviso por pessoa em cada intervalo.
+    tentativas: 5
+    intervalo-segundos: 120
+
+reputacao:
+  # Quantos pontos alguém pode ganhar por dia; 0 tira o limite. A administração não entra na conta.
+  limite-diario: 10
+  # Título de quem tem pelo menos essa quantidade de pontos. É só enfeite.
+  titulos:
+    0: "<gray>Novato"
+    10: "<#00fb9a>Vizinho"
+    30: "<#00bfff>Conhecido"
+    75: "<yellow>Respeitado"
+    150: "<gradient:#d600d6:#ffe94d>Lendário"
+
+correio:
+  # Quantas mensagens de jogadores cabem em cada caixa.
+  maximo-de-mensagens: 50
+  # Tempo entre dois envios da mesma pessoa.
+  intervalo-segundos: 15
+  # Quando apagar mensagens antigas.
+  guardar-dias: 30
+
+portais:
+  # Quantos portais cada terreno pode ter (0 a 100).
+  por-terreno: 2
+
+anuncios:
+  preco: 500
+  # Tempo entre dois anúncios do mesmo jogador.
+  intervalo-minutos: 60
+
+# Terrenos cujo dono sumiu. O plugin só avisa: quem libera a área é a administração, com
+# /terreno admin inativos.
+inatividade:
+  # Dias sem entrar no servidor, em ordem crescente.
+  primeiro-aviso-dias: 30
+  segundo-aviso-dias: 45
+  # A partir daqui o terreno aparece na lista da administração.
+  liberacao-dias: 60
+  # Se true, um membro que ainda joga mantém o terreno ativo.
+  considerar-membros: true
+
+integracoes:
+  # Cria os placeholders %terralix_...% se o PlaceholderAPI estiver no servidor.
+  placeholderapi: true
+  # Conta ao CoreProtect, se ele estiver no servidor, os blocos que o rollback do TerraliX muda.
+  coreprotect: true
+  # Mostram os terrenos no mapa do navegador, com o módulo mapa ligado.
+  squaremap: true
+  bluemap: true

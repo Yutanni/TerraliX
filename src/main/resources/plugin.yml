@@ -1,0 +1,183 @@
+name: TerraliX
+version: '${version}'
+main: br.com.terralix.TerraliX
+api-version: '${apiVersion}'
+description: Terrenos, proteção, teleporte e administração para servidores de Survival.
+authors: [Yutanni]
+
+# Os comandos são registrados em código (Brigadier), por isso não aparecem aqui.
+
+softdepend: [Vault, PlaceholderAPI, CoreProtect, squaremap, BlueMap, floodgate, Geyser-Spigot]
+
+permissions:
+  terralix.comando.terreno:
+    description: Permite usar /terreno.
+    default: true
+  terralix.terreno.criar:
+    description: Permite selecionar áreas e criar terrenos.
+    default: true
+  terralix.terreno.deletar:
+    description: Permite excluir os próprios terrenos.
+    default: true
+  terralix.terreno.editar:
+    description: Permite mudar nome e descrição dos próprios terrenos.
+    default: true
+  terralix.terreno.info:
+    description: Permite usar /terreno info.
+    default: true
+  terralix.terreno.listar:
+    description: Permite usar /terreno listar.
+    default: true
+  terralix.terreno.mapa:
+    description: Permite usar /terreno mapa.
+    default: true
+  terralix.terreno.tamanho:
+    description: Permite usar /terreno expandir e /terreno reduzir.
+    default: true
+  terralix.terreno.evoluir:
+    description: Permite subir o nível dos próprios terrenos.
+    default: true
+  terralix.terreno.transferir:
+    description: Permite passar os próprios terrenos para outro jogador.
+    default: true
+  terralix.terreno.abandonar:
+    description: Permite abandonar os próprios terrenos.
+    default: true
+  terralix.terreno.membro:
+    description: Permite usar /terreno membro, /trust e /untrust.
+    default: true
+  terralix.terreno.convite:
+    description: Permite ver e responder convites e sair de terrenos.
+    default: true
+  terralix.terreno.permissao:
+    description: Permite mudar as permissões de cargos e jogadores nos terrenos que administra.
+    default: true
+  terralix.terreno.subterreno:
+    description: Permite usar /terreno sub.
+    default: true
+  terralix.terreno.regras:
+    description: Permite usar /terreno regras nos terrenos que administra.
+    default: true
+  terralix.terreno.voar:
+    description: Permite voar nos terrenos de que faz parte, se o nível deles liberar.
+    default: true
+  terralix.terreno.voar.livre:
+    description: Voa nos terrenos de que faz parte, seja qual for o nível.
+    default: op
+  terralix.terreno.chat:
+    description: Permite conversar só com quem faz parte do terreno.
+    default: true
+  terralix.terreno.cofre:
+    description: Permite usar /terreno cofre nos terrenos de que faz parte.
+    default: true
+  terralix.terreno.logs:
+    description: Permite usar /terreno logs nos terrenos que modera.
+    default: true
+  terralix.terreno.visitacao:
+    description: Permite escolher quem visita os terrenos que administra.
+    default: true
+  terralix.economia.loja:
+    description: Permite usar /terreno loja e /terreno comprar.
+    default: true
+  terralix.economia.aluguel:
+    description: Permite usar /terreno aluguel.
+    default: true
+  terralix.imobiliaria.usar:
+    description: Permite usar /terreno imobiliaria.
+    default: true
+  terralix.social.visitar:
+    description: Permite visitar, favoritar e avaliar terrenos.
+    default: true
+  terralix.social.perfil:
+    description: Permite ver reputação, conquistas e preferências.
+    default: true
+  terralix.social.correio:
+    description: Permite usar /correio.
+    default: true
+  terralix.social.portal:
+    description: Permite criar portais nos terrenos que administra.
+    default: true
+  terralix.social.placa:
+    description: Permite criar placas do plugin.
+    default: true
+  terralix.social.anunciar:
+    description: Permite anunciar os próprios terrenos.
+    default: true
+  terralix.teleporte.tpa:
+    description: Permite usar /tpa, /tpaccept, /tpdeny, /tpcancel, /tpblock e /tptoggle.
+    default: true
+  terralix.teleporte.tpahere:
+    description: Permite usar /tpahere.
+    default: true
+  terralix.teleporte.back:
+    description: Permite usar /back.
+    default: true
+  terralix.teleporte.imediato:
+    description: Teleportes sem espera e sem intervalo.
+    default: op
+  terralix.homes.usar:
+    description: Permite criar e usar homes.
+    default: true
+  terralix.warps.usar:
+    description: Permite usar /warp.
+    default: true
+  terralix.admin.*:
+    description: Todas as permissões administrativas.
+    default: op
+    children:
+      terralix.admin.status: true
+      terralix.admin.reload: true
+      terralix.admin.backup: true
+      terralix.admin.bypass: true
+      terralix.admin.restaurar: true
+      terralix.admin.warp: true
+      terralix.admin.terrenos: true
+      terralix.admin.editar: true
+      terralix.admin.deletar: true
+      terralix.admin.inatividade: true
+      terralix.admin.rollback: true
+      terralix.admin.reputacao: true
+      terralix.admin.imobiliaria: true
+      terralix.admin.importar: true
+  terralix.admin.status:
+    description: Permite usar /terreno admin status.
+    default: op
+  terralix.admin.reload:
+    description: Permite usar /terreno admin reload.
+    default: op
+  terralix.admin.backup:
+    description: Permite usar /terreno admin backup.
+    default: op
+  terralix.admin.bypass:
+    description: Permite ligar o acesso a todos os terrenos. O uso é registrado.
+    default: op
+  terralix.admin.restaurar:
+    description: Permite ver e restaurar terrenos abandonados.
+    default: op
+  terralix.admin.warp:
+    description: Permite criar, mudar e excluir warps.
+    default: op
+  terralix.admin.terrenos:
+    description: Permite ver todos os terrenos e o histórico administrativo.
+    default: op
+  terralix.admin.editar:
+    description: Permite transferir, expandir e forçar a entrada em qualquer terreno.
+    default: op
+  terralix.admin.deletar:
+    description: Permite tirar um terreno do dono.
+    default: op
+  terralix.admin.inatividade:
+    description: Permite liberar ou manter terrenos parados.
+    default: op
+  terralix.admin.rollback:
+    description: Permite desfazer alterações de blocos.
+    default: op
+  terralix.admin.reputacao:
+    description: Permite dar e tirar reputação.
+    default: op
+  terralix.admin.importar:
+    description: Permite trazer os terrenos do GriefPrevention.
+    default: op
+  terralix.admin.imobiliaria:
+    description: Permite tirar anúncios, cancelar leilões e vender em nome do servidor.
+    default: op

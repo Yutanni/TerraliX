@@ -1,0 +1,167 @@
+# TerraliX - mensagens
+# Formato MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# <prefixo> pode ser usado em qualquer mensagem. Os outros marcadores disponíveis
+# estão indicados acima de cada mensagem.
+# Se você apagar uma mensagem, o plugin usa o texto original.
+
+# Não altere: o plugin usa este número para reconhecer o formato do arquivo.
+versao-mensagens: 2
+
+prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
+
+so-jogadores: "<red>Só jogadores podem usar este comando."
+erro-ao-gravar: "<red>Não foi possível salvar. Tente de novo e, se continuar, avise a administração."
+# <comando>
+uso: "<gray>Use <#00bfff><comando>"
+
+ajuda:
+  titulo: "<#00fb9a>▼ Comandos disponíveis:"
+  # <comando> <descricao>
+  linha: "<#00bfff><comando></#00bfff> <dark_gray>-</dark_gray> <gray><descricao>"
+  descricao:
+    ajuda: "mostra esta lista"
+    proteger: "entrega a Pá de Proteção"
+    criar: "escolhe o nome do próximo terreno"
+    cancelar: "cancela a seleção"
+    deletar: "exclui o terreno em que você está"
+    info: "mostra os dados do terreno em que você está"
+    listar: "lista os seus terrenos"
+    mapa: "mostra os limites dos terrenos próximos"
+    nome: "muda o nome do terreno"
+    descricao: "muda a descrição; sem texto, remove"
+    bypass: "liga ou desliga o acesso a todos os terrenos"
+    status: "mostra o estado do plugin"
+    reload: "recarrega config.yml e messages.yml"
+    backup: "cria um backup do banco de dados"
+
+# O item que /proteger entrega.
+ferramenta:
+  nome: "<gradient:#d600d6:#ffe94d>Pá de Proteção"
+  descricao: "<gray>Clique com o botão direito em dois cantos."
+  entregue: "<#00fb9a>Você recebeu a Pá de Proteção."
+  ja-tem: "<gray>Você já tem uma Pá de Proteção."
+  sem-espaco: "<red>Seu inventário está cheio."
+  aguarde: "<red>Espere um minuto para pedir outra Pá de Proteção."
+
+selecao:
+  # <x> <z>
+  primeiro-canto: "<#00fb9a>Primeiro canto do terreno definido. <gray>Clique com o botão direito para definir o segundo canto."
+  outro-canto: "<gray>O primeiro canto continua marcado. Clique em outro lugar para o segundo."
+  # <terreno>
+  ocupado: "<red>Este lugar já faz parte do terreno <white><terreno></white>."
+  cancelada: "<#00fb9a>Seleção de área para o terreno cancelada."
+  nenhuma: "<gray>Você não tem nada selecionado."
+
+terreno:
+  desativado: "<red>Os terrenos estão desativados neste servidor."
+  fora: "<red>Você não está dentro de um terreno."
+  nao-e-seu: "<red>Este terreno não é seu."
+  # Todas aceitam <largura> <comprimento> <blocos>, os tamanhos da área marcada.
+  problema:
+    mundo: "Não é permitido criar terrenos neste mundo."
+    # <lado>
+    estreito: "A área tem <largura>×<comprimento> blocos, e cada lado precisa ter pelo menos <lado>."
+    # <maximo>
+    grande: "A área tem <blocos> blocos (<largura>×<comprimento>), e o limite é <maximo>."
+    # <quantidade>
+    quantidade: "Você já tem o máximo de <quantidade> terrenos."
+    sobreposicao: "A área invade outro terreno."
+  criar:
+    como: "<gray>Com a Pá de Proteção na mão, clique com o botão direito em dois cantos opostos. Se não tiver uma, use <click:run_command:'/proteger'><#00bfff>/proteger</#00bfff></click>."
+    # <terreno>
+    nome-escolhido: "<#00fb9a>Seu próximo terreno vai se chamar <white><terreno></white>."
+    # <motivo>
+    recusado: "<red><motivo>"
+    # <terreno> <blocos>
+    sucesso: "<#00fb9a>Você reivindicou <white><terreno></white> com sucesso usando ■ <blocos> blocos.<newline><gray>Dentro dele, use <click:suggest_command:'/terreno nome '><#00bfff>/terreno nome</#00bfff></click> para mudar o nome."
+  deletar:
+    # <terreno>
+    confirmar: "<yellow>Excluir <white><terreno></white>? Isso não pode ser desfeito. <click:run_command:'/terreno deletar confirmar'><red><u>[Confirmar]</u></red></click>"
+    nada-a-confirmar: "<red>Não há exclusão para confirmar. Use /terreno deletar dentro do terreno."
+    # <terreno>
+    sucesso: "<#00fb9a>Terreno <white><terreno></white> excluído."
+  info:
+    # <terreno> <id>
+    titulo: "<#00fb9a>▼ Terreno <white><terreno></white> <dark_gray>#<id>"
+    # <descricao>
+    descricao: "<gray><italic><descricao>"
+    # <dono>
+    dono: "<gray>Dono: <white><dono>"
+    # <largura> <comprimento> <blocos> <x1> <z1> <x2> <z2>
+    area: "<gray>Área: <#00fb9a>■ <blocos> (<largura>×<comprimento>)</#00fb9a>, de <x1>, <z1> até <x2>, <z2>"
+    # <data>
+    criado: "<gray>Criado em <white><data>"
+  listar:
+    vazio: "<gray>Você ainda não tem terrenos."
+    # <jogador> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Lista dos terrenos de <jogador> (<quantidade> de <maximo>):"
+    # <opcoes>
+    ordem: "<white> (<opcoes>)"
+    # <opcao>
+    ordem-atual: "<#00fb9a><u><opcao></u>"
+    ordem-outra: "<white><hover:show_text:'Clique para ordenar assim'><opcao></hover>"
+    por:
+      mundo: "mundo"
+      tamanho: "tamanho"
+      nome: "nome"
+    # <mundo> <terreno> <x> <z> <blocos> <largura> <comprimento>
+    linha: "<#00bfff><hover:show_text:'O mundo, o nome e o centro do terreno'>○ <mundo>/<terreno> (<x>, <z>)</hover></#00bfff>  <#00fb9a><hover:show_text:'Blocos usados'>■ <blocos> (<largura>×<comprimento>)</hover>"
+    # <pagina> <paginas> <anterior> <proxima> <numeros>
+    paginas: "<#00fb9a>Página <white><pagina></white>/<paginas> <anterior><proxima><white>(<numeros>)"
+    anterior: "<white>◄ "
+    proxima: "<white>► "
+    # <opcao>
+    pagina-atual: "<#00fb9a><opcao>"
+    pagina-outra: "<white><opcao>"
+  mapa:
+    # <distancia>
+    vazio: "<gray>Não há terrenos a até <distancia> blocos."
+    # <quantidade>
+    mostrando: "<#00fb9a>Mostrando <quantidade> terreno(s): <gray><yellow>amarelo</yellow> é seu, <red>vermelho</red> é de outra pessoa."
+  nome:
+    # <terreno>
+    sucesso: "<#00fb9a>O terreno agora se chama <white><terreno></white>."
+    invalido: "<red>Use até 32 caracteres: letras, números, espaço, hífen, apóstrofo e sublinhado."
+    # <terreno>
+    repetido: "<red>Você já tem um terreno chamado <terreno>."
+  descricao:
+    sucesso: "<#00fb9a>Descrição atualizada."
+    removida: "<#00fb9a>Descrição removida."
+    # <maximo>
+    longa: "<red>A descrição pode ter até <maximo> caracteres."
+
+protecao:
+  # Aparece acima da barra de itens. <terreno>
+  negado: "<red>Você não tem permissão no terreno <white><terreno></white>."
+  # Mostrada a quem tenta entrar enquanto a proteção está parada por uma falha.
+  entrada-bloqueada: "<red>O servidor está em manutenção: a proteção dos terrenos não iniciou."
+
+admin:
+  reload:
+    sucesso: "<prefixo><green>Configurações recarregadas."
+    # <motivo>
+    erro: "<prefixo><red>Nada foi alterado. Corrija o problema e tente de novo: <motivo>"
+    protecao-parada: "<prefixo><red>A proteção dos terrenos falhou e ninguém novo pode entrar. Veja o console."
+    # <antigo> <novo>
+    reinicio-necessario: "<prefixo><yellow>O arquivo do banco só muda de <antigo> para <novo> quando o servidor reiniciar."
+  bypass:
+    ligado: "<prefixo><yellow>Bypass ligado. Suas ações nos terrenos dos outros ficam registradas."
+    desligado: "<prefixo><green>Bypass desligado."
+  backup:
+    iniciado: "<prefixo><gray>Criando backup..."
+    # <arquivo>
+    sucesso: "<prefixo><green>Backup criado: <arquivo>"
+    erro: "<prefixo><red>O backup falhou. Veja o motivo no console."
+  status:
+    # <versao>
+    titulo: "<prefixo><gray>Versão <versao>"
+    # <esquema> <tamanho>
+    banco: "<gray>Banco de dados: <green>conectado</green>, estrutura <esquema>, <tamanho> KB"
+    banco-erro: "<gray>Banco de dados: <red>sem resposta</red>. Veja o motivo no console."
+    # <modulo> <estado>
+    modulo: "<gray>Módulo <modulo>: <estado>"
+  estado:
+    ativo: "<green>ativo"
+    desativado: "<dark_gray>desativado na configuração"
+    falhou: "<red>falhou ao iniciar (veja o console)"
+    dependencia: "<yellow>parado: depende de um módulo que não está ativo"

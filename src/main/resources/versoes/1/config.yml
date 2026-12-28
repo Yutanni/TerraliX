@@ -1,0 +1,65 @@
+# TerraliX - configuração principal
+# Depois de editar, use /terreno admin reload.
+# Cada fase do plugin acrescenta as próprias opções aqui: tudo o que está neste
+# arquivo já funciona.
+
+# Não altere: o plugin usa este número para reconhecer o formato do arquivo.
+versao-config: 1
+
+# Liga ou desliga cada módulo.
+modulos:
+  backup: true
+  terrenos: true
+  # Precisa do módulo terrenos.
+  protecao: true
+
+banco-de-dados:
+  # Nome do arquivo SQLite, dentro da pasta plugins/TerraliX.
+  # Mudar este valor exige reiniciar o servidor.
+  arquivo: terralix.db
+
+backup:
+  # Intervalo entre backups automáticos, em horas (1 a 168).
+  intervalo-horas: 6
+  # Quantos backups automáticos guardar (1 a 500). Os mais antigos são apagados.
+  manter: 20
+
+terrenos:
+  # Item usado para marcar os cantos. Com ele na mão, clicar em um bloco só marca o canto.
+  ferramenta: GOLDEN_SHOVEL
+  # Mundos em que se pode criar terrenos, por exemplo [world, world_nether].
+  # Vazio libera todos.
+  mundos-permitidos: []
+  limites:
+    # Tamanho máximo de um terreno novo, em blocos quadrados.
+    area-inicial: 1000
+    # Menor largura e menor comprimento, em blocos.
+    lado-minimo: 5
+    # Quantos terrenos cada jogador pode ter.
+    quantidade: 3
+
+particulas:
+  # Por quanto tempo os limites aparecem (0 a 300). Use 0 para desligar.
+  duracao-segundos: 15
+  # Distância até onde a borda é desenhada, em blocos (8 a 96).
+  alcance: 32
+
+# Jogadores sem acesso nunca mexem no terreno dos outros enquanto o módulo protecao estiver
+# ligado. As opções abaixo tratam do que acontece sem um jogador agir direto.
+protecao:
+  # Se a proteção falhar ao iniciar, ninguém entra no servidor até o problema ser resolvido.
+  bloquear-entrada-se-falhar: true
+  # Explosões não quebram blocos nem ferem animais, inclusive as causadas pelo próprio dono.
+  explosoes: true
+  # O fogo não se espalha nem queima blocos. O dono ainda pode acender fogo.
+  fogo: true
+  # Água e lava não entram vindas de fora.
+  liquidos: true
+  # Pistões de fora não empurram nem puxam blocos do terreno.
+  pistoes: true
+  # Funis e golems de cobre não levam itens através da divisa.
+  funis: true
+  # Dispensers de fora não disparam para dentro.
+  dispensers: true
+  # Endermen, withers e outros monstros não mudam blocos.
+  criaturas: true

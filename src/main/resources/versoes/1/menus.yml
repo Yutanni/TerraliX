@@ -1,0 +1,1772 @@
+# Menus do TerraliX. Textos em MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+#
+# posicao: o lugar do item, contado a partir de 1 da esquerda para a direita e de cima para baixo.
+#          0 esconde o item. Um item sem posicao é o modelo de uma lista.
+# lista:   os lugares que a lista do menu ocupa, em ordem.
+# icone:   qualquer item do jogo. Em PLAYER_HEAD aparece a cabeça do jogador, quando há um.
+# brilho:  true deixa o item sempre brilhando.
+# <texto>  nas descrições é um texto escrito por um jogador. A linha some quando ele está vazio.
+# Depois de mudar, use /terreno admin reload.
+versao-menus: 1
+
+# De quanto em quanto tempo um menu aberto se atualiza (1 a 60).
+atualizar-segundos: 1
+
+# O que aparece em todos os menus. Aqui posicao é a coluna na última linha (1 a 9).
+comum:
+  fundo:
+    icone: GRAY_STAINED_GLASS_PANE
+    nome: " "
+  voltar:
+    posicao: 1
+    icone: ARROW
+    nome: "<#00fb9a>Voltar"
+    descricao:
+      - "<gray>No primeiro menu, fecha."
+  anterior:
+    posicao: 4
+    icone: SPECTRAL_ARROW
+    nome: "<#00fb9a>Página anterior"
+    descricao:
+      - "<gray>Página <pagina> de <paginas>"
+  proxima:
+    posicao: 6
+    icone: SPECTRAL_ARROW
+    nome: "<#00fb9a>Próxima página"
+    descricao:
+      - "<gray>Página <pagina> de <paginas>"
+
+menus:
+  # /terreno
+
+  principal:
+    titulo: "<dark_purple>Terrenos"
+    linhas: 6
+    itens:
+      este-terreno:
+        posicao: 5
+        icone: LODESTONE
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray>Você está aqui."
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Nota: <white><nota>"
+          - ""
+          - "<yellow>Clique: <gray>abrir este terreno"
+      meus-terrenos:
+        posicao: 11
+        icone: GRASS_BLOCK
+        nome: "<#00fb9a>Meus terrenos"
+        descricao:
+          - "<gray>Os seus e aqueles de que você faz parte."
+          - ""
+          - "<gray>Seus: <white><quantidade> de <maximo>"
+      criar-terreno:
+        posicao: 12
+        icone: GOLDEN_SHOVEL
+        nome: "<#00fb9a>Criar terreno"
+        descricao:
+          - "<gray>Receba a Pá de Proteção e marque"
+          - "<gray>dois cantos com o clique direito."
+      gerenciar-membros:
+        posicao: 13
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a>Gerenciar membros"
+        descricao:
+          - "<gray>Convide, mude cargos ou remova."
+      permissoes:
+        posicao: 14
+        icone: IRON_DOOR
+        nome: "<#00fb9a>Permissões"
+        descricao:
+          - "<gray>O que cada cargo ou jogador pode fazer."
+      alugueis:
+        posicao: 15
+        icone: GOLD_INGOT
+        nome: "<#00fb9a>Aluguéis"
+        descricao:
+          - "<gray>Lugares que você aluga ou pode alugar."
+          - ""
+          - "<gray>Seus contratos: <white><quantidade>"
+      convites:
+        posicao: 16
+        icone: PAPER
+        nome: "<#00fb9a>Convites"
+        descricao:
+          - "<gray>Terrenos que chamaram você."
+          - ""
+          - "<gray>Esperando: <white><quantidade>"
+      perfil:
+        posicao: 17
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a>Perfil"
+        descricao:
+          - "<gray>Reputação e conquistas."
+          - ""
+          - "<gray>Título: <white><titulo>"
+      homes:
+        posicao: 29
+        icone: RED_BED
+        nome: "<#00fb9a>Homes"
+        descricao:
+          - "<gray>Lugares seus para voltar."
+          - ""
+          - "<gray>Homes: <white><quantidade> de <maximo>"
+      teleportes:
+        posicao: 30
+        icone: ENDER_PEARL
+        nome: "<#00fb9a>Teleportes"
+        descricao:
+          - "<gray>Ir até alguém, chamar, voltar e warps."
+      visitacao:
+        posicao: 31
+        icone: SPYGLASS
+        nome: "<#00fb9a>Visitação"
+        descricao:
+          - "<gray>Conheça os terrenos abertos."
+      favoritos:
+        posicao: 32
+        icone: NETHER_STAR
+        nome: "<#00fb9a>Favoritos"
+        descricao:
+          - "<gray>Os terrenos que você guardou."
+          - ""
+          - "<gray>Favoritos: <white><quantidade>"
+      correio:
+        posicao: 33
+        icone: WRITABLE_BOOK
+        nome: "<#00fb9a>Correio"
+        descricao:
+          - "<gray>Mensagens e avisos."
+      configuracoes:
+        posicao: 34
+        icone: COMPARATOR
+        nome: "<#00fb9a>Configurações"
+        descricao:
+          - "<gray>Escolha os avisos que quer receber."
+      ajuda:
+        posicao: 50
+        icone: BOOK
+        nome: "<#00fb9a>Ajuda"
+        descricao:
+          - "<gray>Todos os comandos, no chat."
+      administracao:
+        posicao: 54
+        icone: COMMAND_BLOCK
+        nome: "<red>Administração"
+        descricao:
+          - "<gray>Só para a equipe."
+
+  meus-terrenos:
+    titulo: "<dark_purple>Meus terrenos"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      resumo:
+        posicao: 5
+        icone: FILLED_MAP
+        nome: "<#00fb9a>Seus terrenos"
+        descricao:
+          - "<gray>Terrenos: <white><quantidade> de <maximo>"
+          - "<gray>Blocos: <white><blocos>"
+      terreno:
+        icone: GRASS_BLOCK
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Seu cargo: <white><cargo>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> de <area-maxima> blocos"
+          - "<gray>Membros: <white><membros> de <membros-maximo>"
+          - ""
+          - "<yellow>Clique: <gray>gerenciar"
+          - "<yellow>Clique direito: <gray>ir até lá"
+      participa:
+        icone: OAK_DOOR
+        nome: "<#00bfff><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Seu cargo: <white><cargo>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> de <area-maxima> blocos"
+          - "<gray>Membros: <white><membros> de <membros-maximo>"
+          - ""
+          - "<yellow>Clique: <gray>abrir"
+          - "<yellow>Clique direito: <gray>ir até lá"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Você ainda não tem terrenos"
+
+  escolher-terreno:
+    titulo: "<dark_purple>Escolha um terreno"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      terreno:
+        icone: GRASS_BLOCK
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Seu cargo: <white><cargo>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> de <area-maxima> blocos"
+          - "<gray>Membros: <white><membros> de <membros-maximo>"
+          - ""
+          - "<yellow>Clique: <gray>escolher"
+      participa:
+        icone: OAK_DOOR
+        nome: "<#00bfff><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Seu cargo: <white><cargo>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> de <area-maxima> blocos"
+          - "<gray>Membros: <white><membros> de <membros-maximo>"
+          - ""
+          - "<yellow>Clique: <gray>escolher"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Você não cuida de nenhum terreno"
+
+  terreno:
+    titulo: "<dark_purple><terreno>"
+    linhas: 6
+    itens:
+      informacoes:
+        posicao: 5
+        icone: LODESTONE
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Seu cargo: <white><cargo>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><largura>x<comprimento>, <blocos> de <area-maxima> blocos"
+          - "<gray>Criado em: <white><criado>"
+          - "<gray>Visitas: <white><visitas> de <visitantes> pessoa(s)"
+          - "<gray>Nota: <white><nota>"
+      membros:
+        posicao: 11
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a>Membros"
+        descricao:
+          - "<gray>Membros: <white><membros> de <membros-maximo>"
+      permissoes:
+        posicao: 12
+        icone: IRON_DOOR
+        nome: "<#00fb9a>Permissões"
+        descricao:
+          - "<gray>O que cada um pode fazer."
+      subterrenos:
+        posicao: 13
+        icone: OAK_FENCE
+        nome: "<#00fb9a>Subterrenos"
+        descricao:
+          - "<gray>Partes do terreno com regras próprias."
+          - ""
+          - "<gray>Subterrenos: <white><subterrenos> de <subterrenos-maximo>"
+      visitacao:
+        posicao: 14
+        icone: SPYGLASS
+        nome: "<#00fb9a>Visitação"
+        descricao:
+          - "<gray>Quem pode entrar: <white><acesso>"
+          - "<gray>Categoria: <white><categoria>"
+      historico:
+        posicao: 15
+        icone: BOOKSHELF
+        nome: "<#00fb9a>Histórico"
+        descricao:
+          - "<gray>O que aconteceu aqui."
+      estatisticas:
+        posicao: 16
+        icone: KNOWLEDGE_BOOK
+        nome: "<#00fb9a>Estatísticas"
+        descricao:
+          - "<gray>Os números do terreno, no chat."
+      ir:
+        posicao: 17
+        icone: ENDER_PEARL
+        nome: "<#00fb9a>Ir até lá"
+      nome:
+        posicao: 20
+        icone: NAME_TAG
+        nome: "<#00fb9a>Mudar o nome"
+      descricao:
+        posicao: 21
+        icone: WRITABLE_BOOK
+        nome: "<#00fb9a>Descrição"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<yellow>Clique: <gray>escrever"
+          - "<yellow>Clique direito: <gray>apagar"
+      cor:
+        posicao: 22
+        icone: WHITE_DYE
+        nome: "<#00fb9a>Cor dos limites"
+        descricao:
+          - "<gray>Agora: <white><cor>"
+      nivel:
+        posicao: 23
+        icone: EXPERIENCE_BOTTLE
+        nome: "<#00fb9a>Evoluir para <proximo>"
+        descricao:
+          - "<gray>Área: <white>até <area> blocos"
+          - "<gray>Membros: <white>até <novos-membros>"
+          - "<gray>Subterrenos: <white>até <novos-subterrenos>"
+          - ""
+          - "<gray>Experiência: <white><experiencia> níveis"
+          - "<gray>Preço: <white><preco>"
+          - "<gray>Falta esperar: <white><espera>"
+      nivel-maximo:
+        posicao: 23
+        icone: EXPERIENCE_BOTTLE
+        nome: "<#00fb9a>Nível <nivel>"
+        descricao:
+          - "<gray>Este é o último nível."
+        brilho: true
+      espaco:
+        posicao: 24
+        icone: EMERALD
+        nome: "<#00fb9a>Comprar espaço"
+        descricao:
+          - "<gray>Mais área, membros ou subterrenos."
+      portais:
+        posicao: 25
+        icone: OBSIDIAN
+        nome: "<#00fb9a>Portais"
+        descricao:
+          - "<gray>Leve quem passar para outro terreno."
+          - ""
+          - "<gray>Portais: <white><quantidade> de <maximo>"
+      anunciar:
+        posicao: 26
+        icone: BELL
+        nome: "<#00fb9a>Anunciar"
+        descricao:
+          - "<gray>Convide todo o servidor para visitar."
+          - ""
+          - "<gray>Preço: <white><preco>"
+      sair:
+        posicao: 40
+        icone: OAK_DOOR
+        nome: "<yellow>Sair do terreno"
+        descricao:
+          - "<gray>Você deixa de fazer parte dele."
+      transferir:
+        posicao: 39
+        icone: WRITTEN_BOOK
+        nome: "<yellow>Transferir"
+        descricao:
+          - "<gray>Passe o terreno para outra pessoa."
+      abandonar:
+        posicao: 41
+        icone: DEAD_BUSH
+        nome: "<yellow>Abandonar"
+        descricao:
+          - "<gray>Libera a área. A administração ainda"
+          - "<gray>pode devolver por alguns dias."
+      deletar:
+        posicao: 43
+        icone: BARRIER
+        nome: "<red>Excluir"
+        descricao:
+          - "<gray>Apaga o terreno de vez."
+
+  cores:
+    titulo: "<dark_purple>Cor de <terreno>"
+    linhas: 5
+    lista: 11-17, 20-26, 29-35
+    itens:
+      nenhuma:
+        posicao: 5
+        icone: GLASS
+        nome: "<#00fb9a>Cor comum"
+      cor:
+        icone: WHITE_CONCRETE
+        nome: "<#00fb9a><cor>"
+
+  loja:
+    titulo: "<dark_purple>Comprar espaço"
+    linhas: 3
+    lista: 11-17
+    itens:
+      area:
+        icone: GRASS_BLOCK
+        nome: "<#00fb9a><item>"
+        descricao:
+          - "<gray>Preço: <white><preco>"
+          - "<gray>Já comprado: <white><comprado> de <maximo>"
+      membros:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><item>"
+        descricao:
+          - "<gray>Preço: <white><preco>"
+          - "<gray>Já comprado: <white><comprado> de <maximo>"
+      subterrenos:
+        icone: OAK_FENCE
+        nome: "<#00fb9a><item>"
+        descricao:
+          - "<gray>Preço: <white><preco>"
+          - "<gray>Já comprado: <white><comprado> de <maximo>"
+      terrenos:
+        icone: GOLDEN_SHOVEL
+        nome: "<#00fb9a><item>"
+        descricao:
+          - "<gray>Preço: <white><preco>"
+          - "<gray>Já comprado: <white><comprado> de <maximo>"
+
+  portais:
+    titulo: "<dark_purple>Portais de <terreno>"
+    linhas: 4
+    lista: 11-17, 20-26
+    itens:
+      criar:
+        posicao: 5
+        icone: OBSIDIAN
+        nome: "<#00fb9a>Criar portal aqui"
+        descricao:
+          - "<gray>O portal fica no bloco em que você está."
+      remover:
+        posicao: 9
+        icone: BARRIER
+        nome: "<red>Remover o mais próximo"
+      portal:
+        icone: ENDER_EYE
+        nome: "<light_purple><terreno>"
+        descricao:
+          - "<gray><x>, <y>, <z>"
+      vazio:
+        posicao: 14
+        icone: COBWEB
+        nome: "<gray>Nenhum portal"
+
+  membros:
+    titulo: "<dark_purple>Membros de <terreno>"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      adicionar:
+        posicao: 5
+        icone: LIME_DYE
+        nome: "<#00fb9a>Convidar alguém"
+        descricao:
+          - "<gray>Membros: <white><membros> de <membros-maximo>"
+      membro:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - "<gray>Cargo: <white><cargo>"
+          - ""
+          - "<yellow>Clique: <gray>gerenciar"
+      convite:
+        icone: PAPER
+        nome: "<gray><jogador>"
+        descricao:
+          - "<gray>Convite sem resposta, como <cargo><gray>."
+          - ""
+          - "<yellow>Clique: <gray>cancelar o convite"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Só você, por enquanto"
+
+  cargos:
+    titulo: "<dark_purple>Cargo de <jogador>"
+    linhas: 3
+    lista: 11, 13, 15, 17
+    itens:
+      membro:
+        icone: IRON_NUGGET
+        nome: "<cargo>"
+        descricao:
+          - "<gray>Usa portas e mecanismos, conforme as permissões."
+      construtor:
+        icone: BRICKS
+        nome: "<cargo>"
+        descricao:
+          - "<gray>Constrói e quebra."
+      moderador:
+        icone: SHIELD
+        nome: "<cargo>"
+        descricao:
+          - "<gray>Cuida de visitantes e vê o histórico."
+      administrador:
+        icone: GOLDEN_HELMET
+        nome: "<cargo>"
+        descricao:
+          - "<gray>Muda quase tudo no terreno."
+
+  membro:
+    titulo: "<dark_purple><jogador>"
+    linhas: 3
+    itens:
+      informacoes:
+        posicao: 5
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - "<gray>Cargo: <white><cargo>"
+      promover:
+        posicao: 11
+        icone: LIME_DYE
+        nome: "<#00fb9a>Promover"
+      rebaixar:
+        posicao: 12
+        icone: ORANGE_DYE
+        nome: "<yellow>Rebaixar"
+      permissoes:
+        posicao: 14
+        icone: IRON_DOOR
+        nome: "<#00fb9a>Permissões dele"
+        descricao:
+          - "<gray>Regras só para esta pessoa."
+      remover:
+        posicao: 17
+        icone: BARRIER
+        nome: "<red>Remover do terreno"
+
+  permissoes:
+    titulo: "<dark_purple>Permissões"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      lugar:
+        posicao: 5
+        icone: IRON_DOOR
+        nome: "<#00fb9a><lugar>"
+        descricao:
+          - "<gray>Verde pode, vermelho não pode."
+      jogador-novo:
+        posicao: 9
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a>Regra para um jogador"
+        descricao:
+          - "<gray>Vale mais do que a do cargo."
+      visitante:
+        icone: LEATHER_BOOTS
+        nome: "<cargo>"
+        descricao:
+          - "<permissoes>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      membro:
+        icone: IRON_NUGGET
+        nome: "<cargo>"
+        descricao:
+          - "<permissoes>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      construtor:
+        icone: BRICKS
+        nome: "<cargo>"
+        descricao:
+          - "<permissoes>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      moderador:
+        icone: SHIELD
+        nome: "<cargo>"
+        descricao:
+          - "<permissoes>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      administrador:
+        icone: GOLDEN_HELMET
+        nome: "<cargo>"
+        descricao:
+          - "<permissoes>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      jogador:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - "<permissoes>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+
+  permissoes-de:
+    titulo: "<dark_purple><alvo>"
+    linhas: 5
+    itens:
+      construir:
+        posicao: 11
+        icone: BRICKS
+        nome: "<#00fb9a>Construir"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      quebrar:
+        posicao: 12
+        icone: IRON_PICKAXE
+        nome: "<#00fb9a>Quebrar"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      baus:
+        posicao: 13
+        icone: CHEST
+        nome: "<#00fb9a>Baús"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      fornalhas:
+        posicao: 14
+        icone: FURNACE
+        nome: "<#00fb9a>Fornalhas"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      animais:
+        posicao: 15
+        icone: WHEAT
+        nome: "<#00fb9a>Animais"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      portas:
+        posicao: 16
+        icone: OAK_DOOR
+        nome: "<#00fb9a>Portas"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      redstone:
+        posicao: 17
+        icone: REDSTONE
+        nome: "<#00fb9a>Botões e redstone"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      veiculos:
+        posicao: 21
+        icone: MINECART
+        nome: "<#00fb9a>Veículos"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      colheita:
+        posicao: 22
+        icone: GOLDEN_HOE
+        nome: "<#00fb9a>Colheita"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      mecanismos:
+        posicao: 24
+        icone: DISPENSER
+        nome: "<#00fb9a>Mecanismos"
+        descricao:
+          - "<gray>Agora: <situacao>"
+          - "<gray><origem>"
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+      tudo:
+        posicao: 32
+        icone: NETHER_STAR
+        nome: "<#00fb9a>Tudo de uma vez"
+        descricao:
+          - "<gray>Muda todas as permissões de <alvo><gray>."
+          - ""
+          - "<yellow>Clique: <gray>permitir"
+          - "<yellow>Clique direito: <gray>negar"
+          - "<yellow>Shift + clique: <gray>voltar ao padrão"
+
+  subterrenos:
+    titulo: "<dark_purple>Subterrenos"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      criar:
+        posicao: 5
+        icone: GOLDEN_SHOVEL
+        nome: "<#00fb9a>Criar subterreno"
+        descricao:
+          - "<gray>Dê um nome e marque dois cantos"
+          - "<gray>dentro do terreno."
+          - ""
+          - "<gray>Subterrenos: <white><subterrenos> de <subterrenos-maximo>"
+      subterreno:
+        icone: OAK_FENCE
+        nome: "<#00fb9a><subterreno>"
+        descricao:
+          - "<gray>Tamanho: <white><largura>x<comprimento>"
+          - "<gray>Altura: <white><de> até <ate>"
+          - "<gray>Restrito: <white><restrito>"
+          - "<gray>Aluguel: <white><aluguel>"
+          - ""
+          - "<yellow>Clique: <gray>abrir"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum subterreno"
+
+  subterreno:
+    titulo: "<dark_purple>Subterreno"
+    linhas: 5
+    itens:
+      informacoes:
+        posicao: 5
+        icone: OAK_FENCE
+        nome: "<#00fb9a><subterreno>"
+        descricao:
+          - "<gray>Tamanho: <white><largura>x<comprimento>"
+          - "<gray>Altura: <white><de> até <ate>"
+          - "<gray>Restrito: <white><restrito>"
+          - "<gray>Aluguel: <white><aluguel>"
+      nome:
+        posicao: 11
+        icone: NAME_TAG
+        nome: "<#00fb9a>Mudar o nome"
+      altura:
+        posicao: 12
+        icone: LADDER
+        nome: "<#00fb9a>Altura"
+        descricao:
+          - "<gray>Agora: <white><de> até <ate>"
+      restrito:
+        posicao: 13
+        icone: IRON_BARS
+        nome: "<#00fb9a>Restrito"
+        descricao:
+          - "<gray>Só entra na regra quem for autorizado aqui."
+          - ""
+          - "<gray>Agora: <white><restrito>"
+      permissoes:
+        posicao: 14
+        icone: IRON_DOOR
+        nome: "<#00fb9a>Permissões daqui"
+      autorizar:
+        posicao: 15
+        icone: LIME_DYE
+        nome: "<#00fb9a>Autorizar alguém"
+        descricao:
+          - "<gray>Libera tudo aqui para uma pessoa."
+          - ""
+          - "<yellow>Clique: <gray>autorizar"
+          - "<yellow>Clique direito: <gray>tirar a autorização"
+      deletar:
+        posicao: 17
+        icone: BARRIER
+        nome: "<red>Excluir"
+      oferecer:
+        posicao: 21
+        icone: GOLD_INGOT
+        nome: "<#00fb9a>Pôr para alugar"
+        descricao:
+          - "<gray>Agora: <white><aluguel>"
+      retirar:
+        posicao: 22
+        icone: IRON_INGOT
+        nome: "<yellow>Tirar do aluguel"
+      alugar:
+        posicao: 23
+        icone: EMERALD
+        nome: "<#00fb9a>Alugar"
+        descricao:
+          - "<gray>Aluguel: <white><aluguel>"
+      encerrar:
+        posicao: 24
+        icone: REDSTONE_TORCH
+        nome: "<red>Encerrar o contrato"
+        descricao:
+          - "<gray>Aluguel: <white><aluguel>"
+
+  alugueis:
+    titulo: "<dark_purple>Seus aluguéis"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      procurar:
+        posicao: 5
+        icone: SPYGLASS
+        nome: "<#00fb9a>Lugares para alugar"
+        descricao:
+          - "<gray>Agora: <white><quantidade>"
+      contrato:
+        icone: GOLD_INGOT
+        nome: "<#00fb9a><lugar>"
+        descricao:
+          - "<gray>Preço: <white><preco> a cada <prazo>"
+          - "<gray>Vale até: <white><data>"
+          - "<gray>Renovação automática: <white><automatico>"
+          - ""
+          - "<yellow>Clique: <gray>renovar"
+          - "<yellow>Clique direito: <gray>ligar ou desligar a renovação"
+          - "<yellow>Shift + clique: <gray>encerrar"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Você não aluga nada"
+
+  para-alugar:
+    titulo: "<dark_purple>Para alugar"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      lugar:
+        icone: GOLD_INGOT
+        nome: "<#00fb9a><terreno>/<subterreno>"
+        descricao:
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Tamanho: <white><largura>x<comprimento>"
+          - "<gray>Preço: <white><aluguel>"
+          - ""
+          - "<yellow>Clique: <gray>alugar"
+          - "<yellow>Clique direito: <gray>visitar"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nada para alugar agora"
+
+  visitacao:
+    titulo: "<dark_purple>Visitas a <terreno>"
+    linhas: 4
+    itens:
+      acesso:
+        posicao: 11
+        icone: OAK_DOOR
+        nome: "<#00fb9a>Quem pode entrar"
+        descricao:
+          - "<gray>Agora: <white><acesso>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      categoria:
+        posicao: 12
+        icone: BOOKSHELF
+        nome: "<#00fb9a>Categoria"
+        descricao:
+          - "<gray>Agora: <white><categoria>"
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      boas-vindas:
+        posicao: 13
+        icone: OAK_SIGN
+        nome: "<#00fb9a>Boas-vindas"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<yellow>Clique: <gray>escrever"
+          - "<yellow>Clique direito: <gray>apagar"
+      entrada:
+        posicao: 14
+        icone: LODESTONE
+        nome: "<#00fb9a>Ponto de chegada"
+        descricao:
+          - "<gray>Os visitantes chegam onde você está agora."
+          - ""
+          - "<gray>Escolhido: <white><entrada>"
+          - ""
+          - "<yellow>Clique: <gray>marcar aqui"
+          - "<yellow>Clique direito: <gray>voltar ao centro"
+      convidados:
+        posicao: 15
+        icone: LIME_DYE
+        nome: "<#00fb9a>Convidados"
+        descricao:
+          - "<gray>Entram mesmo com o terreno fechado."
+          - ""
+          - "<gray>Pessoas: <white><convidados>"
+      bloqueados:
+        posicao: 16
+        icone: RED_DYE
+        nome: "<red>Bloqueados"
+        descricao:
+          - "<gray>Não entram nem a pé."
+          - ""
+          - "<gray>Pessoas: <white><bloqueados>"
+      visitantes:
+        posicao: 22
+        icone: WRITTEN_BOOK
+        nome: "<#00fb9a>Livro de visitantes"
+        descricao:
+          - "<gray>Visitas: <white><visitas> de <visitantes> pessoa(s)"
+      avaliacoes:
+        posicao: 24
+        icone: NETHER_STAR
+        nome: "<#00fb9a>Avaliações"
+        descricao:
+          - "<gray>Nota: <white><nota>"
+          - "<gray>Avaliações: <white><avaliacoes>"
+
+  bloqueados:
+    titulo: "<dark_purple>Bloqueados"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      adicionar:
+        posicao: 5
+        icone: LIME_DYE
+        nome: "<#00fb9a>Bloquear alguém"
+      jogador:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>tirar da lista"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Ninguém"
+
+  convidados:
+    titulo: "<dark_purple>Convidados"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      adicionar:
+        posicao: 5
+        icone: LIME_DYE
+        nome: "<#00fb9a>Convidar alguém"
+      jogador:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>tirar da lista"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Ninguém"
+
+  visitantes:
+    titulo: "<dark_purple>Visitantes de <terreno>"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      visitante:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - "<gray>Visitas: <white><visitas>"
+          - "<gray>Última: <white><data>"
+          - "<gray>Tempo total: <white><tempo>"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Ninguém visitou ainda"
+
+  avaliacoes:
+    titulo: "<dark_purple>Avaliações de <terreno>"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      avaliar:
+        posicao: 5
+        icone: NETHER_STAR
+        nome: "<#00fb9a>Avaliar"
+        descricao:
+          - "<gray>Precisa ter visitado o terreno."
+      avaliacao:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador> <yellow>★ <nota>"
+        descricao:
+          - "<gray><italic><texto>"
+          - "<dark_gray><data>"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhuma avaliação"
+
+  historico:
+    titulo: "<dark_purple>Histórico de <terreno>"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      tipo:
+        posicao: 5
+        icone: HOPPER
+        nome: "<#00fb9a>Mostrar: <white><tipo>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      quebrar:
+        icone: IRON_PICKAXE
+        nome: "<linha>"
+      colocar:
+        icone: BRICKS
+        nome: "<linha>"
+      mudar:
+        icone: LAVA_BUCKET
+        nome: "<linha>"
+      bau:
+        icone: CHEST
+        nome: "<linha>"
+      matar:
+        icone: IRON_SWORD
+        nome: "<linha>"
+      invasao:
+        icone: BARRIER
+        nome: "<linha>"
+      gestao:
+        icone: WRITABLE_BOOK
+        nome: "<linha>"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nada registrado"
+
+  central:
+    titulo: "<dark_purple>Terrenos para visitar"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      ordem:
+        posicao: 3
+        icone: HOPPER
+        nome: "<#00fb9a>Ordem: <white><ordem>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      categoria:
+        posicao: 4
+        icone: BOOKSHELF
+        nome: "<#00fb9a>Categoria: <white><categoria>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>mudar"
+      procurar:
+        posicao: 6
+        icone: COMPASS
+        nome: "<#00fb9a>Procurar"
+        descricao:
+          - "<gray>Nome: <white><procura>"
+          - ""
+          - "<yellow>Clique: <gray>escrever"
+          - "<yellow>Clique direito: <gray>limpar"
+      favoritos:
+        posicao: 7
+        icone: NETHER_STAR
+        nome: "<#00fb9a>Favoritos"
+      terreno:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Categoria: <white><categoria>"
+          - "<gray>Acesso: <white><acesso>"
+          - "<gray>Nota: <white><nota> (<avaliacoes>)"
+          - "<gray>Visitantes: <white><visitantes>"
+          - "<gray>Nos seus favoritos: <white><favorito>"
+          - ""
+          - "<yellow>Clique: <gray>visitar"
+          - "<yellow>Clique direito: <gray>pôr ou tirar dos favoritos"
+          - "<yellow>Shift + clique: <gray>ver avaliações"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum terreno aberto"
+
+  favoritos:
+    titulo: "<dark_purple>Favoritos"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      terreno:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nota: <white><nota>"
+          - ""
+          - "<yellow>Clique: <gray>visitar"
+          - "<yellow>Clique direito: <gray>tirar dos favoritos"
+          - "<yellow>Shift + clique: <gray>ver avaliações"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Você não tem favoritos"
+
+  teleportes:
+    titulo: "<dark_purple>Teleportes"
+    linhas: 4
+    itens:
+      ir-ate:
+        posicao: 11
+        icone: ENDER_PEARL
+        nome: "<#00fb9a>Ir até alguém"
+      chamar:
+        posicao: 12
+        icone: ENDER_EYE
+        nome: "<#00fb9a>Chamar alguém"
+      responder:
+        posicao: 13
+        icone: PLAYER_HEAD
+        nome: "<yellow>Pedido de <jogador>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>aceitar"
+          - "<yellow>Clique direito: <gray>recusar"
+      cancelar:
+        posicao: 14
+        icone: BARRIER
+        nome: "<red>Cancelar meu pedido"
+      retornar:
+        posicao: 15
+        icone: RECOVERY_COMPASS
+        nome: "<#00fb9a>Voltar para onde eu estava"
+      homes:
+        posicao: 16
+        icone: RED_BED
+        nome: "<#00fb9a>Homes"
+      warps:
+        posicao: 17
+        icone: BEACON
+        nome: "<#00fb9a>Warps"
+        descricao:
+          - "<gray>Warps: <white><quantidade>"
+      receber:
+        posicao: 22
+        icone: LEVER
+        nome: "<#00fb9a>Receber pedidos"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+      bloqueados:
+        posicao: 24
+        icone: RED_DYE
+        nome: "<#00fb9a>Pessoas bloqueadas"
+        descricao:
+          - "<gray>Pessoas: <white><quantidade>"
+
+  tpa-bloqueados:
+    titulo: "<dark_purple>Bloqueados no teleporte"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      adicionar:
+        posicao: 5
+        icone: RED_DYE
+        nome: "<red>Bloquear alguém"
+      jogador:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>desbloquear"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Ninguém"
+
+  homes:
+    titulo: "<dark_purple>Homes"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      criar:
+        posicao: 5
+        icone: LIME_BED
+        nome: "<#00fb9a>Criar home aqui"
+        descricao:
+          - "<gray>Homes: <white><quantidade> de <maximo>"
+      amigos:
+        posicao: 3
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a>Homes de amigos"
+      historico:
+        posicao: 7
+        icone: CLOCK
+        nome: "<#00fb9a>Últimos usos"
+        descricao:
+          - "<gray>No chat."
+      home:
+        icone: RED_BED
+        nome: "<#00fb9a><home>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Mundo: <white><mundo>"
+          - "<gray>Lugar: <white><x>, <y>, <z>"
+          - ""
+          - "<yellow>Clique: <gray>ir"
+          - "<yellow>Clique direito: <gray>mudar"
+      principal:
+        icone: YELLOW_BED
+        nome: "<yellow>★ <home>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Mundo: <white><mundo>"
+          - "<gray>Lugar: <white><x>, <y>, <z>"
+          - ""
+          - "<yellow>Clique: <gray>ir"
+          - "<yellow>Clique direito: <gray>mudar"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Você ainda não tem homes"
+
+  homes-amigos:
+    titulo: "<dark_purple>Homes de amigos"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      home:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><home> <gray>de <white><dono>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Mundo: <white><mundo>"
+          - "<gray>Lugar: <white><x>, <y>, <z>"
+          - ""
+          - "<yellow>Clique: <gray>ir"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Ninguém dividiu uma home com você"
+
+  home:
+    titulo: "<dark_purple><home>"
+    linhas: 3
+    itens:
+      ir:
+        posicao: 11
+        icone: ENDER_PEARL
+        nome: "<#00fb9a>Ir"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Mundo: <white><mundo>"
+          - "<gray>Lugar: <white><x>, <y>, <z>"
+      principal:
+        posicao: 12
+        icone: YELLOW_BED
+        nome: "<#00fb9a>Tornar principal"
+        descricao:
+          - "<gray>É para onde /home leva."
+      mover:
+        posicao: 13
+        icone: LODESTONE
+        nome: "<#00fb9a>Trazer para cá"
+      renomear:
+        posicao: 14
+        icone: NAME_TAG
+        nome: "<#00fb9a>Mudar o nome"
+      descricao:
+        posicao: 15
+        icone: WRITABLE_BOOK
+        nome: "<#00fb9a>Descrição"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<yellow>Clique: <gray>escrever"
+          - "<yellow>Clique direito: <gray>apagar"
+      compartilhar:
+        posicao: 16
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a>Dividir com um amigo"
+        descricao:
+          - ""
+          - "<yellow>Clique: <gray>dividir"
+          - "<yellow>Clique direito: <gray>parar de dividir"
+      deletar:
+        posicao: 17
+        icone: BARRIER
+        nome: "<red>Excluir"
+
+  warps:
+    titulo: "<dark_purple>Warps"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      warp:
+        icone: BEACON
+        nome: "<#00fb9a><warp>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Preço: <white><preco>"
+          - "<gray>Intervalo: <white><espera>"
+          - ""
+          - "<yellow>Clique: <gray>ir"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum warp"
+
+  configuracoes:
+    titulo: "<dark_purple>Configurações"
+    linhas: 3
+    itens:
+      pedidos-de-teleporte:
+        posicao: 11
+        icone: ENDER_PEARL
+        nome: "<#00fb9a>Pedidos de teleporte"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+      correio:
+        posicao: 12
+        icone: WRITABLE_BOOK
+        nome: "<#00fb9a>Correio de outros jogadores"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+      aviso-ao-entrar:
+        posicao: 13
+        icone: OAK_DOOR
+        nome: "<#00fb9a>Aviso ao entrar em um terreno"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+      alerta-de-invasao:
+        posicao: 14
+        icone: BELL
+        nome: "<#00fb9a>Alerta de invasão"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+      aviso-de-visita:
+        posicao: 15
+        icone: SPYGLASS
+        nome: "<#00fb9a>Aviso de visita"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+      anuncios:
+        posicao: 17
+        icone: GOAT_HORN
+        nome: "<#00fb9a>Anúncios de terrenos"
+        descricao:
+          - "<gray>Agora: <white><estado>"
+
+  correio:
+    titulo: "<dark_purple>Correio"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      escrever:
+        posicao: 5
+        icone: FEATHER
+        nome: "<#00fb9a>Escrever"
+      limpar:
+        posicao: 9
+        icone: LAVA_BUCKET
+        nome: "<red>Apagar tudo"
+      carta:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - "<gray><italic><texto>"
+          - "<dark_gray><data>"
+          - ""
+          - "<yellow>Clique: <gray>apagar"
+      aviso:
+        icone: PAPER
+        nome: "<yellow>Aviso"
+        descricao:
+          - "<gray><italic><texto>"
+          - "<dark_gray><data>"
+          - ""
+          - "<yellow>Clique: <gray>apagar"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhuma mensagem"
+
+  convites:
+    titulo: "<dark_purple>Convites"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      convite:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray>De: <white><jogador>"
+          - "<gray>Cargo: <white><cargo>"
+          - ""
+          - "<yellow>Clique: <gray>aceitar"
+          - "<yellow>Clique direito: <gray>recusar"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum convite"
+
+  perfil:
+    titulo: "<dark_purple>Perfil"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      reputacao:
+        posicao: 5
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+        descricao:
+          - "<gray>Título: <white><titulo>"
+          - "<gray>Reputação: <white><pontos>"
+          - "<gray>Conquistas: <white><quantidade> de <total>"
+          - ""
+          - "<yellow>Clique: <gray>ver de onde vieram os pontos"
+      conquista:
+        icone: GRAY_DYE
+        nome: "<gray><conquista>"
+        descricao:
+          - "<gray><descricao>"
+          - ""
+          - "<gray>Progresso: <white><atual> de <meta>"
+      conquista-completa:
+        icone: NETHER_STAR
+        nome: "<#00fb9a><conquista>"
+        descricao:
+          - "<gray><descricao>"
+
+  jogadores:
+    titulo: "<dark_purple>Escolha um jogador"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      digitar:
+        posicao: 5
+        icone: NAME_TAG
+        nome: "<#00fb9a>Digitar um nome"
+        descricao:
+          - "<gray>Também vale para quem está fora."
+      jogador:
+        icone: PLAYER_HEAD
+        nome: "<white><jogador>"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Mais ninguém no servidor"
+
+  confirmar:
+    titulo: "<dark_purple>Tem certeza?"
+    linhas: 3
+    itens:
+      sim:
+        posicao: 12
+        icone: LIME_CONCRETE
+        nome: "<#00fb9a>Sim"
+      pergunta:
+        posicao: 14
+        icone: PAPER
+        nome: "<pergunta>"
+      nao:
+        posicao: 16
+        icone: RED_CONCRETE
+        nome: "<red>Não"
+
+  administracao:
+    titulo: "<dark_purple>Administração"
+    linhas: 4
+    itens:
+      terrenos:
+        posicao: 11
+        icone: FILLED_MAP
+        nome: "<#00fb9a>Todos os terrenos"
+        descricao:
+          - "<gray>Terrenos: <white><quantidade>"
+      inativos:
+        posicao: 12
+        icone: DEAD_BUSH
+        nome: "<#00fb9a>Terrenos parados"
+      abandonados:
+        posicao: 13
+        icone: CHEST
+        nome: "<#00fb9a>Terrenos abandonados"
+      historico:
+        posicao: 14
+        icone: BOOKSHELF
+        nome: "<#00fb9a>Histórico geral"
+        descricao:
+          - "<gray>No chat."
+      estatisticas:
+        posicao: 15
+        icone: KNOWLEDGE_BOOK
+        nome: "<#00fb9a>Números do servidor"
+        descricao:
+          - "<gray>No chat."
+      sobreposicoes:
+        posicao: 16
+        icone: SHEARS
+        nome: "<#00fb9a>Procurar sobreposições"
+        descricao:
+          - "<gray>No chat."
+      mundos:
+        posicao: 17
+        icone: GRASS_BLOCK
+        nome: "<#00fb9a>Mundos"
+        descricao:
+          - "<gray>No chat."
+      bypass:
+        posicao: 21
+        icone: TRIPWIRE_HOOK
+        nome: "<yellow>Bypass"
+        descricao:
+          - "<gray>Mexer em qualquer terreno."
+          - ""
+          - "<gray>Agora: <white><estado>"
+      situacao:
+        posicao: 22
+        icone: REDSTONE_LAMP
+        nome: "<#00fb9a>Situação do plugin"
+        descricao:
+          - "<gray>No chat."
+      backup:
+        posicao: 24
+        icone: ENDER_CHEST
+        nome: "<#00fb9a>Criar backup"
+      recarregar:
+        posicao: 25
+        icone: REPEATER
+        nome: "<#00fb9a>Recarregar arquivos"
+
+  todos-terrenos:
+    titulo: "<dark_purple>Todos os terrenos"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      procurar:
+        posicao: 5
+        icone: COMPASS
+        nome: "<#00fb9a>Procurar"
+        descricao:
+          - "<gray>Terreno ou dono: <white><procura>"
+          - ""
+          - "<yellow>Clique: <gray>escrever"
+          - "<yellow>Clique direito: <gray>limpar"
+      terreno:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Número: <white><id>"
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> blocos"
+          - "<gray>Membros: <white><membros>"
+          - ""
+          - "<yellow>Clique: <gray>abrir"
+          - "<yellow>Clique direito: <gray>ir até lá"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum terreno"
+
+  admin-terreno:
+    titulo: "<dark_purple><terreno>"
+    linhas: 4
+    itens:
+      informacoes:
+        posicao: 5
+        icone: LODESTONE
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Número: <white><id>"
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> blocos"
+          - "<gray>Membros: <white><membros>"
+      ir:
+        posicao: 11
+        icone: ENDER_PEARL
+        nome: "<#00fb9a>Ir até lá"
+      gerenciar:
+        posicao: 12
+        icone: IRON_DOOR
+        nome: "<#00fb9a>Abrir como dono"
+        descricao:
+          - "<gray>Precisa do bypass ligado para mudar algo."
+      expandir:
+        posicao: 13
+        icone: GRASS_BLOCK
+        nome: "<#00fb9a>Expandir"
+        descricao:
+          - "<gray>Para todos os lados, sem contar os limites."
+      levar:
+        posicao: 14
+        icone: LEAD
+        nome: "<#00fb9a>Levar alguém para lá"
+      transferir:
+        posicao: 15
+        icone: WRITTEN_BOOK
+        nome: "<yellow>Transferir"
+      deletar:
+        posicao: 17
+        icone: BARRIER
+        nome: "<red>Tirar do dono"
+        descricao:
+          - "<gray>Dá para restaurar por alguns dias."
+
+  inativos:
+    titulo: "<dark_purple>Terrenos parados"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      revisao:
+        icone: PLAYER_HEAD
+        nome: "<red><terreno>"
+        descricao:
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Parado há: <white><dias> dias"
+          - "<gray>Situação: <white><situacao>"
+          - ""
+          - "<yellow>Clique: <gray>ir até lá"
+          - "<yellow>Clique direito: <gray>manter com o dono"
+          - "<yellow>Shift + clique: <gray>liberar"
+      parado:
+        icone: PLAYER_HEAD
+        nome: "<yellow><terreno>"
+        descricao:
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Parado há: <white><dias> dias"
+          - "<gray>Situação: <white><situacao>"
+          - ""
+          - "<yellow>Clique: <gray>ir até lá"
+          - "<yellow>Clique direito: <gray>manter com o dono"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum terreno parado"
+
+  abandonados:
+    titulo: "<dark_purple>Terrenos abandonados"
+    linhas: 6
+    lista: 11-17, 20-26, 29-35, 38-44
+    itens:
+      terreno:
+        icone: PLAYER_HEAD
+        nome: "<#00fb9a><terreno>"
+        descricao:
+          - "<gray><italic><texto>"
+          - ""
+          - "<gray>Número: <white><id>"
+          - "<gray>Dono: <white><dono>"
+          - "<gray>Onde: <white><onde>"
+          - "<gray>Nível: <white><nivel>"
+          - "<gray>Área: <white><blocos> blocos"
+          - "<gray>Membros: <white><membros>"
+          - ""
+          - "<yellow>Clique: <gray>restaurar"
+      vazio:
+        posicao: 23
+        icone: COBWEB
+        nome: "<gray>Nenhum terreno abandonado"
+
+# Palavras e perguntas usadas pelos menus.
+textos:
+  sim: "<green>sim"
+  nao: "<red>não"
+  ligado: "<green>ligado"
+  desligado: "<red>desligado"
+  todos: "todos"
+  permitido: "<green>permitido"
+  negado: "<red>negado"
+  regra-padrao: "Segue o padrão."
+  regra-propria: "Tem uma regra própria."
+  alugado: "alugado por <jogador> até <data>"
+  para-alugar: "<preco> a cada <prazo>"
+  nao-aluga: "não está para alugar"
+  ordem-populares: "mais visitantes"
+  ordem-visitas: "mais visitas"
+  ordem-notas: "melhores notas"
+  ordem-novos: "mais novos"
+  ordem-nome: "nome"
+  registro-quebrar: "blocos quebrados"
+  registro-colocar: "blocos colocados"
+  registro-mudar: "fogo, água e explosões"
+  registro-bau: "baús abertos"
+  registro-matar: "animais mortos"
+  registro-invasao: "ações barradas"
+  registro-gestao: "gestão"
+  como-responder: "<gray>Escreva no chat em até 1 minuto. Só você vê. Para desistir, escreva <white>cancelar</white>."
+  perguntar-jogador: "<#00fb9a>Qual é o nome do jogador?"
+  perguntar-nome: "<#00fb9a>Qual é o novo nome do terreno?"
+  perguntar-descricao: "<#00fb9a>Escreva a descrição."
+  perguntar-destino: "<#00fb9a>Para qual terreno o portal leva?"
+  perguntar-subterreno: "<#00fb9a>Qual é o nome do subterreno?"
+  perguntar-altura: "<#00fb9a>De qual até qual altura? <gray>Por exemplo: <white>60 80</white>, ou <white>base topo</white> para a altura toda."
+  perguntar-aluguel: "<#00fb9a>Qual é o preço e o prazo? <gray>Por exemplo: <white>500 7d</white>."
+  perguntar-boas-vindas: "<#00fb9a>O que os visitantes vão ler ao entrar?"
+  perguntar-avaliacao: "<#00fb9a>Dê uma nota de 1 a 5 e, se quiser, um comentário. <gray>Por exemplo: <white>5 Muito bonito</white>."
+  perguntar-home: "<#00fb9a>Qual é o nome da home? <gray>Sem espaços nem acentos."
+  perguntar-procura: "<#00fb9a>O que você procura?"
+  perguntar-carta: "<#00fb9a>Escreva a mensagem para <white><jogador></white>."
+  perguntar-expandir: "<#00fb9a>Quantos blocos para cada lado?"
+  confirmar-anuncio: "<yellow>Anunciar <white><terreno></white> por <white><preco></white>?"
+  confirmar-nivel: "<yellow>Evoluir para <white><proximo></white>? Custa <experiencia> níveis e <preco>."
+  confirmar-transferencia: "<yellow>Passar <white><terreno></white> para <white><jogador></white>?"
+  confirmar-abandono: "<yellow>Abandonar <white><terreno></white>? Dá para restaurar por <dias> dias."
+  confirmar-exclusao: "<red>Excluir <white><terreno></white> de vez?"
+  confirmar-saida: "<yellow>Sair de <white><terreno></white>?"
+  confirmar-compra: "<yellow>Comprar <white><item></white> por <white><preco></white>?"
+  confirmar-subterreno: "<red>Excluir o subterreno <white><subterreno></white>?"
+  confirmar-encerrar: "<yellow>Encerrar o contrato? Você devolve o dinheiro dos dias que faltam."
+  confirmar-deixar: "<yellow>Deixar este lugar? O que você já pagou não volta."
+  confirmar-aluguel: "<yellow>Alugar <white><subterreno></white> por <aluguel>?"
+  confirmar-renovar: "<yellow>Pagar <white><preco></white> por mais <white><prazo></white>?"
+  confirmar-remover-membro: "<yellow>Remover <white><jogador></white> de <white><terreno></white>?"
+  confirmar-mover-home: "<yellow>Trazer a home <white><home></white> para cá?"
+  confirmar-home: "<red>Excluir a home <white><home></white>?"
+  confirmar-limpar: "<red>Apagar todas as mensagens?"
+  confirmar-remocao: "<red>Tirar <white><terreno></white> de <white><dono></white>? Dá para restaurar por <dias> dias."
+  confirmar-restaurar: "<yellow>Devolver <white><terreno></white> para <white><dono></white>?"

@@ -1,0 +1,178 @@
+# Avisos do console em inglês, usados com "idioma: en" no config.yml.
+# Este arquivo fica dentro do jar. {0}, {1}... são as partes que mudam, na ordem em que aparecem em "pt".
+# Um aviso que não está aqui aparece em português.
+avisos:
+  # Início e módulos
+  - {pt: "TerraliX não foi iniciado.", en: "TerraliX did not start."}
+  - {pt: "TerraliX não foi iniciado. {0}", en: "TerraliX did not start. {0}"}
+  - pt: "A proteção dos terrenos está parada, então ninguém pode entrar no servidor. Corrija o erro acima e reinicie."
+    en: "Claim protection is not running, so nobody can join the server. Fix the error above and restart."
+  - pt: "O servidor está em manutenção: a proteção dos terrenos não iniciou. Avise a administração."
+    en: "The server is under maintenance: claim protection did not start. Please tell the staff."
+  - pt: "Módulo {0} não foi iniciado: depende de {1}, que não está ativo."
+    en: "Module {0} did not start: it needs {1}, which is not active."
+  - {pt: "Módulo {0} falhou ao iniciar.", en: "Module {0} failed to start."}
+  - {pt: "Módulo {0} falhou ao desligar.", en: "Module {0} failed to stop."}
+
+  # Arquivos
+  - {pt: "{0} foi atualizado. O anterior está em {1}.", en: "{0} was updated. The previous one is in {1}."}
+  - {pt: "Opções suas que não existem mais em {0}: {1}", en: "Options of yours that no longer exist in {0}: {1}"}
+  - {pt: "Não foi possível ler ou atualizar {0}: {1}", en: "Could not read or update {0}: {1}"}
+  - {pt: "Não foi possível ler o {0} do jar", en: "Could not read {0} from the jar"}
+  - {pt: "{0} tem um erro de sintaxe: {1}", en: "{0} has a syntax error: {1}"}
+  - {pt: "{0} não existe dentro do jar do plugin", en: "{0} does not exist inside the plugin's jar"}
+  - pt: "config.yml é de uma versão mais nova do TerraliX (formato {0})"
+    en: "config.yml is from a newer version of TerraliX (format {0})"
+  - {pt: "idioma deve ser pt ou en", en: "idioma must be pt or en"}
+  - {pt: "{0} deve ser true ou false", en: "{0} must be true or false"}
+  - pt: "banco-de-dados.arquivo deve ser um nome simples terminado em .db, sem pastas"
+    en: "banco-de-dados.arquivo must be a plain name ending in .db, without folders"
+  - {pt: "{0} deve ser um item do jogo, como GOLDEN_SHOVEL", en: "{0} must be an item of the game, such as GOLDEN_SHOVEL"}
+  - pt: "niveis deve ser numerado de 1 em diante, sem pular nenhum"
+    en: "niveis must be numbered from 1 up, without skipping any"
+  - {pt: "niveis precisa ter pelo menos o nível 1", en: "niveis needs at least level 1"}
+  - {pt: "{0} não pode ficar vazio", en: "{0} cannot be empty"}
+  - {pt: "{0} tem um recurso desconhecido: {1}", en: "{0} has an unknown perk: {1}"}
+  - {pt: "{0} tem uma permissão desconhecida: {1}", en: "{0} has an unknown permission: {1}"}
+  - {pt: "{0} tem uma regra desconhecida: {1}", en: "{0} has an unknown rule: {1}"}
+  - {pt: "{0} deve ser uma lista, como {1}", en: "{0} must be a list, such as {1}"}
+  - {pt: "{0} precisa ter os três prazos em ordem crescente", en: "{0} needs its three periods in ascending order"}
+  - pt: "{0} deve ser um número inteiro de {1} a {2} ou ilimitado"
+    en: "{0} must be a whole number from {1} to {2}, or ilimitado"
+  - {pt: "{0} deve ser um número inteiro de {1} a {2}", en: "{0} must be a whole number from {1} to {2}"}
+  - pt: "{0} deve ser membro, construtor, moderador, administrador ou dono"
+    en: "{0} must be membro, construtor, moderador, administrador or dono"
+  - pt: "{0} deve ser um valor a partir de 0, como 500 ou 49.90"
+    en: "{0} must be an amount from 0 up, such as 500 or 49.90"
+  - {pt: "{0} deve começar com um número inteiro", en: "{0} must start with a whole number"}
+  - pt: "{0} deve ter só letras minúsculas sem acento, números e hífens"
+    en: "{0} must only have lowercase letters without accents, numbers and hyphens"
+  - {pt: "{0} precisa de ao menos uma linha", en: "{0} needs at least one line"}
+  - {pt: "{0} deve ter posições de 1 a {1}, como 11-17, 20-26", en: "{0} must have positions from 1 to {1}, such as 11-17, 20-26"}
+  - {pt: "{0} não é um item do jogo", en: "{0} is not an item of the game"}
+
+  # Banco de dados e backups
+  - {pt: "Não foi possível abrir o banco de dados", en: "Could not open the database"}
+  - pt: "O banco está na estrutura {0}, mas esta versão do plugin só conhece a {1}. Use um TerraliX mais novo ou restaure um backup."
+    en: "The database has structure {0}, but this version of the plugin only knows {1}. Use a newer TerraliX or restore a backup."
+  - {pt: "Backup criado antes de atualizar o banco: {0}", en: "Backup created before updating the database: {0}"}
+  - pt: "O banco de dados não terminou as gravações em {0} segundos. As últimas alterações podem ter se perdido."
+    en: "The database did not finish writing within {0} seconds. The latest changes may be lost."
+  - {pt: "O fechamento do banco de dados foi interrompido.", en: "Closing the database was interrupted."}
+  - {pt: "Erro ao fechar o banco de dados.", en: "Error while closing the database."}
+  - {pt: "O banco de dados já foi fechado", en: "The database is already closed"}
+  - {pt: "O banco de dados não respondeu.", en: "The database did not respond."}
+  - {pt: "O backup automático falhou.", en: "The automatic backup failed."}
+  - {pt: "Backup automático criado: {0}", en: "Automatic backup created: {0}"}
+  - {pt: "O backup pedido por {0} falhou.", en: "The backup requested by {0} failed."}
+  - {pt: "Registro de auditoria perdido: {0}", en: "Audit entry lost: {0}"}
+
+  # Terrenos e jogadores
+  - {pt: "Falha ao apagar terrenos abandonados antigos.", en: "Failed to delete old abandoned claims."}
+  - {pt: "Terrenos abandonados apagados por prazo: {0}.", en: "Abandoned claims deleted because of their age: {0}."}
+  - {pt: "Falha ao gravar um terreno de {0}.", en: "Failed to save a claim of {0}."}
+  - {pt: "Falha ao gravar uma alteração de {0}.", en: "Failed to save a change made by {0}."}
+  - {pt: "Falha ao ler os dados de {0}.", en: "Failed to read the data of {0}."}
+  - {pt: "Falha ao encerrar convites vencidos.", en: "Failed to close expired invites."}
+  - {pt: "Fora da importação ({0}): #{1} em {2}", en: "Left out of the import ({0}): #{1} in {2}"}
+  - {pt: "O plugin de mapa recusou os terrenos.", en: "The map plugin refused the claims."}
+  - {pt: "[chat de {0} #{1}] {2}", en: "[chat of {0} #{1}] {2}"}
+
+  # Dinheiro
+  - {pt: "A economia recusou {0} para {1} ({2}).", en: "The economy plugin refused {0} for {1} ({2})."}
+  - pt: "A economia recusou {0} para {1} ({2}). O plugin vai continuar tentando."
+    en: "The economy plugin refused {0} for {1} ({2}). TerraliX will keep trying."
+  - {pt: "Falha ao revisar o aluguel {0}.", en: "Failed to review rental {0}."}
+
+  # Teleportes
+  - {pt: "Falha ao teleportar {0}.", en: "Failed to teleport {0}."}
+  - pt: "Não foi possível devolver {0} a {1} por um teleporte que falhou."
+    en: "Could not refund {0} to {1} for a teleport that failed."
+  - {pt: "O lugar do /back de {0} não foi gravado.", en: "The /back location of {0} was not saved."}
+  - {pt: "Uma ida à home {0} não entrou no histórico.", en: "A trip to home {0} was not added to the history."}
+  - {pt: "Um pedido de teleporte não entrou no histórico.", en: "A teleport request was not added to the history."}
+
+  # Gravações e leituras que falharam
+  - {pt: "Falha ao marcar os registros de um rollback.", en: "Failed to mark the entries of a rollback."}
+  - {pt: "{0} registros de blocos se perderam.", en: "{0} block log entries were lost."}
+  - {pt: "Falha ao apagar registros antigos.", en: "Failed to delete old log entries."}
+  - {pt: "Falha ao procurar terrenos parados.", en: "Failed to look for inactive claims."}
+  - {pt: "Falha ao gravar a presença de {0}", en: "Failed to save the last visit of {0}"}
+  - {pt: "Falha ao gravar a inatividade do terreno {0}", en: "Failed to save the inactivity of claim {0}"}
+  - {pt: "Falha ao encerrar as parcelas {0}", en: "Failed to close installment plan {0}"}
+  - {pt: "Falha ao cobrar a parcela do terreno {0}", en: "Failed to charge the installment of claim {0}"}
+  - {pt: "Falha ao devolver o terreno {0}", en: "Failed to give back claim {0}"}
+  - {pt: "Falha ao encerrar a proposta {0}", en: "Failed to close offer {0}"}
+  - {pt: "Falha ao tirar o anúncio do terreno {0}", en: "Failed to remove the listing of claim {0}"}
+  - {pt: "Falha ao gravar a visita de {0}", en: "Failed to save the visit of {0}"}
+  - {pt: "Falha ao apagar a visita de {0}.", en: "Failed to delete the visit of {0}."}
+  - {pt: "Falha ao cancelar o leilão {0}", en: "Failed to cancel auction {0}"}
+  - {pt: "Falha ao terminar o leilão {0}", en: "Failed to finish auction {0}"}
+  - {pt: "Falha ao gravar o imposto de {0}.", en: "Failed to save the tax of {0}."}
+  - {pt: "Falha ao ler as visitas dos terrenos.", en: "Failed to read the visits to the claims."}
+  - {pt: "Uma visita se perdeu.", en: "A visit was lost."}
+  - {pt: "Falha ao preparar a visita ao terreno {0}", en: "Failed to prepare the visit to claim {0}"}
+  - {pt: "Falha ao gravar o progresso de {0}.", en: "Failed to save the progress of {0}."}
+  - {pt: "Falha ao gravar a reputação de {0}.", en: "Failed to save the reputation of {0}."}
+  - {pt: "Um aviso para {0} se perdeu.", en: "A notice for {0} was lost."}
+  - {pt: "Falha ao apagar correio antigo.", en: "Failed to delete old mail."}
+  - {pt: "Falha ao ler o correio de {0}", en: "Failed to read the mail of {0}"}
+  - {pt: "Falha ao ler os portais.", en: "Failed to read the portals."}
+  - {pt: "Falha ao ler os pagamentos que esperam entrega.", en: "Failed to read the payments waiting for delivery."}
+  - pt: "O pagamento {0} foi entregue, mas continua na tabela pending_payouts."
+    en: "Payment {0} was delivered, but it is still in the pending_payouts table."
+  - {pt: "Falha ao gravar o saldo de blocos.", en: "Failed to save the claim block balance."}
+  - {pt: "Falha ao gravar o tutorial.", en: "Failed to save the tutorial."}
+  - {pt: "O backup foi criado, mas a limpeza dos antigos falhou", en: "The backup was created, but cleaning up the old ones failed"}
+
+  # De onde veio um pagamento
+  - {pt: "aluguel de {0}", en: "rent of {0}"}
+  - {pt: "caução de {0}", en: "deposit of {0}"}
+  - {pt: "acerto de {0}", en: "settlement of {0}"}
+  - {pt: "encerramento de aluguel que falhou", en: "rental closing that failed"}
+  - {pt: "retirada do cofre de {0}", en: "withdrawal from the vault of {0}"}
+  - {pt: "venda de {0}", en: "sale of {0}"}
+  - {pt: "lance superado no leilão de {0}", en: "outbid in the auction of {0}"}
+  - {pt: "sobra do lance máximo no leilão de {0}", en: "rest of the maximum bid in the auction of {0}"}
+  - {pt: "lance no leilão que não vendeu", en: "bid in an auction that did not sell"}
+  - {pt: "devolução de uma compra que falhou", en: "refund of a purchase that failed"}
+
+  # Detalhes dos registros, ao passar o mouse em /claim logs
+  - {pt: "subterreno {0}", en: "subclaim {0}"}
+  - {pt: "blocos={0}", en: "blocks={0}"}
+  - {pt: "pulados={0}", en: "skipped={0}"}
+  - {pt: "preço={0}", en: "price={0}"}
+  - {pt: "título={0}", en: "title={0}"}
+  - {pt: "terrenos={0}", en: "claims={0}"}
+  - {pt: "subterrenos={0}", en: "subclaims={0}"}
+  - {pt: "jogadores com blocos={0}", en: "players with blocks={0}"}
+  - {pt: "importado do GriefPrevention, #{0}", en: "imported from GriefPrevention, #{0}"}
+  - {pt: "dono={0}", en: "owner={0}"}
+  - {pt: "venda={0}", en: "sale={0}"}
+  - {pt: "de={0}", en: "from={0}"}
+  - {pt: "para={0}", en: "to={0}"}
+  - {pt: "tipo={0}", en: "type={0}"}
+  - {pt: "comprador={0}", en: "buyer={0}"}
+  - {pt: "pagas={0}", en: "paid={0}"}
+  - {pt: "lance inicial={0}", en: "starting bid={0}"}
+  - {pt: "aumento={0}", en: "increment={0}"}
+  - {pt: "reserva={0}", en: "reserve={0}"}
+  - {pt: "duração={0}", en: "duration={0}"}
+  - {pt: "leilão={0}", en: "auction={0}"}
+  - {pt: "destino={0}", en: "destination={0}"}
+  - {pt: "jogador={0}", en: "player={0}"}
+  - {pt: "prazo={0}", en: "period={0}"}
+  - {pt: "cobranças={0}", en: "charges={0}"}
+  - {pt: "caução={0}", en: "deposit={0}"}
+  - {pt: "inquilino={0}", en: "tenant={0}"}
+  - {pt: "motivo={0}", en: "reason={0}"}
+  - {pt: "acesso={0}", en: "access={0}"}
+  - {pt: "categoria={0}", en: "category={0}"}
+  - {pt: "boas-vindas={0}", en: "welcome={0}"}
+  - {pt: "entrada={0}", en: "entry={0}"}
+  - {pt: "entrada removida", en: "entry removed"}
+  - {pt: "convidou para visitas {0}", en: "invited to visit {0}"}
+  - {pt: "tirou dos convidados {0}", en: "removed from the guests {0}"}
+  - {pt: "membros={0}", en: "members={0}"}
+  - {pt: "nome={0}", en: "name={0}"}
+  - {pt: "mundo={0}", en: "world={0}"}

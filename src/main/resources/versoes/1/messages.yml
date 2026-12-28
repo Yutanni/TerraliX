@@ -1,0 +1,139 @@
+# TerraliX - mensagens
+# Formato MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# <prefixo> pode ser usado em qualquer mensagem. Os outros marcadores disponíveis
+# estão indicados acima de cada mensagem.
+# Se você apagar uma mensagem, o plugin usa o texto original.
+
+prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
+
+so-jogadores: "<prefixo><red>Só jogadores podem usar este comando."
+erro-ao-gravar: "<prefixo><red>Não foi possível salvar. Tente de novo e, se continuar, avise a administração."
+# <comando>
+uso: "<prefixo><gray>Use <light_purple><comando>"
+
+ajuda:
+  titulo: "<prefixo><gray>Comandos disponíveis:"
+  # <comando> <descricao>
+  linha: "<light_purple><comando></light_purple> <dark_gray>-</dark_gray> <gray><descricao>"
+  descricao:
+    ajuda: "mostra esta lista"
+    criar: "cria um terreno na área selecionada"
+    cancelar: "cancela a seleção"
+    deletar: "exclui o terreno em que você está"
+    info: "mostra os dados do terreno em que você está"
+    listar: "lista os seus terrenos"
+    mapa: "mostra os limites dos terrenos próximos"
+    nome: "muda o nome do terreno"
+    descricao: "muda a descrição; sem texto, remove"
+    bypass: "liga ou desliga o acesso a todos os terrenos"
+    status: "mostra o estado do plugin"
+    reload: "recarrega config.yml e messages.yml"
+    backup: "cria um backup do banco de dados"
+
+selecao:
+  # <x> <z>
+  ponto-1: "<prefixo><gray>Primeiro canto: <white><x>, <z>"
+  ponto-2: "<prefixo><gray>Segundo canto: <white><x>, <z>"
+  # <largura> <comprimento> <blocos> <maximo>
+  area: "<gray>Área: <white><largura> x <comprimento></white>, <white><blocos></white> de <maximo> blocos."
+  valida: "<green>Área livre. <click:suggest_command:'/terreno criar '><hover:show_text:'Clique para escolher o nome'><u>/terreno criar [nome]</u></hover></click>"
+  # <motivo>
+  invalida: "<red><motivo>"
+  cancelada: "<prefixo><gray>Seleção cancelada."
+  nenhuma: "<prefixo><gray>Você não tem nada selecionado."
+
+terreno:
+  desativado: "<prefixo><red>Os terrenos estão desativados neste servidor."
+  fora: "<prefixo><red>Você não está dentro de um terreno."
+  nao-e-seu: "<prefixo><red>Este terreno não é seu."
+  problema:
+    mundo: "Não é permitido criar terrenos neste mundo."
+    # <lado>
+    estreito: "Cada lado precisa ter pelo menos <lado> blocos."
+    # <maximo>
+    grande: "A área passa do limite de <maximo> blocos."
+    # <quantidade>
+    quantidade: "Você já tem o máximo de <quantidade> terrenos."
+    sobreposicao: "A área invade outro terreno. Use /terreno mapa para ver os limites."
+  criar:
+    # <ferramenta>
+    sem-selecao: "<prefixo><red>Marque dois cantos com <ferramenta>: clique esquerdo em um e direito no outro."
+    # <motivo>
+    recusado: "<prefixo><red><motivo>"
+    # <terreno> <blocos>
+    sucesso: "<prefixo><green>Terreno <white><terreno></white> criado com <blocos> blocos."
+  deletar:
+    # <terreno>
+    confirmar: "<prefixo><yellow>Excluir <white><terreno></white>? Isso não pode ser desfeito. <click:run_command:'/terreno deletar confirmar'><red><u>[Confirmar]</u></red></click>"
+    nada-a-confirmar: "<prefixo><red>Não há exclusão para confirmar. Use /terreno deletar dentro do terreno."
+    # <terreno>
+    sucesso: "<prefixo><green>Terreno <white><terreno></white> excluído."
+  info:
+    # <terreno> <id>
+    titulo: "<prefixo><white><terreno></white> <dark_gray>#<id>"
+    # <descricao>
+    descricao: "<gray><italic><descricao>"
+    # <dono>
+    dono: "<gray>Dono: <white><dono>"
+    # <largura> <comprimento> <blocos> <x1> <z1> <x2> <z2>
+    area: "<gray>Área: <white><largura> x <comprimento></white> (<blocos> blocos), de <x1>, <z1> até <x2>, <z2>"
+    # <data>
+    criado: "<gray>Criado em <white><data>"
+  listar:
+    vazio: "<prefixo><gray>Você ainda não tem terrenos."
+    # <quantidade> <maximo>
+    titulo: "<prefixo><gray>Seus terrenos (<quantidade> de <maximo>):"
+    # <terreno> <mundo> <x> <z> <blocos>
+    linha: "<light_purple><terreno></light_purple> <gray>em <mundo>, perto de <x>, <z> (<blocos> blocos)"
+  mapa:
+    # <distancia>
+    vazio: "<prefixo><gray>Não há terrenos a até <distancia> blocos."
+    # <quantidade>
+    mostrando: "<prefixo><gray>Mostrando <quantidade> terreno(s): <green>verde</green> é seu, <light_purple>roxo</light_purple> é de outra pessoa."
+  nome:
+    # <terreno>
+    sucesso: "<prefixo><green>O terreno agora se chama <white><terreno></white>."
+    invalido: "<prefixo><red>Use até 32 caracteres: letras, números, espaço, hífen, apóstrofo e sublinhado."
+    # <terreno>
+    repetido: "<prefixo><red>Você já tem um terreno chamado <terreno>."
+  descricao:
+    sucesso: "<prefixo><green>Descrição atualizada."
+    removida: "<prefixo><green>Descrição removida."
+    # <maximo>
+    longa: "<prefixo><red>A descrição pode ter até <maximo> caracteres."
+
+protecao:
+  # Aparece acima da barra de itens. <terreno>
+  negado: "<red>Você não tem permissão no terreno <white><terreno></white>."
+  # Mostrada a quem tenta entrar enquanto a proteção está parada por uma falha.
+  entrada-bloqueada: "<red>O servidor está em manutenção: a proteção dos terrenos não iniciou."
+
+admin:
+  reload:
+    sucesso: "<prefixo><green>Configurações recarregadas."
+    # <motivo>
+    erro: "<prefixo><red>Nada foi alterado. Corrija o problema e tente de novo: <motivo>"
+    protecao-parada: "<prefixo><red>A proteção dos terrenos falhou e ninguém novo pode entrar. Veja o console."
+    # <antigo> <novo>
+    reinicio-necessario: "<prefixo><yellow>O arquivo do banco só muda de <antigo> para <novo> quando o servidor reiniciar."
+  bypass:
+    ligado: "<prefixo><yellow>Bypass ligado. Suas ações nos terrenos dos outros ficam registradas."
+    desligado: "<prefixo><green>Bypass desligado."
+  backup:
+    iniciado: "<prefixo><gray>Criando backup..."
+    # <arquivo>
+    sucesso: "<prefixo><green>Backup criado: <arquivo>"
+    erro: "<prefixo><red>O backup falhou. Veja o motivo no console."
+  status:
+    # <versao>
+    titulo: "<prefixo><gray>Versão <versao>"
+    # <esquema> <tamanho>
+    banco: "<gray>Banco de dados: <green>conectado</green>, estrutura <esquema>, <tamanho> KB"
+    banco-erro: "<gray>Banco de dados: <red>sem resposta</red>. Veja o motivo no console."
+    # <modulo> <estado>
+    modulo: "<gray>Módulo <modulo>: <estado>"
+  estado:
+    ativo: "<green>ativo"
+    desativado: "<dark_gray>desativado na configuração"
+    falhou: "<red>falhou ao iniciar (veja o console)"
+    dependencia: "<yellow>parado: depende de um módulo que não está ativo"
