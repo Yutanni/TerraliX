@@ -8,6 +8,10 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 - [docs/COMMANDS.md](docs/COMMANDS.md): a mesma lista em inglês.
 - [docs/ARQUITETURA.md](docs/ARQUITETURA.md): como o plugin é construído, decisões e onde cada classe fica.
 
+## Baixar
+
+**[Baixar o TerraliX-1.6.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.0.jar)**, pronto para usar, sem compilar.
+
 ## Requisitos
 
 - Servidor Paper 26.3
