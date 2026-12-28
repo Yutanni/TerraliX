@@ -1,7 +1,7 @@
 # TerraliX: arquitetura técnica
 
 Este documento define como o TerraliX é construído. Os requisitos vêm da especificação do
-projeto. Quando algo aqui mudar, atualize este arquivo junto com o código.
+projeto. Quando algo aqui mudar, atualize este arquivo e a versão em inglês, [ARCHITECTURE.md](ARCHITECTURE.md), junto com o código.
 
 ## 1. Situação atual
 

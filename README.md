@@ -8,8 +8,8 @@ Version 1.6.0. Besides protected claims, it has homes, warps, rentals, a real es
 
 > **The plugin starts in Portuguese.** To play in English, set `idioma: en` in `config.yml`, as shown in [Switch to English](#switch-to-english). The commands on this page are the English ones.
 
-- [docs/COMMANDS.md](docs/COMMANDS.md): commands, permissions, signs and placeholders.
-- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): how the plugin is built and where each class lives (in Portuguese).
+- [docs/COMMANDS.md](docs/COMMANDS.md): commands, renting, real estate, permissions, signs, placeholders and how to change the menus.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the plugin is built, decisions and where each class lives.
 
 ## Download
 
@@ -125,8 +125,8 @@ To make floors, limit the height of the first one with `/claim sub height bottom
    `/claim rent offer 500 weekly 4 1000`.
 
 The plugin charges the rent by itself on every due date. While there is a contract, neither the owner nor the claim's
-administrators can build, break or open chests there. [docs/COMMANDS.md](docs/COMMANDS.md#economy-and-rent) lists the
-commands, and [docs/COMANDOS.md](docs/COMANDOS.md#aluguel) explains the whole contract (in Portuguese).
+administrators can build, break or open chests there. [docs/COMMANDS.md](docs/COMMANDS.md#renting) explains the
+whole contract.
 
 ## Sell a claim
 
@@ -137,9 +137,8 @@ commands, and [docs/COMANDOS.md](docs/COMANDOS.md#aluguel) explains the whole co
    `/claim market financing 30 4 7`: 30% down and 4 installments, one every 7 days.
 
 The buyer gets the claim and the buildings. The former owner and the members lose access, so take your things out of the
-chests first. [docs/COMMANDS.md](docs/COMMANDS.md#real-estate-commands) lists the commands, and
-[docs/COMANDOS.md](docs/COMANDOS.md#imobiliária) explains offers, auctions and installments (in Portuguese). To turn it
-all off, use `modulos.imobiliaria: false` in `config.yml`.
+chests first. [docs/COMMANDS.md](docs/COMMANDS.md#real-estate) explains offers, auctions and installments. To turn it all
+off, use `modulos.imobiliaria: false` in `config.yml`.
 
 ## Use the menus
 

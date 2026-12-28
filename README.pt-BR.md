@@ -8,7 +8,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 - [docs/COMANDOS.md](docs/COMANDOS.md): comandos, permissões, placas, placeholders e como mudar os menus.
 - [docs/COMMANDS.md](docs/COMMANDS.md): a mesma lista em inglês.
-- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): como o plugin é construído, decisões e onde cada classe fica.
+- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): como o plugin é construído, decisões e onde cada classe fica ([em inglês](docs/ARCHITECTURE.md)).
 
 ## Baixar
 

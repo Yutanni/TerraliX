@@ -1,4 +1,4 @@
-# Commands, permissions, signs and placeholders
+# Commands, permissions, menus and placeholders
 
 This is the English version of [COMANDOS.md](COMANDOS.md).
 
@@ -253,16 +253,88 @@ depends on the player's role there.
 
 Good to know:
 
+- `/claims` is a shortcut for `/claim`, and `/claim subclaim` is the same as `/claim sub`.
+- **Invites, transfers and visit requests:** the message you get has buttons. Their commands are
+  `/claim invite accept|decline <number>`, `/claim handover accept|decline` and
+  `/claim visitrequest accept|decline <player> <claim number>`.
+- **Entry notice:** people who walk into someone else's claim see its name and its owner's in the middle of the screen,
+  with a sound. Each player can turn theirs off in `/claim preferences`. The server changes the notice in
+  `visitas.aviso-de-entrada`, in `config.yml`.
 - **Claim rules:** pvp, monsters, animals, explosions, fire, creatures, plants, leaves, ice, hunger, falling, pearls and
   map. `yes` lets it happen, `no` prevents it, and `default` follows what the server chose in `regras`, in `config.yml`.
+  Nobody can change the ones listed in `regras.travadas`.
+- **Claim chat:** goes to the claim you are in or, away from it, to the one you last talked in.
+- **Vault:** what is in it goes back to the owner when the claim is sold, transferred, abandoned or deleted.
+- **Block balance:** `/claim admin balance Name 1000` gives blocks, and a negative number takes them.
 - **Claim permissions:** build, break, chests, furnaces, animals, doors, redstone, vehicles, harvest, mechanisms or
-  everything.
+  everything. The value is allow, deny or default.
 - **`/claim logs` filters:** `player:name`, `action:type`, `time:2h`, `radius:10` and `page:2`. The types are break,
   place, change, chest, kill, intrusion and management.
-- **`/claim admin rollback`:** always needs a `time:`. It shows a preview that only the administrator sees, and nothing
-  changes until `confirm`.
-- **`/claim market search`:** for example `price:..5000 size:100.. category:rural`.
-- **Rent periods:** `daily`, `weekly`, `biweekly`, `monthly`, or an interval such as `12h` or `10d`.
+- **`/claim admin rollback`:** always needs a `time:`. Without a `radius:`, it covers the claim you are in. It shows a
+  preview that only the administrator sees, and nothing changes until `confirm`. Blocks changed later and chests with
+  items stay as they are.
+- **`/warpadmin`:** create, delete, move, icon, description, permission, cost and cooldown.
+- **Recreated world:** `/claim admin worlds` shows the claims with no world, and `/claim admin worlds link` links them to
+  another one.
+
+## Renting
+
+What you rent is a subclaim. The numbers below are the original ones and can be changed in the `aluguel` section of
+`config.yml`.
+
+- **Offer:** `/claim rent offer <price> <period> [charges] [deposit]`. The period is `daily`, `weekly`, `biweekly`,
+  `monthly` or an interval such as `12h` or `10d`, from 1 hour to 90 days. For charges, use a number or `forever`, which
+  has no end date and is what counts when you write nothing. The deposit can be up to 3 times the rent.
+- **Propose:** `/claim rent propose` does the same for one player only, who has 48 hours to answer.
+- **Terms:** permissions, rules and whether the tenant can share the place apply to the next contracts. In a contract
+  that is already running, the owner can only give more permissions.
+- **Chests:** they must be empty when the place is rented. During the contract, the owner and the claim's administrators
+  can only open doors and use buttons there.
+- **Charges:** automatic on every due date, with a warning 24 hours before, even if the tenant is offline. The tenant can
+  have up to 3 charges paid.
+- **Share:** `/claim rent allow Name 2h` gives access for a time. With no time, it lasts until the contract ends.
+- **Leave:** a tenant who leaves early does not get the rent back, and an owner who ends the contract returns the days
+  that are left.
+
+| Situation | What happens |
+|---|---|
+| Payment pending | There was not enough money on the due date. Everything keeps working, and the plugin tries to charge again every hour. |
+| In default | After 24 hours. There is a 10% late fee, and the tenant cannot build or break until they pay. |
+| Ended for lack of payment | After 3 days, or after one interval between charges if that is shorter. The deposit pays for the days used and the late fee, and the rest is returned. |
+| Taking the items out | The 3 days after the end. The tenant can open chests, furnaces and doors and take animals and vehicles. `/claim rent return` ends it sooner. |
+| Storage | What was left in the chests waits for the former tenant, with no deadline, in `/claim rent collect`. |
+
+Time when the server is off or has no economy plugin does not count as overdue.
+
+## Real estate
+
+The real estate market sells the whole claim, with what is in it. The numbers below are the original ones and can be
+changed in the `imobiliaria` section of `config.yml`. With `modulos.imobiliaria: false`, all of this goes away and the
+rest stays the same. The number of a listing is the number of the claim.
+
+- **Sell:** `/claim market sell <price>` inside the claim. Each player can have up to 5 listings, with up to 5
+  viewpoints each. A claim with tenants cannot be sold. The buyer gets the claim and the buildings; the owner and the
+  members lose access.
+- **Search:** `/claim market search price:..5000 size:100.. category:rural`. There are also `text`, `owner`, `world`,
+  `near` (distance in blocks), `type` (sale or auction), `financed:yes`, `order` and `page`.
+- **Visit:** a guided visit lasts 2 minutes. The visitor walks around and opens doors but cannot touch anything else, and
+  goes back to where they were at the end, on leaving the claim or with `/claim market back`.
+- **Offers:** they last 48 hours. The owner accepts, declines or answers with another amount, and so does the buyer. The
+  money only moves when both agree.
+- **Auctions:** they last from 1 hour to 7 days. Each person can set their maximum, and the plugin outbids the others
+  only as far as it needs to. The maximum is held and comes back if someone goes over it. A bid in the last minute
+  extends the auction. With a reserve price, the claim is only sold if the bids reach it.
+- **Installments:** the buyer gets the claim at the down payment, and the installments are charged by themselves. While
+  they owe, they cannot sell it, rent it out or change its size. When a payment is 72 hours overdue, the claim goes back
+  to the seller, who keeps what was already paid, and the items in the chests go to the buyer's storage. Time when the
+  server is off does not count.
+- **Contracts:** `/claim market contract <sale>` opens the contract, and adding `book` gives you a signed copy.
+- **Estimate:** uses the size, the distance to spawn, the level and nearby sales. It is only a suggestion.
+- **Taxes:** the one on sales and the one on claims both start turned off. A debt only keeps you from listing.
+- **Server claims:** an administrator creates the claim, lists it and uses `/claim market server yes`. The price leaves
+  circulation, and the listing shows "Server" instead of the name.
+- **Renting out the whole claim:** `/claim market lease 500 weekly` creates a subclaim that covers everything and puts it
+  up for rent, under the rules of the section above.
 
 ## Signs
 
@@ -352,3 +424,18 @@ With PlaceholderAPI installed. There is no expansion to download.
 | `%terralix_terreno_dono%` | The owner of that claim |
 | `%terralix_terreno_nivel%` | The level of that claim |
 | `%terralix_terreno_cargo%` | Their role in that claim |
+
+## Customize the menus
+
+`menus.yml` has a block for each menu, with `titulo` (title), `linhas` (rows), `lista` (list) and `itens` (items). In each
+item you can change:
+
+| Option | What it changes |
+|---|---|
+| `posicao` | The slot, counted from 1. `0` hides the item. |
+| `icone` | Any item in the game, such as `DIAMOND`. |
+| `nome` and `descricao` | The name and the description, in [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/). |
+| `brilho` | `true` makes the item glow. |
+
+After saving, use `/claim admin reload`. If there is an error, the plugin says what it is and keeps using the previous
+file.
