@@ -167,3 +167,10 @@ On Windows, use `gradlew.bat` instead of `./gradlew`.
 ```
 
 The first time, `runServer` stops and asks you to accept the EULA in `run/eula.txt`.
+
+## License
+
+Copyright (C) 2026 Yutanni
+
+TerraliX is free software, distributed under the [GNU General Public License v3.0](LICENSE). You can use, change and
+share it. If you distribute a copy, changed or not, keep the same license and make the source code available.

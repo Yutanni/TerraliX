@@ -162,3 +162,10 @@ atualiza, mantém o que você mudou e guarda o arquivo anterior ao lado, com `-a
    podem não existir.
 3. Copie o arquivo escolhido de `backups/` para `terralix.db`.
 4. Inicie o servidor.
+
+## Licença
+
+Copyright (C) 2026 Yutanni
+
+O TerraliX é um software livre, distribuído sob a [GNU General Public License v3.0](LICENSE). Você pode usar, mudar e
+compartilhar. Se distribuir uma cópia, mudada ou não, mantenha a mesma licença e deixe o código-fonte disponível.
