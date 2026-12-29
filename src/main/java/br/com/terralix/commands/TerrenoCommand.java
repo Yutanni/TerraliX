@@ -3,8 +3,8 @@ package br.com.terralix.commands;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static io.papermc.paper.command.brigadier.Commands.argument;
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -19,7 +19,6 @@ import br.com.terralix.utils.Tasks;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -50,21 +49,21 @@ public final class TerrenoCommand {
         this.groups = groups;
     }
 
-    public LiteralCommandNode<CommandSourceStack> build() {
-        List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes = new ArrayList<>(List.of(
+    public LiteralCommandNode<CommandSender> build() {
+        List<LiteralArgumentBuilder<CommandSender>> adminNodes = new ArrayList<>(List.of(
                 action("status", Permissions.ADMIN_STATUS, this::status),
                 action("reload", Permissions.ADMIN_RELOAD, this::reload),
                 action("backup", Permissions.ADMIN_BACKUP, this::backup)));
         groups.forEach(group -> adminNodes.addAll(group.adminNodes()));
         // Aparece para quem pode usar pelo menos uma parte.
-        LiteralArgumentBuilder<CommandSourceStack> admin = literal("admin").requires(source ->
+        LiteralArgumentBuilder<CommandSender> admin = literal("admin").requires(source ->
                 adminNodes.stream().anyMatch(node -> node.getRequirement().test(source)));
         adminNodes.forEach(admin::then);
 
-        LiteralArgumentBuilder<CommandSourceStack> root = action("terreno", Permissions.TERRENO, this::open)
+        LiteralArgumentBuilder<CommandSender> root = action("terreno", Permissions.TERRENO, this::open)
                 .then(action("ajuda", Permissions.TERRENO, sender -> help.send(sender, 1))
                         .then(argument("pagina", integer(1)).executes(context -> {
-                            help.send(context.getSource().getSender(), getInteger(context, "pagina"));
+                            help.send(context.getSource(), getInteger(context, "pagina"));
                             return Command.SINGLE_SUCCESS;
                         })))
                 .then(admin);
@@ -117,7 +116,7 @@ public final class TerrenoCommand {
     private void status(CommandSender sender) {
         database.sizeInBytes().whenCompleteAsync((bytes, error) -> {
             Messages messages = plugin.messages();
-            messages.send(sender, "admin.status.titulo", unparsed("versao", plugin.getPluginMeta().getVersion()));
+            messages.send(sender, "admin.status.titulo", unparsed("versao", plugin.getDescription().getVersion()));
             if (error != null) {
                 plugin.getLogger().log(Level.SEVERE, "O banco de dados não respondeu.", error);
                 messages.send(sender, "admin.status.banco-erro");

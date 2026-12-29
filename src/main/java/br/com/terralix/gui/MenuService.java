@@ -7,8 +7,8 @@ import br.com.terralix.commands.CommandSupport;
 import br.com.terralix.config.MenuSettings;
 import br.com.terralix.core.Context;
 import br.com.terralix.core.SimpleModule;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.players.BedrockPlayers;
-import io.papermc.paper.event.player.AsyncChatEvent;
 import java.time.Duration;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -23,7 +23,6 @@ import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -82,6 +81,7 @@ public final class MenuService implements Listener {
 
     private void start() {
         context.listen(this);
+        Platform.current().onChat(context.plugin(), this, EventPriority.LOWEST, this::capture);
         refresh = context.tasks().repeat(NEXT_TICK, this::refresh);
     }
 
@@ -205,20 +205,18 @@ public final class MenuService implements Listener {
         view.player.closeInventory();
         questions.put(id, asked);
         MenuSettings texts = settings.get();
-        view.player.sendMessage(MiniMessage.miniMessage().deserialize(texts.texts().get(question), placeholders));
-        view.player.sendMessage(MiniMessage.miniMessage().deserialize(texts.texts().get("como-responder")));
+        Platform.current().send(view.player, MiniMessage.miniMessage().deserialize(texts.texts().get(question), placeholders));
+        Platform.current().send(view.player, MiniMessage.miniMessage().deserialize(texts.texts().get("como-responder")));
         context.tasks().later(ANSWER_TIME, () -> questions.remove(id, asked));
     }
 
     /** A resposta é só para o menu: ninguém mais a vê. */
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
-    void onChat(AsyncChatEvent event) {
-        Question question = questions.remove(event.getPlayer().getUniqueId());
+    private boolean capture(Player player, String message) {
+        Question question = questions.remove(player.getUniqueId());
         if (question == null) {
-            return;
+            return false;
         }
-        event.setCancelled(true);
-        String text = PlainTextComponentSerializer.plainText().serialize(event.message()).strip();
+        String text = message.strip();
         context.tasks().main().execute(() -> {
             View view = question.view();
             if (!view.player.isOnline()) {
@@ -230,13 +228,14 @@ public final class MenuService implements Listener {
                 drawSoon(view);
             }
         });
+        return true;
     }
 
     // Proteção
 
     @EventHandler(priority = EventPriority.LOWEST)
     void onClick(InventoryClickEvent event) {
-        if (!(event.getInventory().getHolder(false) instanceof View view)) {
+        if (!(Platform.current().holder(event.getInventory()) instanceof View view)) {
             return;
         }
         event.setCancelled(true);
@@ -277,14 +276,14 @@ public final class MenuService implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     void onDrag(InventoryDragEvent event) {
-        if (event.getInventory().getHolder(false) instanceof View) {
+        if (Platform.current().holder(event.getInventory()) instanceof View) {
             event.setCancelled(true);
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     void onClose(InventoryCloseEvent event) {
-        if (event.getInventory().getHolder(false) instanceof View view) {
+        if (Platform.current().holder(event.getInventory()) instanceof View view) {
             views.remove(view.player.getUniqueId(), view);
         }
     }

@@ -9,7 +9,7 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.claims.Claim;
@@ -26,13 +26,13 @@ import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** O que os comandos da imobiliária têm em comum: argumentos, confirmação e as recusas. */
@@ -68,47 +68,47 @@ final class EstateDesk {
 
     // Peças da árvore
 
-    LiteralArgumentBuilder<CommandSourceStack> node(String name, Consumer<Player> handler) {
+    LiteralArgumentBuilder<CommandSender> node(String name, Consumer<Player> handler) {
         return node(name, Permissions.ESTATE, handler);
     }
 
-    LiteralArgumentBuilder<CommandSourceStack> node(String name, String permission, Consumer<Player> handler) {
+    LiteralArgumentBuilder<CommandSender> node(String name, String permission, Consumer<Player> handler) {
         return action(name, permission, support.player(Estate.MODULE, handler));
     }
 
     /** Uma lista com páginas, que sem argumentos mostra a primeira. */
-    LiteralArgumentBuilder<CommandSourceStack> pages(String name, BiConsumer<Player, Integer> handler) {
+    LiteralArgumentBuilder<CommandSender> pages(String name, BiConsumer<Player, Integer> handler) {
         return node(name, player -> handler.accept(player, 1)).then(argument("pagina", integer(1))
                 .executes(run((player, c) -> handler.accept(player, getInteger(c, "pagina")))));
     }
 
     /** Um subcomando que sem argumentos só explica como se usa. */
-    LiteralArgumentBuilder<CommandSourceStack> usage(String name, String arguments) {
+    LiteralArgumentBuilder<CommandSender> usage(String name, String arguments) {
         return usage(name, Permissions.ESTATE, arguments);
     }
 
-    LiteralArgumentBuilder<CommandSourceStack> usage(String name, String permission, String arguments) {
+    LiteralArgumentBuilder<CommandSender> usage(String name, String permission, String arguments) {
         return action(name, permission, support.usage(ROOT + name + " " + arguments));
     }
 
-    Command<CommandSourceStack> run(BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    Command<CommandSender> run(BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return support.run(Estate.MODULE, handler);
     }
 
     /** O número de um terreno, de uma proposta ou de uma venda. */
-    static RequiredArgumentBuilder<CommandSourceStack, Long> number(String name) {
+    static RequiredArgumentBuilder<CommandSender, Long> number(String name) {
         return argument(name, longArg(1));
     }
 
-    static RequiredArgumentBuilder<CommandSourceStack, Double> amount(String name) {
+    static RequiredArgumentBuilder<CommandSender, Double> amount(String name) {
         return argument(name, doubleArg(0, MAX_TYPED));
     }
 
-    static double amount(CommandContext<CommandSourceStack> arguments, String name) {
+    static double amount(CommandContext<CommandSender> arguments, String name) {
         return Money.cents(getDouble(arguments, name));
     }
 
-    ArgumentBuilder<CommandSourceStack, ?> yesOrNo(BiConsumer<Player, Boolean> handler) {
+    ArgumentBuilder<CommandSender, ?> yesOrNo(BiConsumer<Player, Boolean> handler) {
         return choice("valor", List.of(CommandSupport.YES, CommandSupport.NO)).executes(run((player, c) -> {
             String value = getString(c, "valor");
             if (value.equals(CommandSupport.YES) || value.equals(CommandSupport.NO)) {
@@ -120,7 +120,7 @@ final class EstateDesk {
     }
 
     /** Um anúncio escolhido pelo número do terreno. */
-    ArgumentBuilder<CommandSourceStack, RequiredArgumentBuilder<CommandSourceStack, Long>> offer(
+    ArgumentBuilder<CommandSender, RequiredArgumentBuilder<CommandSender, Long>> offer(
             BiConsumer<Player, Offer> handler) {
         return number("id").executes(run((p, c) -> withOffer(p, getLong(c, "id"), offer -> handler.accept(p, offer))));
     }

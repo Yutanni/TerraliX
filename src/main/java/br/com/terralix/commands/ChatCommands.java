@@ -3,15 +3,15 @@ package br.com.terralix.commands;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.claims.Claim;
 import br.com.terralix.social.chat.ClaimChat;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Optional;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno chat}: conversar só com quem faz parte do terreno. */
@@ -26,7 +26,7 @@ public final class ChatCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(action("chat", Permissions.CLAIM_CHAT, support.player(ClaimChat.MODULE, this::toggle))
                 .then(argument("mensagem", greedyString()).executes(support.run(ClaimChat.MODULE,
                         (p, c) -> find(p).ifPresent(claim -> chat.say(p, claim, getString(c, "mensagem").strip()))))));

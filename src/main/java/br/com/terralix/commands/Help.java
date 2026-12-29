@@ -195,6 +195,8 @@ public final class Help {
                     Permissions.ADMIN_ROLLBACK),
             new Entry("/terreno admin saldo <jogador> [blocos]", "admin-saldo", Permissions.ADMIN_EDIT),
             new Entry("/terreno admin entregas <jogador>", "admin-entregas", Permissions.ADMIN_EDIT),
+            new Entry("/terreno admin entregas chegou|confirmar itens|dinheiro", "admin-entregas-responder",
+                    Permissions.ADMIN_EDIT),
             new Entry("/terreno admin importar griefprevention", "admin-importar", Permissions.ADMIN_IMPORT),
             new Entry("/terreno admin reputacao <jogador> <pontos> [motivo]", "admin-reputacao",
                     Permissions.ADMIN_REPUTATION),

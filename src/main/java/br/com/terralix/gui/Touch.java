@@ -1,5 +1,6 @@
 package br.com.terralix.gui;
 
+import br.com.terralix.platform.Platform;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -7,7 +8,6 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
@@ -24,14 +24,14 @@ record Touch(ClickType type, String text) {
         WORDS.entrySet().stream().filter(word -> texts.containsKey(word.getKey()))
                 .sorted((a, b) -> texts.get(b.getKey()).length() - texts.get(a.getKey()).length())
                 .forEach(word -> names.put(texts.get(word.getKey()), word.getValue()));
-        if (names.isEmpty() || !item.hasItemMeta() || item.getItemMeta().lore() == null) {
+        if (names.isEmpty() || !item.hasItemMeta()) {
             return List.of();
         }
         String any = names.keySet().stream().map(Pattern::quote).collect(Collectors.joining("|", "(", ")"));
         Pattern pattern = Pattern.compile(any + ": (.+?)(?=\\.? " + any + ": |$)");
         List<Touch> found = new ArrayList<>();
-        item.getItemMeta().lore().forEach(line -> {
-            Matcher matcher = pattern.matcher(PlainTextComponentSerializer.plainText().serialize(line));
+        Platform.current().lore(item.getItemMeta()).forEach(line -> {
+            Matcher matcher = pattern.matcher(line);
             while (matcher.find()) {
                 String text = matcher.group(2);
                 found.add(new Touch(names.get(matcher.group(1)), Character.toUpperCase(text.charAt(0)) + text.substring(1)));

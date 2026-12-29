@@ -4,7 +4,7 @@ import static br.com.terralix.commands.EstateDesk.amount;
 import static br.com.terralix.commands.EstateDesk.number;
 import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -22,11 +22,11 @@ import br.com.terralix.realestate.Proposal;
 import br.com.terralix.realestate.Proposal.Turn;
 import br.com.terralix.utils.Durations;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** A parte da imobiliária em que dois lados se acertam: propostas, leilões e parcelas. */
@@ -48,7 +48,7 @@ final class EstateDeals {
         this.payments = desk.payments;
     }
 
-    List<LiteralArgumentBuilder<CommandSourceStack>> nodes() {
+    List<LiteralArgumentBuilder<CommandSender>> nodes() {
         return List.of(
                 // Propostas
                 desk.usage("proposta", "<número> <valor>").then(number("id").then(amount("valor").executes(desk.run((p, c) ->
@@ -96,7 +96,7 @@ final class EstateDeals {
         void handle(Player player, Claim claim, Proposal proposal, Turn side);
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> proposal(String name, ProposalAction handler) {
+    private LiteralArgumentBuilder<CommandSender> proposal(String name, ProposalAction handler) {
         return desk.usage(name, "<proposta>").then(number("proposta").executes(desk.run((p, c) ->
                 withProposal(p, getLong(c, "proposta"), (claim, proposal, side) -> handler.handle(p, claim, proposal, side)))));
     }

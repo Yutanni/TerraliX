@@ -5,7 +5,7 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -14,12 +14,12 @@ import br.com.terralix.admin.inactivity.InactivityService;
 import br.com.terralix.claims.Claim;
 import br.com.terralix.core.Context;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno admin inativos} e {@code inativo}: a decisão sobre terrenos parados. */
@@ -37,7 +37,7 @@ public final class InactivityCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(
                 action("inativos", Permissions.ADMIN_INACTIVE, support.player(InactivityService.MODULE, p -> list(p, 1)))
                         .then(argument("pagina", integer(1)).executes(support.run(InactivityService.MODULE,
@@ -49,7 +49,7 @@ public final class InactivityCommands implements CommandGroup {
                         .then(decision("manter", this::keep)));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> decision(String name, BiConsumer<Player, Inactivity> handler) {
+    private LiteralArgumentBuilder<CommandSender> decision(String name, BiConsumer<Player, Inactivity> handler) {
         return action(name, Permissions.ADMIN_INACTIVE, support.usage("/terreno admin inativo " + name + " <id>"))
                 .then(argument("id", longArg(1)).executes(support.run(InactivityService.MODULE, (p, c) -> {
                     long id = getLong(c, "id");

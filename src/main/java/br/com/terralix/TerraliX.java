@@ -75,7 +75,7 @@ import br.com.terralix.economy.Payments;
 import br.com.terralix.economy.Payouts;
 import br.com.terralix.economy.ServerEconomy;
 import br.com.terralix.economy.rental.ContainerAccess;
-import br.com.terralix.economy.rental.PaperContainerAccess;
+import br.com.terralix.economy.rental.ServerContainerAccess;
 import br.com.terralix.economy.rental.RentalModule;
 import br.com.terralix.economy.rental.RentalService;
 import br.com.terralix.economy.vault.VaultService;
@@ -93,6 +93,7 @@ import br.com.terralix.permissions.invite.InviteService;
 import br.com.terralix.permissions.invite.MembersModule;
 import br.com.terralix.permissions.member.MemberRepository;
 import br.com.terralix.permissions.member.MemberService;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.players.PlayerSettings;
 import br.com.terralix.players.PlayersModule;
 import br.com.terralix.protection.IntrusionAlerts;
@@ -120,7 +121,7 @@ import br.com.terralix.storage.backup.BackupModule;
 import br.com.terralix.storage.backup.BackupService;
 import br.com.terralix.teleport.CombatTracker;
 import br.com.terralix.teleport.CooldownTracker;
-import br.com.terralix.teleport.PaperWorldAccess;
+import br.com.terralix.teleport.ServerWorldAccess;
 import br.com.terralix.teleport.TeleportModule;
 import br.com.terralix.teleport.TeleportService;
 import br.com.terralix.teleport.WorldAccess;
@@ -136,8 +137,6 @@ import br.com.terralix.utils.PlayerNames;
 import br.com.terralix.utils.Tasks;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
@@ -146,6 +145,7 @@ import java.util.logging.Level;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import org.bukkit.World;
+import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.Nullable;
 
@@ -176,6 +176,7 @@ public class TerraliX extends JavaPlugin {
     @Override
     public void onEnable() {
         getServer().getPluginManager().registerEvents(loginLock, this);
+        Platform.current().start(this);
         try {
             // Vem primeiro para que até um erro no resto do arquivo apareça no idioma certo.
             Language.use(YamlFiles.chosenLanguage(this));
@@ -183,7 +184,7 @@ public class TerraliX extends JavaPlugin {
             console.install(getLogger());
             loadFiles();
             openDatabaseFile = settings.databaseFile();
-            Path folder = getDataPath();
+            Path folder = getDataFolder().toPath();
             Path backupFolder = folder.resolve("backups");
             database = Database.open(new SqliteDialect(folder.resolve(openDatabaseFile)), backupFolder, getLogger());
             start(new BackupService(database, backupFolder));
@@ -317,7 +318,7 @@ public class TerraliX extends JavaPlugin {
         RollbackService rollbacks = new RollbackService(context, worldAccess, blockHistory(context));
         ClaimChat claimChat = new ClaimChat(context);
         VaultService vaults = new VaultService(context, payments, payouts);
-        ClaimImporter importer = new ClaimImporter(context, getDataPath().resolveSibling("GriefPreventionData"));
+        ClaimImporter importer = new ClaimImporter(context, getDataFolder().toPath().resolveSibling("GriefPreventionData"));
         MenuService menuService = new MenuService(context, support, () -> menuSettings);
         MainMenu mainMenu = new MainMenu(new MenuData(context, support, homes, warps, tpa, invites, rentals, payments,
                 visitBook, directory, portals, mail, reputation, achievements, blockLog, new LogQuery(support), inactivity,
@@ -395,7 +396,7 @@ public class TerraliX extends JavaPlugin {
                 mainMenu::open, groups);
         CommandRegistration commands = new CommandRegistration(this, () -> commandNodes(command, groups));
         commandNames = commands.names();
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> commands.register(event.registrar()));
+        Platform.current().registerCommands(this, commands::commands);
 
         payouts.recover();
         rentals.storage().recover();
@@ -403,7 +404,7 @@ public class TerraliX extends JavaPlugin {
     }
 
     /** O comando principal vem primeiro. */
-    private static List<LiteralCommandNode<CommandSourceStack>> commandNodes(TerrenoCommand command, List<CommandGroup> groups) {
+    private static List<LiteralCommandNode<CommandSender>> commandNodes(TerrenoCommand command, List<CommandGroup> groups) {
         return Stream.concat(Stream.of(command.build()),
                 groups.stream().flatMap(group -> group.rootNodes().stream()).map(LiteralArgumentBuilder::build)).toList();
     }
@@ -437,12 +438,12 @@ public class TerraliX extends JavaPlugin {
 
     /** Os testes trocam por uma versão que não precisa de um servidor de verdade. */
     protected ContainerAccess containerAccess() {
-        return new PaperContainerAccess();
+        return new ServerContainerAccess();
     }
 
     /** Trocado nos testes, como {@link #containerAccess()}. */
     protected WorldAccess worldAccess() {
-        return new PaperWorldAccess();
+        return new ServerWorldAccess();
     }
 
     /** Os testes trocam por uma lista. */

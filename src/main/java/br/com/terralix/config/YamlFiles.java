@@ -44,7 +44,7 @@ public final class YamlFiles {
      * nomes mudam: quando o administrador escolhe outro idioma, o arquivo passa para ele.
      */
     public static YamlConfiguration loadConfig(Plugin plugin) throws ConfigException {
-        Path file = plugin.getDataPath().resolve(CONFIG);
+        Path file = plugin.getDataFolder().toPath().resolve(CONFIG);
         YamlConfiguration yaml = load(plugin, CONFIG, CONFIG_VERSION_KEY);
         // Um idioma que não existe vira um erro em Settings, com os outros problemas do arquivo.
         Language chosen = Language.byId(yaml.getString("idioma")).orElse(null);
@@ -69,7 +69,7 @@ public final class YamlFiles {
         // Um arquivo com erro vira uma configuração vazia aqui. Quem explica o erro é loadConfig.
         YamlConfiguration yaml = new YamlConfiguration();
         try {
-            Path file = plugin.getDataPath().resolve(CONFIG);
+            Path file = plugin.getDataFolder().toPath().resolve(CONFIG);
             yaml.loadFromString(Files.exists(file) ? Files.readString(file) : "");
         } catch (IOException | InvalidConfigurationException e) {
             return Language.PORTUGUESE;
@@ -98,7 +98,7 @@ public final class YamlFiles {
      * @param versionKey chave que guarda o número do formato; sem ela, o arquivo é do formato 1
      */
     public static YamlConfiguration load(Plugin plugin, String name, String versionKey) throws ConfigException {
-        Path file = plugin.getDataPath().resolve(name);
+        Path file = plugin.getDataFolder().toPath().resolve(name);
         YamlConfiguration original = parse(name, bundled(plugin, name));
         try {
             if (!Files.exists(file)) {

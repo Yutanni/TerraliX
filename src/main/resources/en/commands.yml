@@ -45,6 +45,7 @@ comandos:
   categoria: category
   central: directory
   chat: chat
+  chegou: arrived
   cofre: vault
   compartilhar: share
   comprar: buy
@@ -68,6 +69,7 @@ comandos:
   descricao: description
   desfazer: undo
   destacar: feature
+  dinheiro: money
   dividir: share
   entrada: entrance
   entregar: return
@@ -101,6 +103,7 @@ comandos:
   inativos: inactive
   info: info
   ir: go
+  itens: items
   jogador: player
   lance: bid
   lances: bids

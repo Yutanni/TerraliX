@@ -1,5 +1,6 @@
 package br.com.terralix.utils;
 
+import br.com.terralix.platform.Platform;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +43,7 @@ public final class PlayerNames {
         if (player != null) {
             return Optional.of(player.getUniqueId());
         }
-        OfflinePlayer known = server.getOfflinePlayerIfCached(name);
+        OfflinePlayer known = Platform.current().known(name);
         return known == null || !known.hasPlayedBefore() ? Optional.empty() : Optional.of(known.getUniqueId());
     }
 

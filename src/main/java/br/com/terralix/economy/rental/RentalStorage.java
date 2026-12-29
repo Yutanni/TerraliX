@@ -4,7 +4,9 @@ import br.com.terralix.admin.log.AuditLog;
 import br.com.terralix.claims.subdivision.Subdivision;
 import br.com.terralix.core.Context;
 import br.com.terralix.economy.Handover;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.storage.Sql;
+import br.com.terralix.utils.Items;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -13,6 +15,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -73,7 +76,7 @@ public final class RentalStorage {
         context.logFailure(handover.recover().thenAccept(players -> players.stream()
                 .collect(Collectors.groupingBy(player -> player, Collectors.counting())).forEach((player, stacks) ->
                         context.logger().severe("O servidor parou enquanto " + context.names().of(player) + " pegava " + stacks
-                                + " pilhas de itens do guarda-volumes. Confira o inventário e, se elas não chegaram, use "
+                                + " pilhas de itens do guarda-volumes. Confira o inventário e responda com "
                                 + "/terreno admin entregas " + context.names().of(player) + "."))),
                 "Falha ao conferir as entregas interrompidas do guarda-volumes.");
     }
@@ -110,10 +113,12 @@ public final class RentalStorage {
         return reviewing.getOrDefault(player, 0);
     }
 
-    /** A administração devolveu ao guarda-volumes o que estava em conferência. */
-    public void released(UUID player, int stacks) {
-        reviewing.remove(player);
-        change(counts, player, stacks);
+    /** A administração respondeu sobre pilhas em conferência: as que não chegaram voltam ao guarda-volumes. */
+    public void answered(UUID player, int stacks, boolean arrived) {
+        change(reviewing, player, -stacks);
+        if (!arrived) {
+            change(counts, player, stacks);
+        }
     }
 
     private static void change(Map<UUID, Integer> counts, UUID player, int difference) {
@@ -172,8 +177,8 @@ public final class RentalStorage {
             if (inventory.isEmpty()) {
                 continue;
             }
-            Arrays.stream(contents).filter(item -> item != null && !item.isEmpty())
-                    .map(ItemStack::serializeAsBytes).forEach(items::add);
+            Arrays.stream(contents).filter(item -> item != null && !Items.isEmpty(item))
+                    .map(Platform.current()::save).forEach(items::add);
             taken.put(inventory, contents);
         }
         if (items.isEmpty()) {
@@ -236,7 +241,7 @@ public final class RentalStorage {
         Map<Long, ItemStack> items = new TreeMap<>();
         for (Stored entry : reserved) {
             try {
-                items.put(entry.id(), ItemStack.deserializeBytes(entry.item()));
+                items.put(entry.id(), Platform.current().read(entry.item()));
             } catch (RuntimeException e) {
                 outcome.doubtful.add(entry.id());
                 context.logger().log(Level.SEVERE, "A pilha " + entry.id() + " do guarda-volumes de " + player.getName()
@@ -245,7 +250,7 @@ public final class RentalStorage {
         }
         items.forEach((entry, item) -> {
             handover.start(entry);
-            String name = item.getType().getKey().getKey();
+            String name = item.getType().name().toLowerCase(Locale.ROOT);
             int before = item.getAmount();
             int left;
             try {
@@ -261,7 +266,7 @@ public final class RentalStorage {
             } else {
                 outcome.waiting.add(entry);
                 if (left < before) {
-                    outcome.partial.put(entry, item.asQuantity(left).serializeAsBytes());
+                    outcome.partial.put(entry, Platform.current().save(Items.withAmount(item, left)));
                 }
             }
             if (left < before) {

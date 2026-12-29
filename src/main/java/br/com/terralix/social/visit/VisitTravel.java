@@ -143,7 +143,7 @@ public final class VisitTravel {
         }
         for (int y = where.getMinHeight() + where.getLogicalHeight() - CEILING_MARGIN; y > where.getMinHeight(); y--) {
             Block feet = where.getBlockAt(center.getBlockX(), y, center.getBlockZ());
-            if (feet.isEmpty() && feet.getRelative(BlockFace.UP).isEmpty() && feet.getRelative(BlockFace.DOWN).isSolid()) {
+            if (feet.isEmpty() && feet.getRelative(BlockFace.UP).isEmpty() && feet.getRelative(BlockFace.DOWN).getType().isSolid()) {
                 center.setY(y);
                 return Optional.of(center);
             }

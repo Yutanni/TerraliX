@@ -69,7 +69,7 @@ public final class BackService implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onDeath(PlayerDeathEvent event) {
         if (settings.get().teleport().backOnDeath()) {
-            places.put(event.getPlayer().getUniqueId(), Place.of(event.getPlayer().getLocation()));
+            places.put(event.getEntity().getUniqueId(), Place.of(event.getEntity().getLocation()));
         }
     }
 

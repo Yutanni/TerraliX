@@ -12,6 +12,7 @@ import br.com.terralix.config.Messages;
 import br.com.terralix.config.Settings;
 import br.com.terralix.permissions.ClaimAccess;
 import br.com.terralix.permissions.ClaimAction;
+import br.com.terralix.platform.Platform;
 import java.util.function.Supplier;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -53,7 +54,7 @@ final class ClaimGuard {
                 return false;
             }
             case DENIED -> {
-                player.sendActionBar(messages.get().get("protecao.negado", unparsed("terreno", claim.name())));
+                Platform.current().actionBar(player, messages.get().get("protecao.negado", unparsed("terreno", claim.name())));
                 denials.denied(player, claim, location, action);
                 return true;
             }

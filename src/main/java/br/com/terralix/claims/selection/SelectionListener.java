@@ -21,6 +21,7 @@ import br.com.terralix.config.Settings;
 import br.com.terralix.economy.Payments;
 import br.com.terralix.permissions.ClaimAccess;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.social.activity.Activities;
 import br.com.terralix.social.activity.Activity;
 import java.util.ArrayList;
@@ -98,7 +99,7 @@ public final class SelectionListener implements Listener {
         }
         event.setCancelled(true);
 
-        int now = player.getServer().getCurrentTick();
+        int now = Platform.current().tick();
         Integer last = lastClick.put(player.getUniqueId(), now);
         if (last != null && now - last < REPEATED_CLICK_TICKS) {
             return;

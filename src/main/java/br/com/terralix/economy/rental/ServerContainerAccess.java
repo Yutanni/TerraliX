@@ -1,6 +1,7 @@
 package br.com.terralix.economy.rental;
 
 import br.com.terralix.claims.subdivision.Subdivision;
+import br.com.terralix.platform.Platform;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -18,14 +19,15 @@ import org.bukkit.entity.minecart.StorageMinecart;
 import org.bukkit.inventory.BlockInventoryHolder;
 import org.bukkit.inventory.InventoryHolder;
 
-/** Usa os métodos do Paper que o MockBukkit não simula. */
-public final class PaperContainerAccess implements ContainerAccess {
+/** Usa o mundo de verdade, que o MockBukkit não simula por inteiro. */
+public final class ServerContainerAccess implements ContainerAccess {
 
     @Override
     public CompletableFuture<List<Container>> containers(World world, Subdivision.Box box, int chunkX, int chunkZ) {
-        return world.getChunkAtAsync(chunkX, chunkZ).thenApply(chunk -> {
+        return Platform.current().load(world, chunkX, chunkZ, false).thenApply(chunk -> {
             List<Container> found = new ArrayList<>();
-            for (BlockState state : chunk.getTileEntities(block -> box.contains(block.getX(), block.getY(), block.getZ()), false)) {
+            for (BlockState state : Platform.current().tiles(chunk,
+                    block -> box.contains(block.getX(), block.getY(), block.getZ()))) {
                 // Um livro no atril ou um disco na jukebox é decoração, como o que está em uma moldura.
                 if (state instanceof BlockInventoryHolder holder && !(state instanceof Lectern) && !(state instanceof Jukebox)) {
                     // Cada metade de um baú duplo entra por conta própria, porque a outra pode estar fora do lugar.

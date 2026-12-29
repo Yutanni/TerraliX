@@ -8,8 +8,8 @@ import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static io.papermc.paper.command.brigadier.Commands.argument;
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -22,6 +22,7 @@ import br.com.terralix.core.Context;
 import br.com.terralix.economy.Payments;
 import br.com.terralix.economy.rental.RentalService;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.realestate.Appraiser;
 import br.com.terralix.realestate.Auction;
 import br.com.terralix.realestate.Estate;
@@ -37,7 +38,6 @@ import br.com.terralix.realestate.Sale;
 import br.com.terralix.utils.Durations;
 import br.com.terralix.utils.Place;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Collection;
@@ -56,6 +56,7 @@ import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.World;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno imobiliaria}: anúncios, catálogo, compra, visitas e histórico. */
@@ -91,13 +92,13 @@ public final class EstateCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
-        LiteralArgumentBuilder<CommandSourceStack> root = desk.node("imobiliaria", this::overview);
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
+        LiteralArgumentBuilder<CommandSender> root = desk.node("imobiliaria", this::overview);
         Stream.of(listingNodes(), marketNodes(), deals.nodes()).flatMap(List::stream).forEach(root::then);
         return List.of(root);
     }
 
-    private List<LiteralArgumentBuilder<CommandSourceStack>> listingNodes() {
+    private List<LiteralArgumentBuilder<CommandSender>> listingNodes() {
         return List.of(
                 desk.usage("vender", "<preço>").then(amount("preco").executes(desk.run((p, c) -> announce(p, amount(c, "preco"))))),
                 text("titulo", ListingService.MAX_TITLE_LENGTH, Listing::withTitle),
@@ -128,7 +129,7 @@ public final class EstateCommands implements CommandGroup {
                         .executes(desk.run((p, c) -> offerToRent(p, getString(c, "condicoes"))))));
     }
 
-    private List<LiteralArgumentBuilder<CommandSourceStack>> marketNodes() {
+    private List<LiteralArgumentBuilder<CommandSender>> marketNodes() {
         return List.of(
                 desk.pages("listar", (p, page) -> search(p, "pagina:" + page)),
                 desk.node("buscar", p -> search(p, "")).then(Filters.argument(FILTERS, this::options)
@@ -151,7 +152,7 @@ public final class EstateCommands implements CommandGroup {
                         "favoritos.titulo", next -> EstateDesk.ROOT + "favoritos " + next)),
                 desk.pages("historico", this::history),
                 desk.usage("contrato", "<venda> [livro]").then(number("venda")
-                        .executes(desk.run((p, c) -> withSale(p, getLong(c, "venda"), sale -> p.openBook(contract().book(sale)))))
+                        .executes(desk.run((p, c) -> withSale(p, getLong(c, "venda"), sale -> Platform.current().openBook(p, contract().item(sale)))))
                         .then(literal("livro").executes(desk.run((p, c) -> withSale(p, getLong(c, "venda"), sale -> giveBook(p, sale)))))),
                 desk.node("avaliacao", p -> support.claimHere(p).ifPresent(claim -> appraise(p, claim)))
                         .then(desk.offer((p, offer) -> appraise(p, offer.claim()))),
@@ -162,7 +163,7 @@ public final class EstateCommands implements CommandGroup {
                 desk.usage("remover", Permissions.ADMIN_ESTATE, "<número>").then(desk.offer(this::removeByAdmin)));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> text(String name, int maximum,
+    private LiteralArgumentBuilder<CommandSender> text(String name, int maximum,
                                                             BiFunction<Listing, String, Listing> change) {
         return desk.usage(name, "<texto|limpar>").then(argument("texto", greedyString()).executes(desk.run((p, c) -> {
             String text = getString(c, "texto").strip();

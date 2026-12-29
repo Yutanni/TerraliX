@@ -4,8 +4,8 @@ import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static io.papermc.paper.command.brigadier.Commands.argument;
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.claims.Claim;
@@ -22,7 +22,6 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -56,7 +55,7 @@ public final class HomeCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(
                 action("sethome", Permissions.HOME, player(p -> set(p, Language.current().homeName())))
                         .then(argument("nome", word()).executes(run((p, c) -> set(p, getString(c, "nome"))))),
@@ -72,7 +71,7 @@ public final class HomeCommands implements CommandGroup {
                 homesNode());
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> homesNode() {
+    private LiteralArgumentBuilder<CommandSender> homesNode() {
         return action("homes", Permissions.HOME, player(this::list))
                 .then(literal("principal").then(ownHome().executes(withHome(this::makePrimary))))
                 .then(literal("descricao").then(ownHome().executes(withHome((p, h) -> describe(p, h, "")))
@@ -96,20 +95,20 @@ public final class HomeCommands implements CommandGroup {
         });
     }
 
-    private Command<CommandSourceStack> run(BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    private Command<CommandSender> run(BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return context -> {
-            player(p -> handler.accept(p, context)).accept(context.getSource().getSender());
+            player(p -> handler.accept(p, context)).accept(context.getSource());
             return Command.SINGLE_SUCCESS;
         };
     }
 
-    private Command<CommandSourceStack> withHome(BiConsumer<Player, Home> handler) {
+    private Command<CommandSender> withHome(BiConsumer<Player, Home> handler) {
         return run((player, context) -> find(player, getString(context, "home")).ifPresent(h -> handler.accept(player, h)));
     }
 
-    private RequiredArgumentBuilder<CommandSourceStack, String> ownHome() {
+    private RequiredArgumentBuilder<CommandSender, String> ownHome() {
         return argument("home", word()).suggests((context, builder) -> {
-            if (context.getSource().getSender() instanceof Player player) {
+            if (context.getSource() instanceof Player player) {
                 homes.of(player.getUniqueId()).stream().map(Home::name)
                         .filter(name -> CommandSupport.startsWith(name, builder.getRemaining())).forEach(builder::suggest);
             }

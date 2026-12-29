@@ -4,9 +4,10 @@ import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.comp
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.claims.ClaimArea;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.realestate.Sale;
+import br.com.terralix.utils.Items;
 import java.util.List;
-import net.kyori.adventure.inventory.Book;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Material;
@@ -27,17 +28,9 @@ final class ContractBook {
         this.text = desk.text;
     }
 
-    Book book(Sale sale) {
-        return Book.book(title(sale), author(), pages(sale));
-    }
-
     ItemStack item(Sale sale) {
         ItemStack item = new ItemStack(Material.WRITTEN_BOOK);
-        item.editMeta(BookMeta.class, meta -> {
-            meta.title(title(sale));
-            meta.author(author());
-            meta.addPages(pages(sale).toArray(Component[]::new));
-        });
+        Items.edit(item, BookMeta.class, meta -> Platform.current().write(meta, title(sale), author(), pages(sale)));
         return item;
     }
 

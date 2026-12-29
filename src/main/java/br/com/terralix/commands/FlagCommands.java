@@ -15,10 +15,10 @@ import br.com.terralix.core.Context;
 import br.com.terralix.permissions.ClaimRole;
 import br.com.terralix.protection.ProtectionModule;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -40,8 +40,8 @@ public final class FlagCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
-        LiteralArgumentBuilder<CommandSourceStack> flags =
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
+        LiteralArgumentBuilder<CommandSender> flags =
                 action("regras", Permissions.CLAIM_FLAGS, support.player(ProtectionModule.ID, this::list));
         for (ClaimFlag flag : ClaimFlag.values()) {
             flags.then(action(flag.id(), Permissions.CLAIM_FLAGS,

@@ -11,9 +11,9 @@ import br.com.terralix.economy.vault.VaultEntry;
 import br.com.terralix.economy.vault.VaultService;
 import br.com.terralix.permissions.ClaimRole;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import net.kyori.adventure.text.Component;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno cofre}: o dinheiro que os membros juntam para o terreno. */
@@ -34,7 +34,7 @@ public final class VaultCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(action("cofre", Permissions.VAULT, support.player(VaultService.MODULE, this::show))
                 .then(action("depositar", Permissions.VAULT, support.usage("/terreno cofre depositar <valor>"))
                         .then(EstateDesk.amount("valor").executes(support.run(VaultService.MODULE,

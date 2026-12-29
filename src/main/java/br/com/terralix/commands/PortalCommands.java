@@ -12,11 +12,11 @@ import br.com.terralix.social.portal.Portal;
 import br.com.terralix.social.portal.PortalService;
 import br.com.terralix.social.visit.ClaimDirectory;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 import org.bukkit.Location;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
@@ -36,7 +36,7 @@ public final class PortalCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(node("portal", this::list)
                 .then(node("listar", this::list))
                 .then(action("criar", Permissions.PORTAL, support.usage("/terreno portal criar <terreno>"))
@@ -46,7 +46,7 @@ public final class PortalCommands implements CommandGroup {
                 .then(node("remover", this::remove)));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> node(String name, Consumer<Player> handler) {
+    private LiteralArgumentBuilder<CommandSender> node(String name, Consumer<Player> handler) {
         return action(name, Permissions.PORTAL, support.player(PortalService.MODULE, handler));
     }
 

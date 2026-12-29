@@ -5,8 +5,8 @@ import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -19,11 +19,11 @@ import br.com.terralix.social.progress.ReputationService;
 import br.com.terralix.teleport.CooldownTracker;
 import br.com.terralix.utils.Durations;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** O que é de cada jogador: reputação, conquistas, preferências e correio. */
@@ -50,8 +50,8 @@ public final class ProfileCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
-        LiteralArgumentBuilder<CommandSourceStack> preferences =
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
+        LiteralArgumentBuilder<CommandSender> preferences =
                 action("preferencias", Permissions.PROFILE, support.player(PlayersModule.ID, this::preferences));
         for (Preference preference : Preference.values()) {
             preferences.then(action(preference.id(), Permissions.PROFILE, support.player(PlayersModule.ID,
@@ -70,7 +70,7 @@ public final class ProfileCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(mailAction("correio", this::readMail)
                 .then(mailAction("ler", this::readMail))
                 .then(mailAction("limpar", this::askToClear).then(mailAction("confirmar", this::clearMail)))
@@ -82,7 +82,7 @@ public final class ProfileCommands implements CommandGroup {
                                 MailService.MODULE, (p, c) -> sendMail(p, getString(c, "jogador"), getString(c, "texto").strip())))))));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> mailAction(String name, Consumer<Player> handler) {
+    private LiteralArgumentBuilder<CommandSender> mailAction(String name, Consumer<Player> handler) {
         return action(name, Permissions.MAIL, support.player(MailService.MODULE, handler));
     }
 

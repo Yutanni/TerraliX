@@ -90,15 +90,32 @@ public final class Payments {
         }
     }
 
-    /** Entrega dinheiro. Se a economia recusar, o valor espera no banco com os outros pagamentos. */
+    /**
+     * Entrega dinheiro. Se a economia recusar, o valor espera no banco com os outros pagamentos. Se ela der erro, não
+     * dá para saber se o dinheiro entrou, e quem decide é a administração.
+     */
     public void give(UUID player, double amount, String reason) {
-        if (amount <= 0 || economy.deposit(player, amount)) {
+        try {
+            if (amount <= 0 || economy.deposit(player, amount)) {
+                return;
+            }
+        } catch (RuntimeException e) {
+            Payouts.logDoubtful(context, player, amount, reason, e);
+            keep(player, amount, reason, true);
             return;
         }
         context.logger().severe("A economia recusou " + amount + " para " + player + " (" + reason
                 + "). O plugin vai continuar tentando.");
+        keep(player, amount, reason, false);
+    }
+
+    private void keep(UUID player, double amount, String reason, boolean doubtful) {
         context.logFailure(context.write(connection -> {
-            Payouts.add(connection, player, amount, reason);
+            if (doubtful) {
+                Payouts.addDoubtful(connection, player, amount, reason);
+            } else {
+                Payouts.add(connection, player, amount, reason);
+            }
             return null;
         }), "Falha ao guardar um pagamento: " + amount + ", " + player + ", " + reason + ".");
     }

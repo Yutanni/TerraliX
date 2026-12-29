@@ -20,14 +20,19 @@ public final class ProtectionModule implements Module {
     public static final String ID = "protecao";
 
     private final Plugin plugin;
+    private final BlockProtectionListener blocks;
+    private final GolemGuard golems;
     private final List<Listener> listeners;
 
     public ProtectionModule(Plugin plugin, ClaimService claims, ClaimAccess access, AuditLog audit,
                             Supplier<Settings> settings, Supplier<Messages> messages, IntrusionAlerts alerts) {
         this.plugin = plugin;
         ClaimGuard guard = new ClaimGuard(claims, access, audit, settings, messages, alerts);
+        this.blocks = new BlockProtectionListener(guard);
+        this.golems = new GolemGuard(plugin, guard, settings);
         this.listeners = List.of(
-                new BlockProtectionListener(guard),
+                blocks,
+                golems,
                 new WorldProtectionListener(guard, settings),
                 new EntityProtectionListener(guard),
                 new ClaimFlagListener(guard),
@@ -49,6 +54,8 @@ public final class ProtectionModule implements Module {
         for (Listener listener : listeners) {
             plugin.getServer().getPluginManager().registerEvents(listener, plugin);
         }
+        blocks.start(plugin);
+        golems.start();
     }
 
     @Override

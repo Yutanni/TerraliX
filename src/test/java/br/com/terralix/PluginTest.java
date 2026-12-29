@@ -3,6 +3,8 @@ package br.com.terralix;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import br.com.terralix.platform.Platform;
+import io.papermc.paper.event.player.AsyncChatEvent;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -11,8 +13,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
+import net.kyori.adventure.chat.SignedMessage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
@@ -22,6 +27,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -141,6 +147,17 @@ public abstract class PluginTest {
         received(owner);
         player.teleport(owner.getLocation());
         return player;
+    }
+
+    /** Fala no chat do jeito que o servidor de cada plataforma avisa. @return se o plugin tomou a mensagem para ele */
+    @SuppressWarnings("deprecation") // O Spigot só tem este evento.
+    protected boolean chat(PlayerMock player, String text) throws InterruptedException {
+        boolean taken = Platform.current().name().equals("Spigot")
+                ? cancelled(new AsyncPlayerChatEvent(false, player, text, new HashSet<>(Set.of(player))))
+                : cancelled(new AsyncChatEvent(false, player, Set.of(player), (source, name, message, viewer) -> message,
+                        Component.text(text), Component.text(text), SignedMessage.system(text, Component.text(text))));
+        settle();
+        return taken;
     }
 
     protected <E extends Event & Cancellable> boolean cancelled(E event) {

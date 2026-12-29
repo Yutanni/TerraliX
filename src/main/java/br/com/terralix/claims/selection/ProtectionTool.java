@@ -2,15 +2,19 @@ package br.com.terralix.claims.selection;
 
 import br.com.terralix.config.Messages;
 import br.com.terralix.config.Settings;
+import br.com.terralix.platform.Platform;
+import br.com.terralix.utils.Items;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.jspecify.annotations.Nullable;
 
 /** A Pá de Proteção: qualquer item do tipo configurado marca cantos, e /proteger entrega um. */
@@ -51,14 +55,14 @@ public final class ProtectionTool {
     }
 
     private ItemStack create() {
-        ItemStack item = ItemStack.of(settings.get().claims().tool());
-        item.editMeta(meta -> {
-            // Sem isto o jogo escreve nomes e descrições de itens em itálico.
-            meta.displayName(messages.get().get("ferramenta.nome")
-                    .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
-            meta.lore(List.of(messages.get().get("ferramenta.descricao")
-                    .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE)));
-        });
+        ItemStack item = new ItemStack(settings.get().claims().tool());
+        Items.edit(item, ItemMeta.class, meta -> Platform.current().describe(meta, text("ferramenta.nome"),
+                List.of(text("ferramenta.descricao"))));
         return item;
+    }
+
+    /** O jogo escreve nomes e descrições de itens em itálico, a não ser que o texto diga o contrário. */
+    private Component text(String key) {
+        return messages.get().get(key).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 }

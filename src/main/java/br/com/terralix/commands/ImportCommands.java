@@ -12,12 +12,12 @@ import br.com.terralix.claims.ClaimsModule;
 import br.com.terralix.core.Context;
 import br.com.terralix.storage.backup.BackupService;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno admin importar}: mostra o que viria de outro plugin e só traz depois de confirmado. */
@@ -49,7 +49,7 @@ public final class ImportCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(action("importar", Permissions.ADMIN_IMPORT, support.usage("/terreno admin importar griefprevention"))
                 .then(action("griefprevention", Permissions.ADMIN_IMPORT, support.player(ClaimsModule.ID, this::preview))
                         .then(action("confirmar", Permissions.ADMIN_IMPORT, support.player(ClaimsModule.ID, this::run)))));

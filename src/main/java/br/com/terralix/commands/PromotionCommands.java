@@ -16,13 +16,13 @@ import br.com.terralix.players.Preference;
 import br.com.terralix.teleport.CooldownTracker;
 import br.com.terralix.utils.Durations;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** Como um terreno aparece para os outros: a cor dos limites e os anúncios. */
@@ -48,7 +48,7 @@ public final class PromotionCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 action("cor", Permissions.CLAIM_EDIT, support.player(p -> support.send(p, "cor.opcoes",
                         unparsed("cores", support.words(COLORS)))))

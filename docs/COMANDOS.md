@@ -231,6 +231,7 @@ terreno depende do cargo.
 | `/terreno admin rollback confirmar\|cancelar\|desfazer` | Desfaz, desiste ou refaz o último rollback | `terralix.admin.rollback` |
 | `/terreno admin saldo <jogador> [blocos]` | Mostra o saldo de blocos de um jogador, ou dá e tira blocos | `terralix.admin.editar` |
 | `/terreno admin entregas <jogador>` | Confere uma entrega que foi interrompida quando o servidor caiu | `terralix.admin.editar` |
+| `/terreno admin entregas chegou\|confirmar itens\|dinheiro` | Encerra o que chegou, ou manda entregar de novo | `terralix.admin.editar` |
 | `/terreno admin importar griefprevention` | Traz os terrenos do GriefPrevention, depois de mostrar o que vai mudar | `terralix.admin.importar` |
 | `/terreno admin reputacao <jogador> <pontos> [motivo]` | Dá ou tira reputação | `terralix.admin.reputacao` |
 | `/warpadmin` | Cria e muda warps | `terralix.admin.warp` |

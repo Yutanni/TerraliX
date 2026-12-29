@@ -57,7 +57,7 @@ public final class CombatTracker implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     void onDeath(PlayerDeathEvent event) {
-        lastFight.remove(event.getPlayer().getUniqueId());
+        lastFight.remove(event.getEntity().getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

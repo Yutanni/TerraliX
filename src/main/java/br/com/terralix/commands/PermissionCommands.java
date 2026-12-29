@@ -17,7 +17,6 @@ import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
@@ -28,6 +27,7 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -61,12 +61,12 @@ public final class PermissionCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(node(false));
     }
 
     /** {@code permissao}, no terreno inteiro ou no subterreno em que o jogador está. */
-    LiteralArgumentBuilder<CommandSourceStack> node(boolean subdivision) {
+    LiteralArgumentBuilder<CommandSender> node(boolean subdivision) {
         String prefix = subdivision ? "/terreno sub permissao " : "/terreno permissao ";
         return action("permissao", Permissions.CLAIM_PERMISSION, support.player(p -> show(p, subdivision)))
                 .then(action("cargo", Permissions.CLAIM_PERMISSION,
@@ -80,11 +80,11 @@ public final class PermissionCommands implements CommandGroup {
     }
 
     /** {@code autorizar} e {@code desautorizar}: tudo de uma vez, para um jogador em um subterreno. */
-    List<LiteralArgumentBuilder<CommandSourceStack>> authorizationNodes() {
+    List<LiteralArgumentBuilder<CommandSender>> authorizationNodes() {
         return List.of(authorization("autorizar", true), authorization("desautorizar", null));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> authorization(String name, @Nullable Boolean allowed) {
+    private LiteralArgumentBuilder<CommandSender> authorization(String name, @Nullable Boolean allowed) {
         return action(name, Permissions.CLAIM_PERMISSION, support.usage("/terreno sub " + name + " <jogador>"))
                 .then(support.playerName().executes(support.run((player, context) ->
                         scope(player, true).ifPresent(scope -> target(player, scope, getString(context, "jogador"))
@@ -96,8 +96,8 @@ public final class PermissionCommands implements CommandGroup {
     }
 
     /** Os dois últimos argumentos de uma regra: a permissão e o que fazer com ela. */
-    private RequiredArgumentBuilder<CommandSourceStack, String> rule(
-            BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    private RequiredArgumentBuilder<CommandSender, String> rule(
+            BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return choice("permissao", ACTION_IDS)
                 .then(choice("valor", List.of(ALLOW, DENY, DEFAULT)).executes(support.run(handler)));
     }
@@ -124,7 +124,7 @@ public final class PermissionCommands implements CommandGroup {
         });
     }
 
-    private void setForRole(Player player, boolean inSubdivision, String roleId, CommandContext<CommandSourceStack> context) {
+    private void setForRole(Player player, boolean inSubdivision, String roleId, CommandContext<CommandSender> context) {
         Optional<ClaimRole> role = ClaimRole.byId(roleId).filter(ClaimRole.CONFIGURABLE::contains);
         if (role.isEmpty()) {
             support.send(player, "membro.cargo-desconhecido", unparsed("cargos", support.words(ROLE_IDS)));
@@ -134,13 +134,13 @@ public final class PermissionCommands implements CommandGroup {
                 support.roleName(role.get()), context));
     }
 
-    private void setForPlayer(Player player, boolean inSubdivision, String name, CommandContext<CommandSourceStack> context) {
+    private void setForPlayer(Player player, boolean inSubdivision, String name, CommandContext<CommandSender> context) {
         scope(player, inSubdivision).ifPresent(scope -> target(player, scope, name).ifPresent(target ->
                 set(player, scope, new RuleSubject.Player(target), Component.text(names.of(target)), context)));
     }
 
     private void set(Player player, Scope scope, RuleSubject subject, Component subjectName,
-                     CommandContext<CommandSourceStack> context) {
+                     CommandContext<CommandSender> context) {
         String actionId = getString(context, "permissao");
         String value = getString(context, "valor");
         List<ClaimAction> actions = actionId.equalsIgnoreCase(ALL)

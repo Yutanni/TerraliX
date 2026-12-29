@@ -1,0 +1,1894 @@
+# TerraliX - messages
+# MiniMessage format: https://docs.papermc.io/adventure/minimessage/format/
+# <prefixo> works in any message. The other placeholders you can use
+# are listed above each message.
+# If you delete a message, the plugin uses the original text.
+
+# Do not change this: the plugin uses this number to recognize the file format.
+versao-mensagens: 10
+
+prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
+
+so-jogadores: "<red>Only players can use this command."
+erro-ao-gravar: "<red>Could not save. Try again and, if it keeps happening, tell the staff."
+# <comando>
+uso: "<gray>Use <#00bfff><comando>"
+# <jogador>
+jogador-desconhecido: "<red>Nobody named <white><jogador></white> has ever joined this server."
+# <jogador>
+jogador-fora: "<red><white><jogador></white> is not online."
+modulo-desativado: "<red>This part of the plugin is turned off on this server."
+carregando: "<yellow>Your data is still loading. Try again in a moment."
+nada-a-confirmar: "<red>There is nothing to confirm, or time ran out. Run the command again."
+
+# Shown at the end of lists with more than one page.
+paginas:
+  # <pagina> <paginas> <anterior> <proxima>
+  linha: "<#00fb9a>Page <white><pagina></white>/<paginas> <anterior><proxima>"
+  anterior: "<white>◄ previous "
+  proxima: "<white>next ► "
+
+ajuda:
+  titulo: "<#00fb9a>▼ Commands you can use:"
+  # <comando> <descricao>
+  linha: "<#00bfff><comando></#00bfff> <dark_gray>-</dark_gray> <gray><descricao>"
+  descricao:
+    ajuda: "shows this list"
+    proteger: "gives you the Protection Shovel"
+    criar: "sets the name of your next claim"
+    cancelar: "cancels the selection"
+    deletar: "deletes the claim you are in"
+    info: "shows details of the claim you are in"
+    listar: "lists your claims"
+    saldo: "shows your blocks: where they came from and how many are left"
+    tutorial: "shows the first steps for a claim"
+    mapa: "shows the borders of nearby claims"
+    nome: "renames the claim"
+    descricao: "changes the description; with no text, removes it"
+    expandir: "grows the claim the way you are facing, or in the direction you choose"
+    reduzir: "shrinks the claim"
+    evoluir: "raises the claim level"
+    transferir: "gives the claim to another player"
+    abandonar: "leaves the claim and frees the land"
+    regras: "chooses what can happen in the claim, such as PvP and monsters"
+    voar: "turns flying in your claims on or off"
+    quem: "shows who has access where you are standing"
+    chat: "talks only to people in the claim; with no text, turns it on or off"
+    cofre: "shows the money the members keep together"
+    cofre-depositar: "puts money in the claim vault"
+    cofre-retirar: "takes money from the claim vault"
+    trust: "invites a player as a builder"
+    untrust: "removes a player from the claim"
+    membro-listar: "shows who belongs to the claim"
+    membro-adicionar: "invites a player"
+    membro-remover: "removes a player from the claim"
+    membro-promover: "raises a member's role"
+    membro-rebaixar: "lowers a member's role"
+    membro-cargo: "sets a member's role"
+    membro-cancelar: "cancels an unanswered invite"
+    membro-convites: "shows the claim's latest invites"
+    convites: "shows the invites you received"
+    sair: "leaves the claim you are in"
+    permissao: "shows what each person can do in the claim"
+    permissao-cargo: "changes what a role can do"
+    permissao-jogador: "changes what a player can do"
+    sub-criar: "creates a subclaim with two clicks of the tool"
+    sub-listar: "lists the claim's subclaims"
+    sub-info: "shows details of the subclaim you are in"
+    sub-nome: "renames the subclaim"
+    sub-altura: "changes the height of the subclaim"
+    sub-restrito: "limits the subclaim to people you allow"
+    sub-autorizar: "lets a player do everything in the subclaim"
+    sub-desautorizar: "removes a player's own permissions in the subclaim"
+    sub-permissao: "shows and changes the permissions of the subclaim only"
+    sub-deletar: "deletes the subclaim"
+    loja: "shows what you can buy"
+    comprar: "raises one of the claim's limits, or how many claims you can have"
+    aluguel: "shows what you rent"
+    aluguel-listar: "lists subclaims for rent"
+    aluguel-alugar: "rents the subclaim you are in"
+    aluguel-aceitar: "answers an offer an owner made to you"
+    aluguel-contrato: "shows the contract of this place, or the terms to rent it"
+    aluguel-pagar: "pays an overdue charge or the next one in advance"
+    aluguel-automatico: "chooses whether the contract renews by itself at the end"
+    aluguel-cancelar: "ends a contract early"
+    aluguel-autorizar: "shares the place you rent with someone, for good or for a time such as 2h"
+    aluguel-desautorizar: "takes away someone's access to the place you rent"
+    aluguel-entregar: "says you already took your things, before the deadline"
+    aluguel-buscar: "gives you what is in your storage"
+    aluguel-oferecer: "puts the subclaim up for rent, charged daily, weekly, biweekly, monthly or every 12h, for example"
+    aluguel-propor: "offers a rental to one player only"
+    aluguel-permissao: "chooses what the tenant can do"
+    aluguel-dividir: "chooses whether the tenant can allow other people"
+    aluguel-regras: "writes the rules shown before someone rents"
+    aluguel-retirar: "takes the subclaim off the rental list"
+    aluguel-pagamentos: "shows the latest payments"
+    imobiliaria: "sums up the market and what you have in it"
+    imobiliaria-listar: "lists the claims for sale"
+    imobiliaria-buscar: "searches by price, size, category and other filters"
+    imobiliaria-ver: "shows a listing"
+    imobiliaria-visitar: "takes you to see the claim for a while"
+    imobiliaria-voltar: "ends the guided visit"
+    imobiliaria-comprar: "buys a claim, in full or in installments"
+    imobiliaria-favoritar: "saves a listing to your favorites or removes it"
+    imobiliaria-favoritos: "lists your favorite listings"
+    imobiliaria-vender: "puts the claim you are in up for sale, or changes the price"
+    imobiliaria-texto: "changes what the listing says; clear removes it"
+    imobiliaria-categoria: "changes the category of the listing"
+    imobiliaria-negociar: "accepts offers of a different amount, or not"
+    imobiliaria-parcelar: "also sells in installments; with no, only in full"
+    imobiliaria-ponto: "marks where visitors see the claim from"
+    imobiliaria-destacar: "pays for the listing to show up before the others"
+    imobiliaria-retirar: "takes the claim off the market"
+    imobiliaria-anuncios: "lists your listings"
+    imobiliaria-alugar: "puts the whole claim up for rent"
+    imobiliaria-proposta: "offers a different amount for a claim"
+    imobiliaria-propostas: "shows open offers"
+    imobiliaria-responder: "answers an offer or gives up on it"
+    imobiliaria-contraproposta: "answers with a different amount"
+    imobiliaria-leiloes: "lists the auctions"
+    imobiliaria-leilao-criar: "auctions the claim you are in"
+    imobiliaria-leilao-cancelar: "cancels an auction that has no bids yet"
+    imobiliaria-lance: "places a bid, which the plugin raises by itself up to your maximum"
+    imobiliaria-lances: "shows the latest bids"
+    imobiliaria-parcelas: "shows installments to pay and to receive"
+    imobiliaria-pagar: "pays one installment early, or all of them"
+    imobiliaria-historico: "lists what you bought and sold"
+    imobiliaria-contrato: "opens the contract of a sale or gives you a copy"
+    imobiliaria-avaliacao: "estimates how much the claim is worth"
+    imobiliaria-valorizacao: "shows how much the claim has sold for before"
+    imobiliaria-mercado: "shows how much was sold in the last 30 days"
+    imobiliaria-impostos: "shows or pays the tax on your claims"
+    imobiliaria-servidor: "sells one of your claims on behalf of the server"
+    imobiliaria-remover: "removes any listing, even an auction"
+    visitar: "goes to a claim"
+    central: "finds claims to visit"
+    favoritos: "lists your favorite claims"
+    favorito: "changes your list of favorites"
+    avaliar: "rates the claim you are in"
+    avaliacoes: "shows the claim's ratings"
+    acesso: "chooses who can visit the claim"
+    categoria: "says what the claim is about"
+    boasvindas: "changes what visitors read when they come in; with no text, removes it"
+    entrada: "makes visitors arrive where you are standing"
+    bloquear: "keeps someone out or lets them in again"
+    convidado: "lets someone visit a closed claim"
+    visitantes: "shows the visitor book"
+    logs: "shows who changed things in the claim"
+    estatisticas: "shows the claim's numbers"
+    explorar: "draws a map of the claims around you"
+    cor: "changes the color of the claim borders"
+    portal-criar: "creates a portal to another claim where you are standing"
+    portal-listar: "lists the claim's portals"
+    portal-remover: "removes the portal you are standing in"
+    anunciar: "advertises the claim to the whole server"
+    reputacao: "shows someone's reputation"
+    conquistas: "shows someone's achievements"
+    preferencias: "turns notices on and off"
+    correio: "shows your messages"
+    correio-enviar: "sends a message, even to someone who is offline"
+    correio-limpar: "deletes all your messages"
+    tpa: "asks to go to a player"
+    tpahere: "asks a player to come to you"
+    tpaccept: "accepts a teleport request"
+    tpdeny: "declines a teleport request"
+    tpcancel: "gives up on a request or a teleport"
+    tpblock: "blocks or unblocks a player"
+    tptoggle: "turns teleport requests on or off"
+    back: "goes back to where you were or died"
+    sethome: "creates a home here"
+    home: "goes to your home or a friend's"
+    homes: "lists your homes"
+    delhome: "deletes a home"
+    renamehome: "renames a home"
+    homes-principal: "chooses your main home"
+    homes-descricao: "changes the description of a home"
+    homes-compartilhar: "lets a friend use one of your homes"
+    homes-amigos: "lists the homes shared with you"
+    homes-historico: "shows who used your homes"
+    warp: "lists the warps or goes to one"
+    warpadmin: "creates and changes warps"
+    admin-listar: "lists every claim"
+    admin-visualizar: "shows a player's claims"
+    admin-ir: "takes you to a claim"
+    admin-permissoes: "shows what a player can do where you are standing"
+    admin-sobreposicoes: "looks for overlapping claims"
+    admin-estatisticas: "shows the server's numbers"
+    admin-historico: "shows what was done in the claims"
+    admin-deletar: "takes a claim from its owner; it can be restored"
+    admin-transferir: "gives a claim to another player"
+    admin-expandir: "grows a claim on every side"
+    admin-forcarentrada: "takes a player into a claim"
+    admin-mundos: "lists the worlds of the claims and links them again"
+    admin-inativos: "lists inactive claims"
+    admin-inativo: "releases or keeps an inactive claim"
+    admin-rollback: "shows what would be undone, with the filters of /claim logs"
+    admin-rollback-confirmar: "undoes, gives up on or redoes the last rollback"
+    admin-importar: "brings in the claims from GriefPrevention, after showing what will change"
+    admin-saldo: "shows a player's block balance, or gives and takes blocks"
+    admin-reputacao: "gives or takes reputation"
+    bypass: "turns access to every claim on or off"
+    status: "shows the plugin status"
+    reload: "reloads config.yml and messages.yml"
+    backup: "creates a database backup"
+    abandonados: "lists abandoned claims"
+    restaurar: "gives an abandoned claim back to its owner"
+
+# Names of the roles in messages. In commands, always use the original lowercase names.
+cargo:
+  dono: "<gold>Owner</gold>"
+  administrador: "<red>Administrator</red>"
+  moderador: "<#00bfff>Moderator</#00bfff>"
+  construtor: "<yellow>Builder</yellow>"
+  membro: "<#00fb9a>Member</#00fb9a>"
+  visitante: "<gray>Visitor</gray>"
+
+# The item that /protect gives.
+ferramenta:
+  nome: "<gradient:#d600d6:#ffe94d>Protection Shovel"
+  descricao: "<gray>Right-click two corners."
+  entregue: "<#00fb9a>You received the Protection Shovel."
+  ja-tem: "<gray>You already have a Protection Shovel."
+  sem-espaco: "<red>Your inventory is full."
+  aguarde: "<red>Wait a minute before asking for another Protection Shovel."
+
+selecao:
+  # <x> <z>
+  primeiro-canto: "<#00fb9a>First corner of the claim set. <gray>Right-click to set the second corner."
+  outro-canto: "<gray>The first corner is still marked. Click somewhere else for the second one."
+  # <preco>
+  preco: "<gray>Each square block costs <white><preco></white>."
+  # <terreno>
+  ocupado: "<red>This place already belongs to the claim <white><terreno></white>."
+  cancelada: "<#00fb9a>Claim selection canceled."
+  nenhuma: "<gray>You have nothing selected."
+
+terreno:
+  desativado: "<red>Claims are turned off on this server."
+  fora: "<red>You are not inside a claim."
+  nao-e-seu: "<red>This claim is not yours."
+  cargo-insuficiente: "<red>Your role in this claim does not allow that."
+  salvando: "<yellow>The last change to this claim is still being saved. Try again."
+  comprometido: "<red>This claim is being auctioned or has installments left to pay. Wait until that ends."
+  # All of them accept <largura> <comprimento> <blocos>, the size of the marked area.
+  problema:
+    mundo: "You cannot create claims in this world."
+    # <lado>
+    estreito: "The area is <largura>×<comprimento> blocks, and each side needs at least <lado>."
+    # <maximo>
+    grande: "The area has <blocos> blocks (<largura>×<comprimento>), and the limit is <maximo>."
+    # <quantidade>
+    quantidade: "You already have the maximum of <quantidade> claims."
+    # <saldo>
+    saldo: "Your claims would go over your balance of <saldo> blocks. See /claim balance."
+    sobreposicao: "The area runs into another claim."
+    subterreno: "A subclaim would be left outside. Delete the subclaim first."
+    comprometido: "This claim is being auctioned or has installments left to pay."
+    nome: "The owner already has a claim with this name."
+  criar:
+    como: "<gray>Holding the Protection Shovel, right-click two opposite corners. If you do not have one, use <click:run_command:'/proteger'><#00bfff>/protect</#00bfff></click>."
+    # <terreno>
+    nome-escolhido: "<#00fb9a>Your next claim will be called <white><terreno></white>."
+    # <motivo>
+    recusado: "<red><motivo>"
+    # <terreno> <blocos>
+    sucesso: "<#00fb9a>You claimed <white><terreno></white> using ■ <blocos> blocks.<newline><gray>Inside it, use <click:suggest_command:'/terreno nome '><#00bfff>/claim name</#00bfff></click> to rename it and <click:suggest_command:'/trust '><#00bfff>/trust</#00bfff></click> to invite someone."
+  deletar:
+    # <terreno>
+    confirmar: "<yellow>Delete <white><terreno></white>? This cannot be undone. <click:run_command:'/terreno deletar confirmar'><red><u>[Confirm]</u></red></click>"
+    nada-a-confirmar: "<red>There is no deletion to confirm. Use /claim delete inside the claim."
+    # <terreno>
+    sucesso: "<#00fb9a>Claim <white><terreno></white> deleted."
+  info:
+    # <terreno> <id>
+    titulo: "<#00fb9a>▼ Claim <white><terreno></white> <dark_gray>#<id>"
+    # <descricao>
+    descricao: "<gray><italic><descricao>"
+    # <dono>
+    dono: "<gray>Owner: <white><dono>"
+    # <largura> <comprimento> <blocos> <x1> <z1> <x2> <z2>
+    area: "<gray>Area: <#00fb9a>■ <blocos> (<largura>×<comprimento>)</#00fb9a>, from <x1>, <z1> to <x2>, <z2>"
+    # <nivel> <area>
+    nivel: "<gray>Level: <white><nivel></white>, up to <area> blocks"
+    # <membros> <maximo-membros> <subterrenos> <maximo-subterrenos>
+    pessoas: "<gray>Members: <white><membros></white> of <maximo-membros>. Subclaims: <white><subterrenos></white> of <maximo-subterrenos>"
+    # <cargo>
+    seu-cargo: "<gray>Your role here: <cargo>"
+    # <data>
+    criado: "<gray>Created on <white><data>"
+  listar:
+    vazio: "<gray>You have no claims yet."
+    # <jogador> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Claims of <jogador> (<quantidade> of <maximo>):"
+    # Only shown when the saldo module is on. <usados> <saldo>
+    saldo: "<gray>Blocks used: <white><usados></white> of <saldo> <click:run_command:'/terreno saldo'><#00bfff><u>[Details]</u></#00bfff></click>"
+    # <opcoes>
+    ordem: "<white> (<opcoes>)"
+    # <opcao>
+    ordem-atual: "<#00fb9a><u><opcao></u>"
+    ordem-outra: "<white><hover:show_text:'Clique para ordenar assim'><opcao></hover>"
+    por:
+      mundo: "world"
+      tamanho: "size"
+      subterrenos: "subclaims"
+      nome: "name"
+    # <mundo> <terreno> <x> <z> <blocos> <largura> <comprimento> <subterrenos> <membros>
+    linha: "<#00bfff><hover:show_text:'O mundo, o nome e o centro do terreno'>○ <mundo>/<terreno> (<x>, <z>)</hover></#00bfff>  <#00fb9a><hover:show_text:'Blocos usados'>■ <blocos> (<largura>×<comprimento>)</hover>  <hover:show_text:'Subterrenos'>◇ <subterrenos></hover>  <hover:show_text:'Membros'>☻ <membros></hover>"
+    # <pagina> <paginas> <anterior> <proxima> <numeros>
+    paginas: "<#00fb9a>Page <white><pagina></white>/<paginas> <anterior><proxima><white>(<numeros>)"
+    anterior: "<white>◄ "
+    proxima: "<white>► "
+    # <opcao>
+    pagina-atual: "<#00fb9a><opcao>"
+    pagina-outra: "<white><opcao>"
+  mapa:
+    # <distancia>
+    vazio: "<gray>There are no claims within <distancia> blocks."
+    # <quantidade>
+    mostrando: "<#00fb9a>Showing <quantidade> claim(s): <gray><yellow>yellow</yellow> is yours, <green>green</green> is where you are a member, <red>red</red> belongs to someone else."
+  nome:
+    # <terreno>
+    sucesso: "<#00fb9a>The claim is now called <white><terreno></white>."
+    invalido: "<red>Use up to 32 characters: letters, numbers, spaces, hyphens, apostrophes and underscores."
+    # <terreno>
+    repetido: "<red>You already have a claim called <terreno>."
+  descricao:
+    sucesso: "<#00fb9a>Description updated."
+    removida: "<#00fb9a>Description removed."
+    # <maximo>
+    longa: "<red>The description can have up to <maximo> characters."
+  tamanho:
+    # <motivo>
+    recusado: "<red><motivo>"
+    sumiria: "<red>The claim does not have that many blocks to take away."
+    # <direcoes>
+    direcao: "<red>Directions: <direcoes>."
+    # <terreno> <blocos> <largura> <comprimento>
+    expandido: "<#00fb9a><white><terreno></white> now has ■ <blocos> blocks (<largura>×<comprimento>)."
+    reduzido: "<#00fb9a><white><terreno></white> now has ■ <blocos> blocks (<largura>×<comprimento>). What was left outside is no longer protected."
+  nivel:
+    # <nivel>
+    maximo: "<gray>This claim is already at the highest level: <white><nivel></white>."
+    # <nivel> <proximo> <area> <membros> <subterrenos>
+    proximo: "<#00fb9a>From <white><nivel></white> to <white><proximo></white>: <gray>up to <area> blocks, <membros> members and <subterrenos> subclaims."
+    # <dias>
+    falta-tempo: "<red>The claim needs to exist for <dias> more day(s)."
+    # <experiencia> <atual>
+    falta-experiencia: "<red>You need <experiencia> experience levels and have <atual>."
+    # <proximo> <experiencia>
+    confirmar: "<yellow>Upgrading uses <white><experiencia></white> of your experience levels. <click:run_command:'/terreno evoluir confirmar'><#00fb9a><u>[Upgrade]</u></#00fb9a></click>"
+    # <proximo> <experiencia> <preco>
+    confirmar-pago: "<yellow>Upgrading costs <white><preco></white> and uses <white><experiencia></white> of your experience levels. <click:run_command:'/terreno evoluir confirmar'><#00fb9a><u>[Upgrade]</u></#00fb9a></click>"
+    # <nivel>
+    recurso: "<red>This unlocks at level <white><nivel></white>. <gray>Use <#00bfff>/claim upgrade</#00bfff>."
+    # <terreno> <nivel>
+    sucesso: "<#00fb9a><white><terreno></white> is now <white><nivel></white>! <gray>Use <#00bfff>/claim expand</#00bfff> to grow."
+  transferir:
+    # <jogador>
+    offline: "<red><white><jogador></white> needs to be online to receive the claim."
+    ja-e-dono: "<red><white><jogador></white> already owns this claim."
+    # <terreno> <jogador>
+    confirmar: "<yellow>Give <white><terreno></white> to <white><jogador></white>? You lose access to it. <click:run_command:'/terreno transferir confirmar'><red><u>[Confirm]</u></red></click>"
+    # <jogador>
+    aguardando: "<gray>Waiting for <white><jogador></white> to accept."
+    # <jogador> <terreno> <blocos>
+    oferta: "<#00fb9a><white><jogador></white> wants to give you the claim <white><terreno></white> (■ <blocos> blocks). <click:run_command:'/terreno transferencia aceitar'><u>[Accept]</u></click> <click:run_command:'/terreno transferencia recusar'><red><u>[Decline]</u></red></click>"
+    sem-oferta: "<red>Nobody is giving you a claim, or time ran out."
+    # <terreno>
+    recebido: "<#00fb9a>The claim <white><terreno></white> is now yours."
+    # <terreno> <jogador>
+    sucesso: "<#00fb9a>The claim <white><terreno></white> now belongs to <white><jogador></white>."
+    recusou: "<gray>You declined the claim."
+    # <jogador>
+    foi-recusado: "<red><white><jogador></white> declined the claim."
+    # All of them accept <jogador> <terreno>.
+    problema:
+      quantidade: "<red><jogador> already has the maximum number of claims."
+      saldo: "<red><jogador> does not have enough blocks for this claim."
+      nome: "<red><jogador> already has a claim called <terreno>. Rename it first."
+      comprometido: "<red><terreno> is being auctioned or has installments left to pay."
+  abandonar:
+    # <terreno> <dias>
+    confirmar: "<yellow>Abandon <white><terreno></white>? The land becomes free for anyone. For <dias> days, only the staff can bring the claim back. <click:run_command:'/terreno abandonar confirmar'><red><u>[Confirm]</u></red></click>"
+    # <terreno>
+    sucesso: "<#00fb9a>You abandoned <white><terreno></white>."
+
+membro:
+  desativado: "<red>Members are turned off on this server."
+  # <cargos>
+  cargo-desconhecido: "<red>Roles: <cargos>."
+  # <cargo>
+  cargo-alto: "<red>You cannot change the role <cargo>."
+  # <jogador>
+  nao-participa: "<red><white><jogador></white> does not belong to this claim."
+  e-o-dono: "<red><white><jogador></white> is the owner of the claim."
+  # <jogador> <cargo>
+  no-topo: "<red><white><jogador></white> already has the highest role."
+  no-fundo: "<red><white><jogador></white> already has the lowest role. To remove someone from the claim, use /claim member remove."
+  # <jogador> <cargo>
+  cargo-mudou: "<#00fb9a><white><jogador></white> is now <cargo>."
+  # <terreno> <cargo>
+  voce-mudou: "<#00fb9a>You are now <cargo> in the claim <white><terreno></white>."
+  # <jogador> <terreno>
+  removido: "<#00fb9a><white><jogador></white> no longer belongs to <white><terreno></white>."
+  saiu: "<gray><white><jogador></white> left the claim <white><terreno></white>."
+  # <terreno>
+  voce-saiu: "<gray>You no longer belong to the claim <white><terreno></white>."
+  sair:
+    dono: "<red>You are the owner. Use /claim transfer or /claim abandon."
+    nao-participa: "<red>You do not belong to this claim."
+    # <terreno>
+    confirmar: "<yellow>Leave <white><terreno></white>? To come back, you need another invite. <click:run_command:'/terreno sair confirmar'><red><u>[Leave]</u></red></click>"
+  listar:
+    # <terreno> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Members of <white><terreno></white> (<quantidade> of <maximo>):"
+    # <jogador> <cargo>
+    linha: "<white> ☻ <jogador> <dark_gray>-</dark_gray> <cargo>"
+    convidado: "<gray> ☻ <jogador> <dark_gray>-</dark_gray> <cargo> <dark_gray>(unanswered invite)"
+
+convite:
+  # <terreno> <jogador> <cargo> <horas> <aceitar> <recusar>
+  recebido: "<#00fb9a><white><jogador></white> invited you to the claim <white><terreno></white> as <cargo>. <gray>Valid for <horas> h.</gray> <aceitar> <recusar>"
+  botao-aceitar: "<#00fb9a><u>[Accept]</u>"
+  botao-recusar: "<red><u>[Decline]</u>"
+  nenhum: "<gray>You have no invites."
+  inexistente: "<red>That invite no longer exists."
+  # <jogador> <cargo>
+  enviado: "<#00fb9a>Invite sent to <white><jogador></white> as <cargo>."
+  offline: "<gray>They are not online and will see the invite when they join."
+  # <jogador>
+  nao-enviado: "<red>There is no unanswered invite for <white><jogador></white>."
+  cancelado: "<#00fb9a>The invite for <white><jogador></white> was canceled."
+  # <terreno> <cargo>
+  aceito: "<#00fb9a>You are now <cargo> in the claim <white><terreno></white>."
+  # <terreno>
+  recusado: "<gray>You declined the invite to <white><terreno></white>."
+  sem-vaga: "<red><white><terreno></white> already has the maximum number of members."
+  foi-cancelado: "<gray>The invite to the claim <white><terreno></white> was canceled."
+  expirou: "<gray>The invite to the claim <white><terreno></white> expired."
+  # <jogador> <terreno>
+  foi-aceito: "<#00fb9a><white><jogador></white> joined the claim <white><terreno></white>."
+  foi-recusado: "<gray><white><jogador></white> declined the invite to <white><terreno></white>."
+  expirou-enviado: "<gray>The invite for <white><jogador></white> to <white><terreno></white> expired without an answer."
+  # <jogador>
+  problema:
+    ja-participa: "<red><white><jogador></white> already belongs to this claim."
+    ja-convidado: "<red><white><jogador></white> already has an unanswered invite."
+    muitos: "<red>This claim has too many unanswered invites. Cancel one with /claim member cancel."
+    lotado: "<red>There are no member slots left, counting unanswered invites. Raising the claim level opens more slots."
+  historico:
+    vazio: "<gray>This claim has never sent invites."
+    # <terreno>
+    titulo: "<#00fb9a>▼ Latest invites of <white><terreno></white>:"
+    # <data> <jogador> <cargo> <autor> <estado>
+    linha: "<gray><data> <white><jogador></white> as <cargo>, by <autor>: <estado>"
+  estado:
+    pendente: "<yellow>unanswered"
+    aceito: "<#00fb9a>accepted"
+    recusado: "<red>declined"
+    cancelado: "<gray>canceled"
+    expirado: "<gray>expired"
+
+permissao:
+  # <lugar>
+  titulo: "<#00fb9a>▼ Permissions in <white><lugar></white>:"
+  # <alvo> <permissoes>
+  linha: "<white><alvo></white><dark_gray>:</dark_gray> <permissoes>"
+  # <permissao>
+  permitida: "<#00fb9a>✔<permissao></#00fb9a>"
+  negada: "<dark_gray>✘<permissao></dark_gray>"
+  # <permissoes>
+  desconhecida: "<red>Permissions: <permissoes>."
+  valor-desconhecido: "<red>Use allow, deny or default."
+  voce-nao-tem: "<red>You cannot give a permission that you do not have yourself."
+  # <alvo> <permissao> <lugar>
+  mudou-permitir: "<#00fb9a>In <white><lugar></white>, <alvo> can now: <white><permissao></white>."
+  mudou-negar: "<#00fb9a>In <white><lugar></white>, <alvo> can no longer: <white><permissao></white>."
+  mudou-padrao: "<#00fb9a>In <white><lugar></white>, <alvo> is back to the default for: <white><permissao></white>."
+
+
+# /claim who
+quem:
+  # <lugar> <quantidade>
+  titulo: "<#00fb9a>▼ Who has access to <white><lugar></white> <gray>(<quantidade>)"
+  # <lugar> <terreno>
+  titulo-restrito: "<#00fb9a>▼ Who has access to <white><lugar></white>, <gray>a restricted place in <terreno>"
+  titulo-alugado: "<#00fb9a>▼ Who has access to <white><lugar></white>, <gray>a rented place in <terreno>"
+  # <cargo> <nomes>
+  cargo:
+    dono: "<dark_gray>┏</dark_gray> <gold>★</gold> <cargo><dark_gray>:</dark_gray> <nomes>"
+    administrador: "<dark_gray>┣</dark_gray> <red>⬆</red> <cargo><dark_gray>:</dark_gray> <nomes>"
+    moderador: "<dark_gray>┣</dark_gray> <#00bfff>⚖</#00bfff> <cargo><dark_gray>:</dark_gray> <nomes>"
+    construtor: "<dark_gray>┣</dark_gray> <yellow>⛏</yellow> <cargo><dark_gray>:</dark_gray> <nomes>"
+    membro: "<dark_gray>┣</dark_gray> <#00fb9a>⌂</#00fb9a> <cargo><dark_gray>:</dark_gray> <nomes>"
+  # <nomes>
+  regra-propria: "<dark_gray>┣</dark_gray> <light_purple>✎ With their own rules</light_purple><dark_gray>:</dark_gray> <nomes>"
+  autorizados: "<dark_gray>┣</dark_gray> <light_purple>✎ Allowed here</light_purple><dark_gray>:</dark_gray> <nomes>"
+  # <subterreno> <nomes>
+  inquilino: "<dark_gray>┣</dark_gray> <aqua>⚑ Rents <subterreno></aqua><dark_gray>:</dark_gray> <nomes>"
+  convidados: "<dark_gray>┣</dark_gray> <green>✉ May visit</green><dark_gray>:</dark_gray> <nomes>"
+  bloqueados: "<dark_gray>┣</dark_gray> <dark_red>✖ Kept out</dark_red><dark_gray>:</dark_gray> <nomes>"
+  # <cargos>
+  vazios: "<dark_gray>┗ <gray>Nobody yet as <cargos>."
+  # <jogador>
+  nome: "<gray><jogador></gray>"
+  # For people who are online now. <jogador>
+  nome-aqui: "<white><jogador></white>"
+  # For people whose permissions differ from their role. <jogador>
+  nome-regra: "<white><jogador></white><light_purple>✎</light_purple>"
+  # <quantidade>
+  mais: "<gray>and <quantidade> more"
+  # <permissoes>
+  pode: "<gray>Here they can:<newline><permissoes>"
+  botoes: "<gray>Hover over a role to see what it can do. <click:suggest_command:'/terreno membro adicionar '><#00fb9a><u>[Invite]</u></#00fb9a></click> <click:run_command:'/terreno permissao'><#00bfff><u>[Permissions]</u></#00bfff></click>"
+  botoes-sub: "<gray>Hover over a role to see what it can do. <click:suggest_command:'/terreno sub autorizar '><#00fb9a><u>[Allow someone]</u></#00fb9a></click>"
+
+# /claim balance
+saldo:
+  # <jogador>
+  titulo: "<#00fb9a>▼ Blocks of <white><jogador></white>"
+  # <barra> <usados> <total> <terrenos>
+  barra: "<barra> <hover:show_text:'Click to see your claims'><click:run_command:'/terreno listar tamanho'><white><usados></white> <gray>of <total> in use, in <terrenos> claim(s)</gray></click></hover>"
+  # <cheia> <vazia>
+  barra-cor: "<dark_gray>[</dark_gray><gradient:#00fb9a:#00bfff><cheia></gradient><dark_gray><vazia>]</dark_gray>"
+  barra-passou: "<dark_gray>[</dark_gray><red><cheia></red><dark_gray><vazia>]</dark_gray>"
+  # <blocos>
+  inicial: "<gray>To start with: <white><blocos>"
+  # <blocos> <por-hora> <maximo>
+  tempo: "<gray>By playing: <white><blocos></white> <dark_gray>(<por-hora> more per hour, up to <maximo>)"
+  tempo-completo: "<gray>By playing: <white><blocos></white> <dark_gray>(the maximum)"
+  comprados: "<gray>Bought: <white><blocos>"
+  recebidos: "<gray>Received: <white><blocos>"
+  retirados: "<gray>Taken by the staff: <red>-<blocos>"
+  # <blocos> <lado>
+  livres: "<#00fb9a>Free: <white><blocos></white>. <gray>Enough for a <lado>×<lado> claim."
+  livres-poucos: "<yellow>Free: <white><blocos></white>. <gray>Not enough for another claim yet."
+  # <blocos>
+  passou: "<yellow>Your claims are <white><blocos></white> over your balance. <gray>Nobody takes anything from you, but they only grow once you have free blocks."
+  # <quantidade>
+  sem-limite: "<gray><quantidade> claim(s) with no area limit do not use blocks."
+  botoes: "<click:run_command:'/terreno listar tamanho'><#00bfff><u>[My claims]</u></#00bfff></click>"
+  botoes-loja: "<click:run_command:'/terreno listar tamanho'><#00bfff><u>[My claims]</u></#00bfff></click> <click:run_command:'/terreno comprar blocos'><#00fb9a><u>[Buy blocks]</u></#00fb9a></click>"
+  # <jogador> <blocos> <total>
+  admin-deu: "<#00fb9a><jogador> received <blocos> blocks and now has <total>."
+  admin-tirou: "<#00fb9a><jogador> lost <blocos> blocks and now has <total>."
+  # <blocos>
+  voce-recebeu: "<#00fb9a>The staff gave you <white><blocos></white> blocks. <click:run_command:'/terreno saldo'><#00bfff><u>[Details]</u></#00bfff></click>"
+
+# /claim rules. For each name, "on" means that it can happen.
+regras:
+  # <terreno>
+  titulo: "<#00fb9a>▼ What can happen in <white><terreno></white>:"
+  # <estado> <nome> <explicacao> <propria>
+  linha: "<estado> <hover:show_text:'<explicacao>'><white><nome></white></hover><propria>"
+  # Also <regra> <valor>, the value the click chooses.
+  clicavel: "<click:run_command:'/terreno regras <regra> <valor>'><estado> <hover:show_text:'<explicacao><newline><yellow>Click to change'><white><nome></white></hover></click><propria>"
+  travada: "<estado> <hover:show_text:'<explicacao><newline><red>Only the staff can change it'><gray><nome></gray></hover> <dark_gray>(locked)"
+  ligada: "<#00fb9a>[yes]</#00fb9a>"
+  desligada: "<red>[no]</red>"
+  mudada: " <dark_gray>(changed by you or an administrator)"
+  igual: ""
+  rodape: "<gray>Click to change. To reset a rule: <white>/claim rules [rule] default</white>."
+  rodape-membro: "<gray>Only the owner and the administrators of the claim can change the rules."
+  # <terreno> <nome>
+  ligou: "<#00fb9a>In <white><terreno></white>, now allowed: <white><nome></white>."
+  desligou: "<#00fb9a>In <white><terreno></white>, no longer allowed: <white><nome></white>."
+  # <nome>
+  nao-muda: "<red>The staff locked this rule: <white><nome></white>."
+  # <terreno>
+  pvp-ligado: "<red>⚔ PvP was turned on in <white><terreno></white>. Watch out."
+  pvp-desligado: "<#00fb9a>PvP was turned off in <white><terreno></white>."
+  nome:
+    pvp: "Players fighting"
+    monstros: "Monsters spawning"
+    animais: "Animals spawning"
+    explosoes: "Explosions breaking blocks"
+    fogo: "Fire spreading"
+    criaturas: "Creatures changing blocks"
+    plantas: "Plants growing"
+    folhas: "Loose leaves decaying"
+    gelo: "Ice and snow changing"
+    fome: "Getting hungry"
+    queda: "Getting hurt by falling"
+    perolas: "Visitors arriving with pearls"
+    mapa: "Showing on the browser map"
+  explicacao:
+    pvp: "Both players need to be where fighting is allowed."
+    monstros: "Spawners and eggs keep working."
+    animais: "Breeding animals keeps working."
+    explosoes: "Only the ones from inside or from someone who can break. A rented place is always protected."
+    fogo: "Burns blocks and jumps from one to another. A rented place is always protected."
+    criaturas: "Endermen, withers and others. A rented place is always protected."
+    plantas: "Crops, trees, vines and mushrooms. Bone meal always works."
+    folhas: "The ones left without a log nearby."
+    gelo: "Melting near light and forming in the cold."
+    fome: "When off, nobody loses food here."
+    queda: "When off, nobody gets hurt by falling here."
+    perolas: "Chorus fruit counts too. People who can open doors here always arrive."
+    mapa: "Needs a map plugin on the server."
+
+# The card of each claim on the browser map. Colors do not show here.
+mapa-web:
+  camada-terrenos: "Claims"
+  camada-vendas: "Claims for sale"
+  # <terreno> <dono>
+  titulo: "<terreno>, by <dono>"
+  dono: "Claim of <dono>"
+  # <largura> <comprimento> <blocos> <nivel>
+  tamanho: "<nivel>, <largura>×<comprimento> (<blocos> blocks)"
+  # <quantidade> <nomes>
+  membros: "Members: <quantidade>"
+  membros-nomes: "Members: <nomes>"
+  # <acesso>
+  visitas: "Visits: <acesso>"
+  # <nota> <quantidade>
+  nota: "Rated <nota> in <quantidade> review(s)"
+  # <preco> <id>
+  venda: "For sale for <preco>. In game: /claim market view <id>"
+  leilao: "Being auctioned, next bid from <preco>. In game: /claim market view <id>"
+
+# /claim fly
+voo:
+  ligado: "<#00fb9a>Flying is on. <gray>In your claims, press jump twice. Outside them, you come down without getting hurt."
+  desligado: "<gray>Flying is off."
+  pode: "<#00fb9a>You can fly here"
+  acabou: "<yellow>Flying ended. You will come down without getting hurt."
+  nao-participa: "<red>You can only fly in claims you belong to."
+  # <nivel>
+  nivel: "<red>This claim unlocks flying at level <white><nivel></white>. <click:run_command:'/terreno evoluir'><#00bfff><u>[Upgrade]</u></#00bfff></click>"
+  combate: "<red>You are in combat. Wait a little before flying."
+
+# /claim tutorial, which shows up by itself for people who create their first claim.
+tutorial:
+  # <progresso> <titulo>
+  titulo: "<progresso> <white><bold><titulo></bold></white>"
+  feito: "<#00fb9a>●</#00fb9a>"
+  falta: "<dark_gray>○</dark_gray>"
+  # <acao> <proximo>
+  botoes: "<acao>  <proximo>"
+  # <passo>
+  proximo: "<click:run_command:'/terreno tutorial <passo>'><#00bfff><u>[Next]</u></#00bfff></click>"
+  terminar: "<click:run_command:'/terreno tutorial <passo>'><#00bfff><u>[Finish]</u></#00bfff></click>"
+  fim: "<#00fb9a>Done! <gray>To see everything you can do, use <click:run_command:'/terreno ajuda'><#00bfff>/claim help</#00bfff></click>. To go through these steps again, <white>/claim tutorial</white>."
+  passo:
+    limites:
+      titulo: "Your claim is protected"
+      texto: "<gray>Only you can build, break and open chests in here. To see where it ends, show the borders."
+      acao: "<click:run_command:'/terreno mapa'><#00fb9a><u>[Show the borders]</u></#00fb9a></click>"
+    amigos:
+      titulo: "Bring your friends"
+      texto: "<gray>Whoever you invite comes in with a role, and you can change it any time. <white>/claim who</white> shows everyone who has access."
+      acao: "<click:suggest_command:'/trust '><#00fb9a><u>[Invite someone]</u></#00fb9a></click>"
+    regras:
+      titulo: "Choose the rules"
+      texto: "<gray>PvP, monsters, fire, hunger: in here, you decide."
+      acao: "<click:run_command:'/terreno regras'><#00fb9a><u>[See the rules]</u></#00fb9a></click>"
+    crescer:
+      titulo: "Make the claim grow"
+      texto: "<gray>You earn blocks while you play. Use them to <white>expand</white> or to create another claim. When you <white>upgrade</white>, more people fit in and new features show up."
+      acao: "<click:run_command:'/terreno saldo'><#00fb9a><u>[See my blocks]</u></#00fb9a></click>"
+    visitas:
+      titulo: "Welcome visitors"
+      texto: "<gray>Mark where people arrive and open the claim when it is ready. Nobody can touch anything."
+      acao: "<click:run_command:'/terreno entrada'><#00fb9a><u>[Arrive here]</u></#00fb9a></click> <click:run_command:'/terreno acesso publico'><#00fb9a><u>[Open to everyone]</u></#00fb9a></click>"
+    menu:
+      titulo: "Everything in one place"
+      texto: "<gray>No need to memorize commands: <white>/claim</white> opens a menu with all of this and much more."
+      acao: "<click:run_command:'/terreno'><#00fb9a><u>[Open the menu]</u></#00fb9a></click>"
+
+sub:
+  fora: "<red>You are not inside a subclaim."
+  # <subterreno> <maximo>
+  problema:
+    fora: "<red>The subclaim needs to be entirely inside the claim."
+    sobreposicao: "<red>The area runs into another subclaim. To separate floors, change the height of the other one with /claim sub height."
+    quantidade: "<red>This claim already has the maximum of <maximo> subclaims. Raising the level unlocks more."
+    nome: "<red>This claim already has a subclaim called <white><subterreno></white>."
+  criar:
+    # <subterreno> <terreno>
+    como: "<#00fb9a>Creating the subclaim <white><subterreno></white>. <gray>With the Protection Shovel, right-click two corners inside <white><terreno></white>."
+    # <terreno>
+    fora: "<red>Click inside <white><terreno></white>. <gray>To give up, use <click:run_command:'/terreno cancelar'><#00bfff>/claim cancel</#00bfff></click>."
+    # <subterreno>
+    primeiro-canto: "<#00fb9a>First corner of <white><subterreno></white> set. <gray>Right-click to set the second one."
+    # <subterreno> <blocos>
+    sucesso: "<#00fb9a>Subclaim <white><subterreno></white> created with ■ <blocos> blocks.<newline><gray>Inside it, use <click:run_command:'/terreno sub restrito sim'><#00bfff>/claim sub restricted yes</#00bfff></click> to let in only the people you allow."
+  listar:
+    vazio: "<gray>This claim has no subclaims."
+    # <terreno> <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Subclaims of <white><terreno></white> (<quantidade> of <maximo>):"
+    # <subterreno> <x> <z> <blocos>
+    linha: "<#00bfff>◇ <subterreno> (<x>, <z>)</#00bfff>  <#00fb9a>■ <blocos>"
+  info:
+    # <subterreno> <terreno>
+    titulo: "<#00fb9a>▼ Subclaim <white><subterreno></white> of <terreno>"
+    # <x1> <z1> <x2> <z2> <de> <ate>
+    area: "<gray>From <x1>, <z1> to <x2>, <z2>. Height: <de> to <ate>"
+    restrito: "<yellow>Restricted: only the owner, the administrators and people who were allowed can change things here."
+    # <jogadores>
+    autorizados: "<gray>Allowed: <white><jogadores>"
+  # <subterreno>
+  renomeado: "<#00fb9a>The subclaim is now called <white><subterreno></white>."
+  altura:
+    invalida: "<red>Give two heights, from lowest to highest, such as 60 70. You can also use bottom and top."
+    # <subterreno> <de> <ate>
+    sucesso: "<#00fb9a><white><subterreno></white> now goes from <de> to <ate>."
+  # <subterreno>
+  restrito:
+    ligado: "<#00fb9a><white><subterreno></white> is now restricted. <gray>Use <#00bfff>/claim sub allow</#00bfff> to let someone in."
+    desligado: "<#00fb9a><white><subterreno></white> follows the claim roles again."
+  # <jogador> <subterreno>
+  autorizado: "<#00fb9a><white><jogador></white> can do everything in <white><subterreno></white>."
+  desautorizado: "<#00fb9a><white><jogador></white> no longer has their own permissions in <white><subterreno></white>."
+  deletar:
+    # <subterreno>
+    confirmar: "<yellow>Delete the subclaim <white><subterreno></white>? Its permissions are lost. <click:run_command:'/terreno sub deletar confirmar'><red><u>[Confirm]</u></red></click>"
+    sucesso: "<#00fb9a>Subclaim <white><subterreno></white> deleted."
+
+dinheiro:
+  # <preco>
+  pagou: "<gray>You paid <white><preco></white>."
+  # <preco> <saldo>
+  falta: "<red>This costs <white><preco></white>, and you have <white><saldo></white>."
+  sem-economia: "<red>This is paid, and the server has no economy. Tell the staff."
+  recusado: "<red>The payment was refused. Nothing changed."
+
+loja:
+  titulo: "<#00fb9a>▼ Shop: <gray>area, slots and subclaims apply to the claim you are in."
+  # <item> <preco> <comprar>
+  linha: "<#00bfff>● <white><item></white> <dark_gray>-</dark_gray> <yellow><preco></yellow> <comprar>"
+  botao: "<#00fb9a><u>[Buy]</u>"
+  # <quantidade>
+  item:
+    area: "+<quantidade> blocks of maximum area"
+    membros: "+<quantidade> member slot(s)"
+    subterrenos: "+<quantidade> subclaim(s)"
+    terrenos: "+<quantidade> claim(s) for you"
+    blocos: "+<quantidade> blocks in your balance"
+  # <itens>
+  inexistente: "<red>The shop sells: <itens>."
+  # <maximo> <comprado>
+  maximo: "<red>You can buy up to <maximo>, and you already bought <comprado>."
+  # <item> <preco>
+  confirmar: "<yellow>Buy <white><item></white> for <white><preco></white>? <click:run_command:'/terreno comprar confirmar'><#00fb9a><u>[Buy]</u></#00fb9a></click>"
+  comprou: "<#00fb9a>You bought <white><item></white> for <white><preco></white>."
+
+# The money the members save for the claim.
+cofre:
+  # <terreno> <valor>
+  titulo: "<#00fb9a>▼ Vault of <white><terreno></white>: <yellow><valor>"
+  # <valor> <jogador> <data>
+  entrou: "<green>+ <valor></green> <gray><jogador>, <data>"
+  saiu: "<red>- <valor></red> <gray><jogador>, <data>"
+  vazio: "<gray>Nobody has put anything here yet."
+  # <retirar>
+  botoes: "<click:suggest_command:'/terreno cofre depositar '><hover:show_text:'Type the amount'><#00fb9a><u>[Deposit]</u></#00fb9a></hover></click> <retirar>"
+  botao-retirar: "<click:suggest_command:'/terreno cofre retirar '><hover:show_text:'Type the amount'><#00bfff><u>[Withdraw]</u></#00bfff></hover></click>"
+  # <valor> <terreno>
+  depositou: "<#00fb9a>You put <yellow><valor></yellow> in the vault of <white><terreno></white>."
+  retirou: "<#00fb9a>You took <yellow><valor></yellow> from the vault of <white><terreno></white>."
+  # <valor> <terreno> <jogador>
+  alguem-depositou: "<gray><white><jogador></white> put <yellow><valor></yellow> in the vault of <white><terreno></white>."
+  alguem-retirou: "<gray><white><jogador></white> took <yellow><valor></yellow> from the vault of <white><terreno></white>."
+  # <cargo>
+  cargo: "<red>Only <cargo> or higher can take money from the vault."
+  # <valor>
+  falta: "<red>The vault does not have <white><valor></white>."
+  valor-invalido: "<red>The amount needs to be more than zero."
+
+# The chat of the people who belong to a claim.
+chat:
+  # <terreno> <jogador> <cargo> <texto>
+  linha: "<dark_gray>[<#00fb9a><terreno></#00fb9a>]</dark_gray> <white><hover:show_text:'<cargo>'><jogador></hover></white><dark_gray>:</dark_gray> <#b8f5dc><texto>"
+  onde: "<red>Go to the claim you want to talk to. After the first message, you can keep talking from far away."
+  # <terreno>
+  ligado: "<#00fb9a>What you write now only goes to <white><terreno></white>. <click:run_command:'/terreno chat'><#00bfff><u>[Back to normal]</u></#00bfff></click>"
+  desligado: "<#00fb9a>What you write goes to everyone again."
+  saiu-do-terreno: "<yellow>You no longer belong to that claim, so the message was not sent. Your next message goes to everyone."
+
+aluguel:
+  # <subterreno>
+  ocupado: "<red><white><subterreno></white> is rented. Wait for the contract to end or use /claim rent cancel."
+  sem-contrato: "<gray>Nobody is renting <white><subterreno></white>."
+  terreno-alugado: "<red>This claim has tenants. End the contracts first, with /claim rent cancel."
+  nao-e-seu: "<red>This contract is not yours."
+  # <jogador>
+  tem-contrato: "<red><white><jogador></white> rents a place in this claim. End the contract first."
+  autorizar-outro: "<red>They already have access."
+  sim-ou-nao: "<red>Answer with yes or no."
+  # <minimo> <maximo>
+  prazo-invalido: "<red>Use daily, weekly, biweekly, monthly or an interval such as 12h or 10d, from <minimo> to <maximo>."
+  # <maximo>
+  preco-invalido: "<red>The price can be up to <maximo>."
+  cobrancas-invalidas: "<red>Use 1 to <maximo> charges, or forever for no end date."
+  cobrancas-sem-indeterminado: "<red>Use 1 to <maximo> charges."
+  caucao-invalida: "<red>With that price, the deposit can be up to <maximo>."
+  regras-longas: "<red>The rules can have up to <maximo> letters."
+  # <permissoes>
+  permissao-invalida: "<red>Choose one of these permissions: <permissoes>."
+  # <subterreno> <preco> <prazo>
+  oferecido: "<#00fb9a><white><subterreno></white> is for rent for <white><preco></white> every <white><prazo></white>. <click:run_command:'/terreno aluguel contrato'><#00bfff><u>[See the terms]</u></#00bfff></click>"
+  # <jogador> <subterreno> <tempo>
+  proposto: "<#00fb9a>Offer for <white><subterreno></white> sent to <white><jogador></white>, who has <white><tempo></white> to answer."
+  # <subterreno>
+  retirado: "<#00fb9a><white><subterreno></white> is no longer for rent. A running contract lasts until its agreed end or, if it has no end date, until the next due date."
+  condicoes: "<#00fb9a>The terms of <white><subterreno></white> changed. <click:run_command:'/terreno aluguel contrato'><#00bfff><u>[View]</u></#00bfff></click>"
+  vale-depois: "<gray>The running contract does not change. The new terms apply to the next one."
+  so-aumenta: "<red>During the contract you can give more permissions, but not take away the agreed ones."
+  # <jogador>
+  permissao-dada: "<#00fb9a><white><jogador></white> can now do more in the rented place."
+  # <lugar> <preco> <prazo>
+  confirmar: "<yellow>Rent <white><lugar></white>, paying <white><preco></white> now? <click:run_command:'/terreno aluguel alugar confirmar'><#00fb9a><u>[Rent]</u></#00fb9a></click>"
+  # <onde>
+  bau-cheio: "<red>The chests here need to be empty before it can be rented. There are items at <white><onde></white>. Tell the owner."
+  # <lugar> <prazo>
+  alugou: "<#00fb9a>You rented <white><lugar></white>. The next charge is in <prazo>. <gray>To share it with someone, use <#00bfff>/claim rent allow</#00bfff>."
+  # <lugar>
+  recusou: "<#00fb9a>You declined the offer for <white><lugar></white>."
+  # <lugar> <preco> <data>
+  pagou: "<#00fb9a>You paid <white><preco></white>, and <white><lugar></white> is paid until <white><data></white>."
+  # <lugar>
+  automatico:
+    ligado: "<#00fb9a>The contract of <white><lugar></white> renews by itself while you have money."
+    desligado: "<#00fb9a>The contract of <white><lugar></white> ends once the agreed or paid time is over."
+  tempo-invalido: "<red>Use a time such as 30m, 2h or 7d."
+  nao-divide: "<red>In this contract only you can use the place."
+  # <jogador> <lugar> <tempo>
+  autorizado: "<#00fb9a><white><jogador></white> can do the same as you in <white><lugar></white>, until the contract ends."
+  autorizado-por: "<#00fb9a><white><jogador></white> can do the same as you in <white><lugar></white>, for <white><tempo></white>."
+  desautorizado: "<#00fb9a><white><jogador></white> no longer has access to <white><lugar></white>."
+  sem-acesso: "<gray><white><jogador></white> has no access to this place."
+  # <lugar> <jogador> <preco> <retido> <caucao>
+  cancelar:
+    inquilino: "<yellow>Leave <white><lugar></white>? What you already paid does not come back. From the deposit, <white><caucao></white> comes back and <white><retido></white> stays with the owner. <click:run_command:'/terreno aluguel cancelar confirmar'><red><u>[Confirm]</u></red></click>"
+    dono: "<yellow>End the contract of <white><jogador></white> in <white><lugar></white>? The owner returns <white><preco></white>, the value of the time left, and the tenant gets <white><caucao></white> back from the deposit. <click:run_command:'/terreno aluguel cancelar confirmar'><red><u>[Confirm]</u></red></click>"
+  cancelado: "<#00fb9a>The contract of <white><lugar></white> ended."
+  ainda-vale: "<gray>Your contract is still running. To leave early, use /claim rent cancel."
+  # <lugar>
+  entregar: "<yellow>Did you take everything out of <white><lugar></white>? You lose access, and whatever is left in the chests goes to your storage. <click:run_command:'/terreno aluguel entregar confirmar'><#00fb9a><u>[I took everything]</u></#00fb9a></click>"
+  entregou: "<#00fb9a>You handed back <white><lugar></white>."
+  # <quantidade>
+  guarda-volumes:
+    vazio: "<gray>Your storage is empty."
+    tudo: "<#00fb9a>You took everything that was in your storage."
+    parte: "<yellow>Your inventory is full. There are still <white><quantidade></white> stacks of items stored, with no deadline to pick them up."
+  # <maximo>
+  problema:
+    sem-oferta: "<red>This subclaim is not for rent."
+    sem-proposta: "<red>You have no rental offer to answer."
+    ocupado: "<red>This subclaim is already rented."
+    seu: "<red>The claim is already yours."
+    muitos: "<red>You already rent the maximum of <maximo> places."
+    adiantado: "<red>You can have up to <maximo> charges paid in advance."
+    sem-renovacao: "<red>The owner will not renew this contract."
+    encerrando: "<red>This contract is already over. Only the pickup of the items is left."
+    sem-devolucao: "<red>The owner does not have the money to return the time left."
+    comprometido: "<red>This claim is being auctioned or has installments left to pay, and does not take new tenants."
+  # What happens next with a contract. <tempo> <preco>
+  situacao:
+    ativo: "<green>active</green><gray>, next charge of <preco> in <tempo>"
+    acabando: "<green>active</green><gray>, ends in <tempo>"
+    pagamento-pendente: "<yellow>payment due</yellow><gray>, <preco> for <tempo>"
+    inadimplente: "<red>in default</red><gray>, owes <preco> for <tempo>"
+    encerramento: "<gold>ended</gold><gray>, <tempo> left to take the items out"
+  meus:
+    vazio: "<gray>You do not rent anything. See what is available with <click:run_command:'/terreno aluguel listar'><#00bfff>/claim rent list</#00bfff></click>."
+    titulo: "<#00fb9a>▼ You rent:"
+    # <lugar> <preco> <prazo> <situacao> <id>
+    linha: "<#00bfff>◇ <white><lugar></white> <gray>for <preco> every <prazo>:</gray> <situacao> <click:run_command:'/terreno visitar #<id>'><#00fb9a><u>[Go]</u></#00fb9a></click>"
+    # <lugar> <jogador> <preco> <prazo> <tempo> <id>
+    proposta: "<#00bfff>◇ <white><jogador></white> <gray>offers <white><lugar></white> for <preco> every <prazo>. Valid for <tempo>.</gray> <click:run_command:'/terreno aluguel aceitar <id>'><#00fb9a><u>[View and accept]</u></#00fb9a></click> <click:run_command:'/terreno aluguel recusar <id>'><red><u>[Decline]</u></red></click>"
+    # <quantidade>
+    guardados: "<yellow>There are <white><quantidade></white> stacks of items in your storage. <click:run_command:'/terreno aluguel buscar'><#00fb9a><u>[Collect]</u></#00fb9a></click>"
+  livres:
+    # <quantidade>
+    titulo: "<#00fb9a>▼ Subclaims for rent: <quantidade>"
+    # <lugar> <dono> <preco> <prazo> <onde> <id>
+    linha: "<#00bfff>◇ <white><lugar></white> <gray>by <dono>, at <onde>:</gray> <yellow><preco></yellow> <gray>every <prazo></gray> <click:run_command:'/terreno visitar #<id>'><#00fb9a><u>[Go]</u></#00fb9a></click>"
+  contrato:
+    # <lugar> <dono>
+    titulo: "<#00fb9a>▼ Contract of <white><lugar></white>, with <white><dono></white>:"
+    # <preco> <prazo>
+    preco: "<gray>Rent: <white><preco></white> every <white><prazo></white>"
+    # <quantidade> <tempo>
+    duracao: "<gray>Length: <white><quantidade></white> charge(s), <white><tempo></white> in total"
+    indeterminado: "<gray>Length: <white>no end date</white>"
+    # <preco>
+    caucao: "<gray>Deposit: <white><preco></white>, held until the end"
+    # <permissoes>
+    permissoes: "<gray>The tenant can: <permissoes>"
+    divide: "<gray>Share with other people: <green>yes"
+    nao-divide: "<gray>Share with other people: <red>no"
+    # <texto>
+    regras: "<gray>Owner's rules: <white><texto>"
+    # <jogador> <data>
+    inquilino: "<gray>Rented by <white><jogador></white> since <white><data></white>"
+    # <situacao>
+    situacao: "<gray>Status: <situacao>"
+    # <jogadores>
+    convidados: "<gray>Also have access: <white><jogadores>"
+  pagamentos:
+    vazio: "<gray>You have never paid or received rent."
+    titulo: "<#00fb9a>▼ Latest payments:"
+    # <data> <lugar> <preco> <motivo> <jogador>
+    pagou: "<gray><data> <red>-<preco></red> to <white><jogador></white>, <motivo> of <white><lugar></white>"
+    recebeu: "<gray><data> <#00fb9a>+<preco></#00fb9a> from <white><jogador></white>, <motivo> of <white><lugar></white>"
+    caucao: "<gray><data> <red>-<preco></red>, deposit held for <white><lugar></white>"
+    caucao-devolvida: "<gray><data> <#00fb9a>+<preco></#00fb9a>, deposit returned from <white><lugar></white>"
+    motivo:
+      contrato: "rent"
+      cobranca: "charge"
+      devolucao: "refund"
+      multa: "late fee"
+      caucao: "deduction from the deposit"
+  # Notices that also go to the mail. In all of them: <lugar> <jogador>
+  dono:
+    # <preco>
+    alugou: "<#00fb9a><white><jogador></white> rented <white><lugar></white> for <white><preco></white>."
+    recebeu: "<#00fb9a><white><jogador></white> paid <white><preco></white> for the rent of <white><lugar></white>."
+    recusou: "<gray><white><jogador></white> declined the offer for <white><lugar></white>."
+    sem-resposta: "<gray><white><jogador></white> did not answer the offer for <white><lugar></white>."
+    # <preco> <tempo>
+    pendente: "<yellow><white><jogador></white> did not have <white><preco></white> for the rent of <white><lugar></white>. The plugin will keep trying."
+    # <preco> <multa> <tempo>
+    inadimplente: "<yellow><white><jogador></white> still has not paid for <white><lugar></white> and now owes <white><preco></white>."
+    # <devolvido> <retido>
+    acabou: "<gray>The contract of <white><jogador></white> in <white><lugar></white> ended. The place becomes available once the items are taken out."
+    saiu: "<gray><white><jogador></white> left <white><lugar></white> before the end of the contract."
+    cancelado: "<gray>The staff ended the contract of <white><jogador></white> in <white><lugar></white>. You returned <white><devolvido></white>."
+    sem-pagamento: "<gray>The contract of <white><jogador></white> in <white><lugar></white> ended for lack of payment. You received <white><retido></white> from the deposit."
+    livre: "<#00fb9a><white><lugar></white> is available again."
+  inquilino:
+    # <preco> <prazo> <tempo> <id>
+    proposta: "<#00fb9a><white><jogador></white> offers you <white><lugar></white> for <white><preco></white> every <white><prazo></white>. You have <tempo> to answer. <click:run_command:'/terreno aluguel aceitar <id>'><#00fb9a><u>[View and accept]</u></#00fb9a></click> <click:run_command:'/terreno aluguel recusar <id>'><red><u>[Decline]</u></red></click>"
+    # <tempo> <preco>
+    vai-cobrar: "<yellow>The next charge for <white><lugar></white> is in <white><tempo></white>: <white><preco></white>."
+    vai-acabar: "<yellow>The contract of <white><lugar></white> ends in <white><tempo></white>. To stay, use /claim rent pay in there."
+    cobrado: "<#00fb9a>You paid <white><preco></white> for the rent of <white><lugar></white>. The next charge is in <white><tempo></white>."
+    pendente: "<red>There was not enough money for the rent of <white><lugar></white>: <white><preco></white>. Pay within <white><tempo></white> so you do not lose the place. The plugin tries again by itself."
+    # <multa>
+    inadimplente: "<red>The rent of <white><lugar></white> is still overdue. With the late fee of <multa>, you owe <white><preco></white>. There is <white><tempo></white> left until the contract ends."
+    inadimplente-suspenso: "<red>The rent of <white><lugar></white> is still overdue. With the late fee of <multa>, you owe <white><preco></white>. Until you pay, you cannot build or break there. There is <white><tempo></white> left until the contract ends."
+    # <tempo>
+    renova: "<#00fb9a>The owner agreed again to renew the contract of <white><lugar></white>."
+    nao-renova: "<yellow>The owner will not renew the contract of <white><lugar></white>. It lasts at least until the next due date, in <white><tempo></white>."
+    permissao: "<#00fb9a>The owner gave you more permissions in <white><lugar></white>."
+    # <devolvido> <retido> <caucao> <tempo>
+    acabou: "<yellow>Your contract in <white><lugar></white> ended."
+    saiu: "<yellow>You left <white><lugar></white>."
+    cancelado: "<red>Your contract in <white><lugar></white> was canceled. You received <white><devolvido></white> for the time left."
+    sem-pagamento: "<red>Your contract in <white><lugar></white> ended for lack of payment."
+    caucao: "<gray>From the deposit of <white><lugar></white>, <white><caucao></white> came back to you and <white><retido></white> stayed with the owner."
+    retirada: "<yellow>You have <white><tempo></white> to take your things out of <white><lugar></white>. When you finish, use /claim rent return in there."
+    retirada-acabando: "<yellow>There is <white><tempo></white> left to take your things out of <white><lugar></white>. Whatever is left in the chests goes to your storage."
+    # <quantidade>
+    guardado: "<yellow><white><quantidade></white> stacks of items that were in <white><lugar></white> went to your storage. <click:run_command:'/terreno aluguel buscar'><#00fb9a><u>[Collect]</u></#00fb9a></click>"
+
+imobiliaria:
+  # The seller's name in the listings and contracts of the server itself.
+  servidor: "Server"
+  # In every message about a listing: <id> <titulo> <terreno> <dono> <preco> <largura> <comprimento> <blocos>
+  # <onde> <nivel> <categoria>
+  anunciou: "<#00fb9a><white><titulo></white> is for sale for <white><preco></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+  mudou-preco: "<#00fb9a><white><titulo></white> now costs <white><preco></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+  complete: "<gray>Complete the listing with <#00bfff>/claim market title</#00bfff>, <#00bfff>/claim market description</#00bfff>, <#00bfff>/claim market category</#00bfff> and <#00bfff>/claim market viewpoint</#00bfff>, which marks where it looks best from. Whoever buys it keeps what is in the chests, so take your things out first."
+  anuncio-mudou: "<#00fb9a>The listing <white><titulo></white> changed. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+  retirou: "<#00fb9a><white><titulo></white> left the market."
+  # <data>
+  destacou: "<#00fb9a><white><titulo></white> shows up before the others until <white><data></white>."
+  so-o-dono: "<red>Only the owner of the claim can do that."
+  # <maximo>
+  texto-longo: "<red>Use up to <maximo> letters."
+  preco-invalido: "<red>The amount needs to be more than zero and up to <maximo>."
+  pontos-demais: "<red>A listing can have up to <maximo> viewpoints. Use <#00bfff>/claim market viewpoint clear</#00bfff> to start over."
+  # <categorias>
+  categoria-invalida: "<red>Choose one of these categories: <categorias>."
+  # <filtros>
+  busca-invalida: "<red>I did not understand the search. Use filters such as price:..5000 size:100.. category:rural. The filters are: <filtros>."
+  alugar-dividido: "<red>This claim already has subclaims. Go to the one you want to rent out and use /claim rent offer."
+  # <terreno> <preco> <venda>
+  comprou: "<#00fb9a><white><terreno></white> is now yours, for <white><preco></white>. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[View the contract]</u></#00bfff></click>"
+  tipo:
+    direta: "Direct purchase"
+    proposta: "Accepted offer"
+    leilao: "Auction"
+    parcelada: "Purchase in installments"
+  resumo:
+    titulo: "<#00fb9a>▼ Real estate:"
+    # <vendas> <leiloes> <alugueis>
+    mercado: "<gray>On the market: <white><vendas></white> listing(s), <white><leiloes></white> being auctioned, and <white><alugueis></white> place(s) for rent"
+    # <anuncios> <propostas> <parcelas>
+    seu: "<gray>Yours: <white><anuncios></white> listing(s), <white><propostas></white> offer(s), <white><parcelas></white> purchase(s) or sale(s) in installments"
+    comandos: "<click:run_command:'/terreno imobiliaria listar'><#00fb9a><u>[For sale]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria leiloes'><#00fb9a><u>[Auctions]</u></#00fb9a></click> <click:run_command:'/terreno aluguel listar'><#00fb9a><u>[For rent]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria anuncios'><#00fb9a><u>[My listings]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria propostas'><#00fb9a><u>[Offers]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria historico'><#00fb9a><u>[History]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria favoritos'><#00fb9a><u>[Favorites]</u></#00fb9a></click>"
+  # What still needs a yes
+  confirmar:
+    compra: "<yellow>Buy <white><titulo></white> for <white><preco></white>? <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+    # <entrada> <quantidade> <parcela> <dias> <total> <tolerancia>
+    parcelado: "<yellow>Buy <white><titulo></white> with <white><entrada></white> now and <white><quantidade></white> installment(s) of <white><parcela></white> every <white><dias></white> day(s)? The total is <white><total></white>. An installment more than <white><tolerancia></white> late returns the claim to the seller, without giving back what was paid. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+    # <valor> <tempo>
+    destaque: "<yellow>Pay <white><valor></white> to feature <white><titulo></white> for <white><tempo></white>? <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+    # <jogador> <valor>
+    aceitar: "<yellow>Sell <white><titulo></white> to <white><jogador></white> for <white><valor></white>? Whatever is in the chests goes with it. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+    aceitar-contraproposta: "<yellow>Buy <white><titulo></white> for <white><valor></white>? <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+    # <terreno> <inicial> <aumento> <tempo> <minimo>
+    leilao: "<yellow>Auction <white><terreno></white> for <white><tempo></white>? Starting bid <white><inicial></white>, increment of <white><aumento></white>, reserve price <white><minimo></white>. After the first bid it cannot be canceled, and until the end the claim cannot change size or owner. The winner keeps whatever is in the chests. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+    # <valor> <maximo>
+    lance: "<yellow>Bid <white><valor></white> on <white><titulo></white>? The plugin holds <white><maximo></white> and outbids others up to that amount. If you do not win, everything comes back. <click:run_command:'/terreno imobiliaria confirmar'><#00fb9a><u>[Confirm]</u></#00fb9a></click>"
+  catalogo:
+    # <quantidade>
+    titulo: "<#00fb9a>▼ For sale: <quantidade>"
+    destaque: "<gold>★ </gold>"
+    # <destaque>
+    linha: "<#00bfff>◇ <destaque><white><titulo></white> <gray>(<categoria>, ■ <blocos> blocks, by <dono>):</gray> <yellow><preco></yellow> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+    leilao: "<#00bfff>◇ <destaque><white><titulo></white> <gray>(<categoria>, ■ <blocos> blocks, by <dono>):</gray> <gold>auction, <preco></gold> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+  anuncios:
+    titulo: "<#00fb9a>▼ Your listings: <quantidade>"
+  favoritos:
+    titulo: "<#00fb9a>▼ Your favorites: <quantidade>"
+    guardou: "<#00fb9a><white><titulo></white> is in your favorites. <gray>You get a notice if the price drops."
+    tirou: "<gray><white><titulo></white> left your favorites."
+  anuncio:
+    titulo: "<#00fb9a>▼ <white><titulo></white> <gray>(<categoria>)"
+    # <descricao>
+    descricao: "<white><descricao>"
+    lugar: "<gray>Claim <white><terreno></white> (<nivel>), by <white><dono></white>, at <white><onde></white>: ■ <blocos> blocks (<largura>×<comprimento>)"
+    # <avaliacao>
+    preco: "<gray>Price: <yellow><preco></yellow>. Plugin estimate: <avaliacao>"
+    preco-negociavel: "<gray>Price: <yellow><preco></yellow>, negotiable. Plugin estimate: <avaliacao>"
+    # <entrada> <quantidade> <parcela> <dias> <total>
+    parcelas: "<gray>Or <white><entrada></white> down and <white><quantidade></white> installment(s) of <white><parcela></white> every <white><dias></white> day(s). Total: <white><total></white>. <click:run_command:'/terreno imobiliaria comprar <id> parcelado'><#00fb9a><u>[Buy this way]</u></#00fb9a></click>"
+    opcoes: "<click:run_command:'/terreno imobiliaria comprar <id>'><#00fb9a><u>[Buy]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria visitar <id>'><#00fb9a><u>[Visit]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria proposta <id> '><#00bfff><u>[Make an offer]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria favoritar <id>'><#00bfff><u>[Favorite]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria valorizacao <id>'><#00bfff><u>[Past sales]</u></#00bfff></click>"
+  proposta:
+    vazio: "<gray>You have no open offers."
+    titulo: "<#00fb9a>▼ Open offers:"
+    # In all of them: <proposta> <jogador> <valor> <tempo>
+    de-comprador: "from <white><jogador></white>"
+    de-voce: "made by you"
+    # <de>
+    responder: "<#00bfff>◇ <white><valor></white> <gray>for <white><titulo></white>, <de>. Valid for <tempo>.</gray> <click:run_command:'/terreno imobiliaria aceitar <proposta>'><#00fb9a><u>[Accept]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria contraproposta <proposta> '><#00bfff><u>[Another amount]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria recusar <proposta>'><red><u>[Decline]</u></red></click>"
+    esperando: "<#00bfff>◇ <white><valor></white> <gray>for <white><titulo></white>, <de>, waiting <tempo> for the other side to answer.</gray> <click:run_command:'/terreno imobiliaria recusar <proposta>'><red><u>[Give up]</u></red></click>"
+    enviou: "<#00fb9a>You offered <white><valor></white> for <white><titulo></white>. The owner has <white><tempo></white> to answer. <gray>The money is only taken if the offer is accepted."
+    espere: "<red>It is the other side's turn to answer."
+    respondeu: "<#00fb9a>You answered with <white><valor></white>."
+    recusou: "<gray>You declined the offer from <white><jogador></white>."
+    desistiu: "<gray>You gave up on the offer of <white><valor></white>."
+    # <terreno> <jogador> <preco> <venda>
+    vendeu: "<#00fb9a>You sold <white><terreno></white> to <white><jogador></white> for <white><preco></white>. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[View the contract]</u></#00bfff></click>"
+  leilao:
+    # <minimo> <maximo>
+    duracao-invalida: "<red>An auction lasts from <minimo> to <maximo>. Use a time such as 12h or 3d."
+    aumento-invalido: "<red>With that starting bid, the increment needs to be at least <minimo>."
+    # <terreno> <data>
+    criou: "<#00fb9a>The auction of <white><terreno></white> started and ends on <white><data></white>."
+    cancelou: "<gray>The auction of <white><terreno></white> was canceled."
+    # <titulo> <preco> <tempo> <id>
+    comecou: "<gold>⚖ Auction of <white><titulo></white>, with a starting bid of <white><preco></white>, for <white><tempo></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+    prorrogado: "<yellow>The auction of <white><titulo></white> got a bid near the end and goes on for <white><tempo></white>."
+    vazio: "<gray>No claim is being auctioned."
+    titulo: "<#00fb9a>▼ Auctions:"
+    # In the next ones: <lance> <proximo> <aumento> <lider> <tempo> <reserva> <seu-maximo>
+    linha: "<#00bfff>◇ <white><titulo></white> <gray>(■ <blocos> blocks):</gray> <gold><lance></gold> <gray>next bid from <proximo>, ends in <tempo></gray> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+    situacao: "<gray>Auction: <gold><lance></gold> by <white><lider></white>. Next bid from <white><proximo></white>. Ends in <white><tempo></white>. <reserva>"
+    sem-reserva: "<gray>No reserve price."
+    reserva-atingida: "<green>The reserve price has been met."
+    reserva-nao-atingida: "<yellow>The reserve price has not been met yet."
+    voce-lidera: "<#00fb9a>You are in the lead. The plugin outbids others up to <white><seu-maximo></white>."
+    opcoes: "<click:suggest_command:'/terreno imobiliaria lance <id> '><#00fb9a><u>[Place a bid]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria visitar <id>'><#00fb9a><u>[Visit]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria lances <id>'><#00bfff><u>[See the bids]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria favoritar <id>'><#00bfff><u>[Favorite]</u></#00bfff></click>"
+    sem-lances: "<gray>Nobody has bid on <white><titulo></white> yet."
+    lances: "<#00fb9a>▼ Latest bids on <white><titulo></white>:"
+    # <jogador> <valor> <data>
+    linha-lance: "<gray><data></gray> <white><jogador></white> <gold><valor></gold>"
+    lance-baixo: "<red>The bid needs to be at least <proximo>, and the maximum cannot be lower than the bid."
+    aumente-o-maximo: "<red>You are already in the lead. To raise it, use a maximum above <seu-maximo>."
+    deu-lance: "<#00fb9a>Your bid on <white><titulo></white> is in the lead, at <white><lance></white>."
+    aumentou: "<#00fb9a>Your maximum on <white><titulo></white> is now <white><seu-maximo></white>."
+    coberto: "<yellow>Someone else's maximum beat your bid on <white><titulo></white>, which is now at <white><lance></white>. Your money came back. <click:suggest_command:'/terreno imobiliaria lance <id> '><#00fb9a><u>[Bid again]</u></#00fb9a></click>"
+  parcelas:
+    desligado: "<red>Sales in installments are turned off on this server."
+    # <entrada> <parcelas> <juros>
+    condicoes-invalidas: "<red>The down payment goes from <entrada>% to 99%, with up to <parcelas> installments and up to <juros>% interest."
+    # <quantidade> <parcela> <dias>
+    comecou: "<gray>There are <white><quantidade></white> installment(s) of <white><parcela></white> left, charged automatically every <white><dias></white> day(s). See them with <#00bfff>/claim market installments</#00bfff>."
+    vazio: "<gray>You have no installments to pay or receive."
+    titulo: "<#00fb9a>▼ Installments:"
+    # <id> <terreno> <jogador> <parcela> <pagas> <quantidade> <falta> <data> <tempo>
+    a-pagar: "<#00bfff>◇ <white><terreno></white> <gray><pagas>/<quantidade> paid, next one of <parcela> on <data>, <falta> left.</gray> <click:run_command:'/terreno imobiliaria pagar <id>'><#00fb9a><u>[Pay one]</u></#00fb9a></click> <click:run_command:'/terreno imobiliaria quitar <id>'><#00bfff><u>[Pay it off]</u></#00bfff></click>"
+    atrasada: "<#00bfff>◇ <white><terreno></white> <red>has an installment of <parcela> overdue. You lose the claim in <tempo>.</red> <click:run_command:'/terreno imobiliaria pagar <id>'><#00fb9a><u>[Pay]</u></#00fb9a></click>"
+    a-receber: "<#00bfff>◇ <white><terreno></white> <gray>from <white><jogador></white>: <pagas>/<quantidade> paid, <falta> left"
+    nenhuma: "<red>You have no installments for this claim."
+    pagou: "<#00fb9a>Installment of <white><terreno></white> paid. There is <white><falta></white> left, and the next one is on <white><data></white>."
+  historico:
+    titulo: "<#00fb9a>▼ Your deals: <quantidade>"
+    # <venda> <terreno> <vendedor> <comprador> <preco> <data> <tipo>
+    comprou: "<gray><data></gray> <red>-<preco></red> <white><terreno></white> <gray>from <vendedor>, <tipo></gray> <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contract]</u></#00bfff></click>"
+    vendeu: "<gray><data></gray> <#00fb9a>+<preco></#00fb9a> <white><terreno></white> <gray>to <comprador>, <tipo></gray> <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contract]</u></#00bfff></click>"
+  # The contract book. On each page: <venda> <data> <tipo> <vendedor> <comprador> <terreno> <mundo> <de>
+  # <ate> <blocos> <preco> <imposto>
+  contrato:
+    inexistente: "<red>You are not part of a sale with the number <venda>."
+    inventario-cheio: "<red>Free up a slot in your inventory to receive the book."
+    livro: "<#00fb9a>The contract <white><venda></white> is in your inventory."
+    titulo: "Contract <venda>"
+    pagina-partes: "<bold>Contract <venda></bold><newline><newline><tipo><newline><data><newline><newline>Seller:<newline><vendedor><newline><newline>Buyer:<newline><comprador>"
+    pagina-terreno: "<bold>The claim</bold><newline><newline><terreno><newline><newline>World: <mundo><newline>From <de><newline>To <ate><newline><blocos> blocks"
+    pagina-valores: "<bold>The amounts</bold><newline><newline>Price:<newline><preco><newline><newline>Tax:<newline><imposto>"
+  avaliacao:
+    # <terreno> <total>
+    titulo: "<#00fb9a>▼ Estimate for <white><terreno></white>: <yellow><total>"
+    # <tamanho> <lugar> <melhorias> <blocos>
+    partes: "<gray>Area (■ <blocos> blocks): <white><tamanho></white>. Location: <white><lugar></white>. Level: <white><melhorias></white>"
+    # <preco>
+    vizinhos: "<gray>Near here, claims sold for <white><preco></white> per block on average."
+  valorizacao:
+    vazio: "<gray><white><terreno></white> has never been sold on the market. The estimate is <white><avaliacao></white>."
+    titulo: "<#00fb9a>▼ Sales of <white><terreno></white>:"
+    # <data> <preco> <bloco> <variacao>
+    linha: "<gray><data></gray> <yellow><preco></yellow> <gray>(<bloco> per block)</gray> <variacao>"
+    # <porcento>
+    subiu: "<green>▲ <porcento>%"
+    caiu: "<red>▼ <porcento>%"
+    igual: "<gray>= 0%"
+  mercado:
+    # <dias>
+    titulo: "<#00fb9a>▼ The market in the last <dias> days:"
+    vazio: "<gray>No claim was sold."
+    # <quantidade> <total>
+    vendas: "<gray><white><quantidade></white> sale(s), <white><total></white> in total"
+    # <preco> <variacao>
+    bloco: "<gray>Average price per block: <white><preco></white></gray> <variacao>"
+  imposto:
+    desligado: "<gray>This server does not tax claims."
+    # <preco> <tempo> <isento>
+    resumo: "<gray>You pay <white><preco></white> in tax every <white><tempo></white>. The first <isento> blocks are tax-free."
+    # <divida>
+    divida: "<red>You owe <white><divida></white> and cannot list claims. <click:run_command:'/terreno imobiliaria impostos pagar'><#00fb9a><u>[Pay]</u></#00fb9a></click>"
+    sem-divida: "<gray>You do not owe anything."
+    # <preco>
+    pagou: "<#00fb9a>You paid <white><preco></white> in tax and owe nothing else."
+    cobrado: "<gray>You paid <white><preco></white> in tax for your claims."
+    # <preco> <divida>
+    ficou-devendo: "<red>There was not enough money for the tax of <white><preco></white>. You owe <white><divida></white> and cannot list claims. <click:run_command:'/terreno imobiliaria impostos pagar'><#00fb9a><u>[Pay]</u></#00fb9a></click>"
+  visita:
+    # <titulo> <tempo> <id>
+    comecou: "<#00fb9a>You are visiting <white><titulo></white> for <white><tempo></white>. <gray>You can only open doors here. <click:run_command:'/terreno imobiliaria voltar'><#00bfff><u>[Go back]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View the listing]</u></#00bfff></click>"
+    # <ponto> <pontos> <proximo>
+    ponto: "<gray>Viewpoint <white><ponto></white> of <pontos>. <click:run_command:'/terreno imobiliaria visitar <id> <proximo>'><#00bfff><u>[Next]</u></#00bfff></click>"
+    acabando: "<yellow>The visit ends in <tempo>."
+    acabou: "<gray>The visit is over, and you are back where you were."
+    nenhuma: "<gray>You are not on a guided visit."
+  # Why something was refused. <anuncios> <propostas> <divida>
+  problema:
+    sem-anuncio: "<red>This claim is not for sale."
+    seu: "<red>The owner cannot do this on their own claim."
+    alugado: "<red>This claim has tenants. The contracts need to end first."
+    comprometido: "<red>This claim is being auctioned or has installments left to pay."
+    mudou: "<red>The listing or the claim changed since you saw it. Check it again."
+    muitos-anuncios: "<red>Each player can have up to <anuncios> listings."
+    limite-terrenos: "<red>The buyer already has the maximum number of claims."
+    limite-blocos: "<red>The buyer does not have enough blocks for this claim."
+    divida: "<red>There is <divida> of overdue tax. Pay it with /claim market taxes pay."
+    em-leilao: "<red>This claim is being auctioned."
+    sem-leilao: "<red>This claim is not being auctioned, or the auction is over."
+    tem-lances: "<red>This auction already has bids and cannot change anymore."
+    lance-baixo: "<red>The bid is too low."
+    nao-negocia: "<red>The owner does not take offers for this claim."
+    sem-proposta: "<red>That offer no longer exists, or it is not yours."
+    ja-propos: "<red>You already have an open offer for this claim."
+    muitas-propostas: "<red>You can have up to <propostas> open offers."
+    comprador-sem-dinheiro: "<red>The buyer does not have that money right now. The offer stays open, and they were told about it."
+    so-a-vista: "<red>This claim is not sold in installments."
+  # Notices that also go to the mail.
+  aviso:
+    # <terreno> <jogador> <preco> <recebido> <id>
+    vendeu: "<#00fb9a><white><terreno></white> was sold to <white><jogador></white> for <white><preco></white>. You received <white><recebido></white>. <click:run_command:'/terreno imobiliaria contrato <id>'><#00bfff><u>[Contract]</u></#00bfff></click>"
+    vendido-a-outro: "<gray><white><terreno></white> was sold to someone else, and your offer ended."
+    # <titulo> <preco> <antes> <id>
+    baixou: "<#00fb9a><white><titulo></white>, one of your favorites, dropped from <antes> to <white><preco></white>. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+    saiu-do-mercado: "<gray><white><titulo></white> left the market, and your offer ended."
+    # <titulo> <terreno> <jogador> <preco> <numero> <tempo>
+    proposta: "<#00fb9a><white><jogador></white> offers <white><preco></white> for <white><titulo></white>. You have <tempo> to answer. <click:run_command:'/terreno imobiliaria aceitar <numero>'><#00fb9a><u>[Accept]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria contraproposta <numero> '><#00bfff><u>[Another amount]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria recusar <numero>'><red><u>[Decline]</u></red></click>"
+    contraproposta: "<#00fb9a>Answer about <white><titulo></white>: the other side wants <white><preco></white>. You have <tempo> to answer. <click:run_command:'/terreno imobiliaria aceitar <numero>'><#00fb9a><u>[Accept]</u></#00fb9a></click> <click:suggest_command:'/terreno imobiliaria contraproposta <numero> '><#00bfff><u>[Another amount]</u></#00bfff></click> <click:run_command:'/terreno imobiliaria recusar <numero>'><red><u>[Decline]</u></red></click>"
+    # <venda>
+    aceita: "<#00fb9a>Your offer of <white><preco></white> was accepted, and <white><terreno></white> is now yours. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contract]</u></#00bfff></click>"
+    sem-dinheiro: "<yellow>The owner wants to accept your offer of <white><preco></white> for <white><titulo></white>, but you do not have the money. The offer stays open."
+    recusada: "<gray>Your offer of <white><preco></white> for <white><titulo></white> was declined."
+    desistiu: "<gray><white><jogador></white> gave up on the offer of <white><preco></white> for <white><titulo></white>."
+    expirou: "<gray>Nobody answered the offer of <white><preco></white> for <white><titulo></white>, and it ended."
+    # <titulo> <id> <preco> <minimo> <tempo>
+    foi-a-leilao: "<yellow><white><titulo></white> went to auction, and your offer ended. <click:run_command:'/terreno imobiliaria ver <id>'><#00bfff><u>[View]</u></#00bfff></click>"
+    # <devolvido>
+    superado: "<yellow>Someone outbid you on <white><titulo></white>: it is now at <white><preco></white>. You received <white><devolvido></white> back. <click:suggest_command:'/terreno imobiliaria lance <id> '><#00fb9a><u>[Bid again]</u></#00fb9a></click>"
+    # <jogador>
+    lance: "<#00fb9a><white><jogador></white> placed a bid on <white><titulo></white>, which is at <white><preco></white>."
+    # <venda>
+    ganhou-leilao: "<#00fb9a>You won the auction of <white><terreno></white> for <white><preco></white>. From your maximum, <white><devolvido></white> came back. <click:run_command:'/terreno imobiliaria contrato <venda>'><#00bfff><u>[Contract]</u></#00bfff></click>"
+    leilao-sem-lances: "<gray>The auction of <white><terreno></white> ended with no bids. The claim is still yours."
+    leilao-sem-reserva: "<gray>The auction of <white><terreno></white> ended at <white><preco></white>, below the reserve price. The claim is still yours."
+    reserva-nao-atingida: "<gray>The auction of <white><titulo></white> ended below the owner's reserve price. You received <white><devolvido></white> back."
+    leilao-cancelado: "<gray>The auction of <white><titulo></white> was canceled. You received <white><devolvido></white> back."
+    # <terreno> <jogador> <preco> <pagas> <parcelas> <falta> <tempo> <prazo> <id>
+    quitou: "<#00fb9a><white><terreno></white> is paid off. It is all yours."
+    foi-quitado: "<#00fb9a><white><jogador></white> finished paying for <white><terreno></white>."
+    parcela-paga: "<#00fb9a>You paid installment <pagas>/<parcelas> of <white><terreno></white>: <white><preco></white>. The next one is in <prazo>."
+    parcela-atrasada: "<red>There was not enough money for the installment of <white><terreno></white>: <white><preco></white>. The plugin tries again by itself. In <white><tempo></white> the claim goes back to the seller. <click:run_command:'/terreno imobiliaria pagar <id>'><#00fb9a><u>[Pay]</u></#00fb9a></click>"
+    comprador-atrasado: "<yellow><white><jogador></white> is late with an installment of <white><terreno></white>. If it is not paid in <tempo>, the claim comes back to you."
+    # <quantidade>
+    perdeu: "<red><white><terreno></white> went back to the seller for lack of payment. What was in the chests (<white><quantidade></white> stacks of items) is in your storage. <click:run_command:'/terreno aluguel buscar'><#00fb9a><u>[Collect]</u></#00fb9a></click>"
+    voltou: "<#00fb9a><white><terreno></white> came back to you because <white><jogador></white> did not pay the installments. You keep what you already received."
+    parcelas-canceladas: "<gray>The staff changed something in <white><terreno></white>, and the installments left were canceled."
+logs:
+  # <terreno>
+  vazio: "<gray>Nothing was recorded in <white><terreno></white> with those filters."
+  titulo: "<#00fb9a>▼ Records of <white><terreno></white>:"
+  # <data> <jogador> <acao> <bloco> <lugar>
+  linha: "<gray><data> <white><jogador></white> <acao> <white><bloco></white> <dark_gray><lugar>"
+  linha-desfeita: "<dark_gray><st><data> <jogador> <acao> <bloco> <lugar></st>"
+  # <acoes>
+  acao-desconhecida: "<red>Actions: <acoes>."
+  tempo-invalido: "<red>Use a time such as 30m, 12h or 7d."
+  # <maximo>
+  raio-invalido: "<red>The radius goes from 1 to <maximo> blocks."
+  acao:
+    quebrar: "<red>broke"
+    colocar: "<#00fb9a>placed"
+    mudar: "<yellow>changed"
+    bau: "<#00bfff>opened"
+    matar: "<red>killed"
+    invasao: "<red>was stopped:"
+  # What owners and the staff do.
+  gestao:
+    CLAIM_CREATED: "created the claim"
+    CLAIM_DELETED: "deleted the claim"
+    CLAIM_ABANDONED: "abandoned the claim"
+    CLAIM_RESTORED: "restored the claim"
+    CLAIM_RENAMED: "changed the name"
+    CLAIM_DESCRIBED: "changed the description"
+    CLAIM_RESIZED: "changed the size"
+    CLAIM_TRANSFERRED: "transferred the claim"
+    CLAIM_LEVEL_UP: "raised the level"
+    CLAIM_EXTRAS: "bought space"
+    CLAIM_PAINTED: "changed the color"
+    CLAIM_PURGED: "abandoned claim erased"
+    CLAIMS_BOUGHT: "bought more claims"
+    VISIT_RULES_CHANGED: "changed the visit settings"
+    MEMBER_INVITED: "invited someone"
+    MEMBER_JOINED: "joined the claim"
+    MEMBER_LEFT: "left the claim"
+    MEMBER_REMOVED: "removed a member"
+    MEMBER_ROLE_CHANGED: "changed a role"
+    PERMISSION_CHANGED: "changed a permission"
+    SUBDIVISION_CREATED: "created a subclaim"
+    SUBDIVISION_DELETED: "deleted a subclaim"
+    SUBDIVISION_RENAMED: "renamed a subclaim"
+    SUBDIVISION_RESIZED: "changed the height of a subclaim"
+    SUBDIVISION_RESTRICTED: "changed the restriction of a subclaim"
+    RENTAL_OFFERED: "put a subclaim up for rent"
+    RENTAL_WITHDRAWN: "took a subclaim off the rental list"
+    RENTAL_TERMS: "changed the terms of a rental"
+    RENTAL_PROPOSED: "offered a rental"
+    RENTAL_CLOSING: "contract over, items being taken out"
+    RENTAL_ENDED: "rented subclaim became available"
+    RENTAL_STARTED: "rented a subclaim"
+    RENTAL_EXPIRED: "contract ended"
+    RENTAL_CANCELLED: "canceled a contract"
+    PORTAL_CREATED: "created a portal"
+    PORTAL_REMOVED: "removed a portal"
+    REPUTATION_ADJUSTED: "changed a reputation"
+    ADMIN_REMOVED: "taken from the owner by the staff"
+    ENTRY_FORCED: "took someone inside"
+    WORLD_REASSIGNED: "moved the claims to another world"
+    BYPASS_ON: "turned bypass on"
+    BYPASS_OFF: "turned bypass off"
+    ROLLBACK: "undid block changes"
+    ROLLBACK_UNDONE: "redid what a rollback undid"
+    INACTIVITY_FIRST_WARNING: "first inactivity notice"
+    INACTIVITY_SECOND_WARNING: "second inactivity notice"
+    INACTIVITY_REVIEW: "inactive: waiting for the staff"
+    INACTIVITY_KEPT: "kept by the staff"
+    INACTIVITY_ENDED: "is active again"
+
+visita:
+  # Shown in the middle of the screen when you enter someone else's claim. <terreno> <dono>
+  titulo: "<#00fb9a><terreno>"
+  subtitulo: "<white>You entered the claim of <yellow><dono></yellow>"
+  # When the owner turned PvP on in /claim rules.
+  subtitulo-pvp: "<white>Claim of <yellow><dono></yellow> <red>⚔ PvP is on here"
+  # Shown above the hotbar. <terreno> <dono>
+  entrou: "<#00fb9a><terreno> <gray>by <dono>"
+  saiu: "<gray>Free land"
+  bloqueado: "<red>You were blocked from the claim <white><terreno></white>."
+  # <terreno> <texto> <jogador>
+  boas-vindas: "<#00fb9a><terreno>: <white><texto>"
+  # <terreno>
+  chegou: "<#00fb9a>You arrived at <white><terreno></white>. <gray>If you like it, use <click:suggest_command:'/terreno avaliar 5'><#00bfff>/claim rate</#00bfff></click>."
+  fechado: "<red><white><terreno></white> does not take visitors."
+  inexistente: "<red>I did not find a claim called <white><terreno></white> that you can visit."
+  varios: "<#00fb9a>There is more than one claim with <white><terreno></white> in its name. Click one:"
+  # <terreno> <dono> <onde>
+  opcao: "<#00bfff>○ <white><terreno></white> <gray>by <dono>, at <onde>"
+  # <jogador> <terreno>
+  dono-avisado: "<gray><white><jogador></white> is visiting <white><terreno></white>."
+  # <jogador> <terreno> <permissao> <x> <y> <z>
+  invasao: "<red>⚠ <white><jogador></white> keeps trying to change things in <white><terreno></white> (<permissao>), at <x>, <y>, <z>."
+  pedido:
+    # <terreno> <segundos>
+    enviado: "<#00fb9a>Visit request sent to <white><terreno></white>. <gray>Valid for <segundos> s."
+    repetido: "<red>You already asked to visit <white><terreno></white>."
+    ninguem: "<red>Nobody from <white><terreno></white> is online to allow the visit."
+    # <jogador> <terreno> <aceitar> <recusar>
+    recebido: "<#00fb9a><white><jogador></white> wants to visit <white><terreno></white>. <aceitar> <recusar>"
+    inexistente: "<gray>That visit request no longer exists."
+    # <jogador>
+    aceitou: "<#00fb9a>You allowed <white><jogador></white> to visit."
+    recusou: "<gray>You declined the visit of <white><jogador></white>."
+    # <terreno>
+    foi-recusado: "<red>Your visit to <white><terreno></white> was declined."
+
+central:
+  vazia: "<gray>No claim takes visitors with those filters."
+  # <quantidade>
+  titulo: "<#00fb9a>▼ Claim directory (<quantidade>): <gray>click to visit."
+  # <terreno> <dono> <categoria> <visitantes> <visitas> <favoritos> <nota> <descricao>
+  linha: "<hover:show_text:'<gray><descricao>'><#00bfff>○ <white><terreno></white> <gray>by <dono></gray> <dark_gray>[<categoria>]</dark_gray> <#00fb9a>☻ <visitantes></#00fb9a></hover>"
+  linha-avaliada: "<hover:show_text:'<gray><descricao>'><#00bfff>○ <white><terreno></white> <gray>by <dono></gray> <dark_gray>[<categoria>]</dark_gray> <#00fb9a>☻ <visitantes></#00fb9a> <yellow>★ <nota></yellow></hover>"
+
+categoria:
+  residencial: "residential"
+  comercial: "commercial"
+  agricola: "farming"
+  construcao: "building"
+  turistico: "tourist spot"
+  nenhuma: "no category"
+  # <terreno> <categoria>
+  mudou: "<#00fb9a>Category of <white><terreno></white>: <white><categoria></white>."
+
+favorito:
+  vazio: "<gray>You have no favorite claims. Inside one, use <click:run_command:'/terreno favorito adicionar'><#00bfff>/claim favorite add</#00bfff></click>."
+  # <quantidade>
+  titulo: "<#00fb9a>▼ Your favorites (<quantidade>): <gray>click to visit."
+  # <terreno>
+  adicionado: "<#00fb9a><white><terreno></white> is in your favorites."
+  removido: "<gray><white><terreno></white> left your favorites."
+  ja-tem: "<gray><white><terreno></white> is already in your favorites."
+  nao-tem: "<gray><white><terreno></white> is not in your favorites."
+
+avaliacao:
+  # <maximo>
+  longa: "<red>The comment can have up to <maximo> characters."
+  propria: "<red>You belong to this claim, so you cannot rate it."
+  sem-visita: "<red>Get to know the claim first: the visit counts when you leave it."
+  # <terreno> <nota>
+  feita: "<#00fb9a>You rated <white><terreno></white> <white><nota></white>."
+  # <terreno>
+  nenhuma: "<gray>Nobody has rated <white><terreno></white> yet."
+  # <terreno> <nota> <quantidade>
+  titulo: "<#00fb9a>▼ Ratings of <white><terreno></white>: <yellow>★ <nota></yellow> <gray>(<quantidade>)"
+  # <jogador> <estrelas> <comentario> <data>
+  linha: "<yellow><estrelas></yellow> <white><jogador></white> <gray><comentario>"
+
+acesso:
+  nome:
+    privado: "private"
+    publico: "public"
+    autorizacao: "on request"
+    convite: "guests only"
+  # <terreno> <acesso>
+  mudou: "<#00fb9a>Visits to <white><terreno></white>: <white><acesso></white>."
+
+boasvindas:
+  # <texto>
+  mudou: "<#00fb9a>Whoever comes in will read: <white><texto></white>"
+  removida: "<#00fb9a>Welcome message removed."
+  # <maximo>
+  longa: "<red>The message can have up to <maximo> characters."
+
+entrada:
+  # <terreno>
+  mudou: "<#00fb9a>Visitors of <white><terreno></white> now arrive here."
+  removida: "<#00fb9a>Visitors of <white><terreno></white> arrive at the center again."
+
+bloqueio:
+  # <jogador> <terreno>
+  bloqueou: "<#00fb9a><white><jogador></white> can no longer enter <white><terreno></white>."
+  desbloqueou: "<#00fb9a><white><jogador></white> can enter <white><terreno></white> again."
+  e-membro: "<red><white><jogador></white> belongs to the claim. Remove them first with /claim member remove."
+  nao-esta: "<red><white><jogador></white> is not blocked here."
+  # <terreno> <jogadores>
+  vazio: "<gray>Nobody is blocked in <white><terreno></white>."
+  lista: "<#00fb9a>Blocked in <white><terreno></white>: <white><jogadores>"
+
+convidado:
+  # <jogador> <terreno>
+  adicionou: "<#00fb9a><white><jogador></white> can visit <white><terreno></white> at any time."
+  removeu: "<#00fb9a><white><jogador></white> is no longer a guest of <white><terreno></white>."
+  nao-esta: "<red><white><jogador></white> is not one of the guests."
+  # <jogador> <terreno> <id>
+  recebeu: "<#00fb9a><white><jogador></white> invited you to visit <white><terreno></white>. <click:run_command:'/terreno visitar #<id>'><u>[Visit]</u></click>"
+  # <terreno> <jogadores>
+  vazio: "<gray><white><terreno></white> has no guests."
+  lista: "<#00fb9a>Guests of <white><terreno></white>: <white><jogadores>"
+
+visitantes:
+  # <terreno> <visitas> <visitantes>
+  vazio: "<gray>Nobody has visited <white><terreno></white> yet."
+  titulo: "<#00fb9a>▼ Visitor book of <white><terreno></white>: <gray><visitas> visit(s) by <visitantes> person(s)"
+  # <jogador> <visitas> <data> <tempo>
+  linha: "<white> ☻ <jogador> <gray>last one on <data>, <visitas> visit(s), <tempo> in total"
+
+portal:
+  # <terreno>
+  criado: "<#00fb9a>Portal to <white><terreno></white> created here."
+  removido: "<#00fb9a>The portal to <white><terreno></white> was removed."
+  mesmo: "<red>Choose another claim as the destination."
+  ocupado: "<red>There is already a portal in this block."
+  # <maximo>
+  limite: "<red>This claim can have up to <maximo> portals."
+  # <terreno>
+  vazio: "<gray><white><terreno></white> has no portals."
+  titulo: "<#00fb9a>▼ Portals of <white><terreno></white>:"
+  # <terreno> <x> <y> <z>
+  linha: "<light_purple>◈ <white><terreno></white> <gray>at <x>, <y>, <z>"
+
+inatividade:
+  # For the owner, right away or by mail. <terreno> <dias>
+  aviso:
+    primeiro-aviso: "<yellow>Nobody has shown up in <white><terreno></white> for <dias> days. Just joining the server keeps the claim active."
+    segundo-aviso: "<gold>Second notice: nobody has shown up in <white><terreno></white> for <dias> days."
+    revisao: "<red>Nobody has shown up in <white><terreno></white> for <dias> days, and the staff will decide what to do with it."
+    # Here <dias> is for how long it can be restored.
+    liberado: "<red><white><terreno></white> was released for inactivity. Ask the staff within <dias> days if you want the claim back."
+  # For the staff. <quantidade>
+  pendentes: "<yellow>⚠ <quantidade> inactive claim(s) are waiting for a decision. <click:run_command:'/terreno admin inativos'><#00fb9a><u>[View]</u></#00fb9a></click>"
+  # <terreno> <dono> <dias> <id>
+  revisar: "<yellow>⚠ <white><terreno></white>, by <dono>, has been inactive for <dias> days. <click:run_command:'/terreno admin inativos'><#00fb9a><u>[View]</u></#00fb9a></click>"
+  vazio: "<#00fb9a>No claim is inactive."
+  # <quantidade>
+  titulo: "<#00fb9a>▼ Inactive claims <gray>(<quantidade>):"
+  # <id> <terreno> <dono> <dias> <situacao>
+  linha: "<gray>#<id> <white><terreno></white> by <dono>, for <dias> days: <situacao>"
+  linha-revisao: "<gray>#<id> <white><terreno></white> by <dono>, for <dias> days: <situacao> <click:run_command:'/terreno admin ir <id>'><#00bfff><u>[Go]</u></#00bfff></click> <click:run_command:'/terreno admin inativo liberar <id>'><red><u>[Release]</u></red></click> <click:run_command:'/terreno admin inativo manter <id>'><#00fb9a><u>[Keep]</u></#00fb9a></click>"
+  situacao:
+    primeiro-aviso: "<yellow>first notice"
+    segundo-aviso: "<gold>second notice"
+    revisao: "<red>decide"
+    mantido: "<#00fb9a>kept"
+  # <id>
+  nao-parado: "<red>Claim <id> is no longer inactive."
+  # <terreno>
+  cedo: "<red><white><terreno></white> is still within the notice period."
+  # <terreno> <dono> <dias>
+  confirmar: "<yellow>Take <white><terreno></white> from <white><dono></white> for inactivity? It can be restored for <dias> days. <click:run_command:'/terreno admin inativo liberar confirmar'><red><u>[Release]</u></red></click>"
+  # <terreno>
+  liberado: "<#00fb9a><white><terreno></white> is free. <gray>If needed, use /claim admin abandoned."
+  mantido: "<#00fb9a><white><terreno></white> stays with its owner, and the count started over."
+
+rollback:
+  vazio: "<gray>There are no blocks to undo with those filters."
+  # <maximo>
+  demais: "<red>There are more than <maximo> records. Use a shorter time or radius."
+  # <blocos> <registros>
+  previa: "<yellow>This is how <white><blocos></white> block(s) will look. Only you can see it. Items from chests do not come back. <click:run_command:'/terreno admin rollback confirmar'><#00fb9a><u>[Undo]</u></#00fb9a></click> <click:run_command:'/terreno admin rollback cancelar'><red><u>[Cancel]</u></red></click>"
+  cancelado: "<gray>Preview closed. Nothing changed."
+  em-andamento: "<red>A rollback is already running. Wait for it to finish."
+  comecou: "<gray>Working..."
+  # <blocos> <pulados>
+  feito: "<#00fb9a><white><blocos></white> block(s) are back. <gray><pulados> stayed as they are, because they changed later or have items. <click:run_command:'/terreno admin rollback desfazer'><#00bfff><u>[Redo]</u></#00bfff></click>"
+  refeito: "<#00fb9a><white><blocos></white> block(s) are as they were before the rollback. <gray><pulados> did not change."
+  nada-a-refazer: "<gray>You have not done any rollback since the server started."
+
+# Write [claim], [visit] or [rent] on the first line of a sign.
+placa:
+  criada: "<#00fb9a>Sign ready. Right-click it to use it."
+  sem-permissao: "<red>You cannot create plugin signs."
+  sem-terreno: "<gray>The claim on this sign no longer exists."
+  # <terreno>
+  varios: "<red>There is more than one claim called <white><terreno></white>. Write its number, such as #12."
+  # <terreno> <dono> <visitantes>
+  terreno:
+    linha-1: "<dark_green>[Claim]"
+    linha-2: "<terreno>"
+    linha-3: "<dono>"
+    linha-4: "<visitantes> visitor(s)"
+  visitar:
+    linha-1: "<dark_blue>[Visit]"
+    linha-2: "<terreno>"
+    linha-3: "<dono>"
+    linha-4: "<visitantes> visitor(s)"
+  # Also <subterreno> <preco> <prazo>
+  aluguel:
+    linha-1: "<dark_green>[For rent]"
+    linha-2: "<subterreno>"
+    linha-3: "<preco>"
+    linha-4: "every <prazo>"
+  # Also <subterreno> <inquilino>
+  alugado:
+    linha-1: "<dark_red>[Rented]"
+    linha-2: "<subterreno>"
+    linha-3: "<inquilino>"
+    linha-4: ""
+  # Also <subterreno>
+  sem-oferta:
+    linha-1: "<dark_gray>[Rent]"
+    linha-2: "<subterreno>"
+    linha-3: "is not"
+    linha-4: "for rent"
+  vazia:
+    linha-1: "<dark_gray>[Claim]"
+    linha-2: "no longer"
+    linha-3: "exists"
+    linha-4: ""
+
+explorar:
+  # <blocos>
+  titulo: "<#00fb9a>▼ Claims around you: <gray>each square is <blocos> blocks wide, and north is up."
+  livre: "<dark_gray>▒"
+  voce: "<white>█"
+  seu: "<yellow>█"
+  membro: "<#00fb9a>█"
+  aberto: "<#00bfff>█"
+  fechado: "<red>█"
+  # <terreno> <dono> <onde>
+  detalhe: "<white><terreno></white><newline><gray>by <dono>, at <onde>"
+  legenda: "<white>█</white> <gray>you</gray> <yellow>█</yellow> <gray>yours</gray> <#00fb9a>█</#00fb9a> <gray>member</gray> <#00bfff>█</#00bfff> <gray>open</gray> <red>█</red> <gray>closed"
+
+estatisticas:
+  # <terreno>
+  titulo: "<#00fb9a>▼ Numbers of <white><terreno></white>:"
+  # <blocos> <maximo> <dias>
+  espaco: "<gray>Area: <white><blocos></white> of <maximo> blocks. Created <white><dias></white> day(s) ago."
+  # <membros> <subterrenos> <alugados>
+  pessoas: "<gray>Members: <white><membros></white>. Subclaims: <white><subterrenos></white>, <alugados> rented."
+  # <visitas> <visitantes> <favoritos> <nota>
+  visitas: "<gray>Visits: <white><visitas></white> by <white><visitantes></white> person(s). Favorite of <white><favoritos></white>. Rating: <yellow><nota></yellow>"
+  # <colocados> <quebrados> <aluguel>
+  atividade: "<gray>Blocks placed: <white><colocados></white>. Broken: <white><quebrados></white>. Received in rent: <white><aluguel></white>"
+
+cor:
+  # <cores>
+  opcoes: "<gray>Colors: <white><cores></white>."
+  # <terreno> <cor>
+  mudou: "<#00fb9a>The borders of <white><terreno></white> are now <white><cor></white>. <gray>See them with <click:run_command:'/terreno mapa'><#00bfff>/claim map</#00bfff></click>."
+  removida: "<#00fb9a>The borders of <white><terreno></white> are back to the usual color."
+
+anuncio:
+  fechado: "<red>Only public claims can be advertised. Use /claim access public."
+  # <terreno> <preco>
+  confirmar: "<yellow>Advertise <white><terreno></white> to the whole server for <white><preco></white>? <click:run_command:'/terreno anunciar confirmar'><#00fb9a><u>[Advertise]</u></#00fb9a></click>"
+  # <terreno> <dono> <descricao> <id>
+  texto: "<gradient:#d600d6:#ffe94d>★ Come and see <terreno></gradient> <gray>by <dono>. <descricao></gray> <click:run_command:'/terreno visitar #<id>'><#00fb9a><u>[Visit]</u></#00fb9a></click>"
+
+reputacao:
+  # <jogador> <pontos> <titulo>
+  titulo: "<#00fb9a>▼ Reputation of <white><jogador></white>: <white><pontos></white> point(s), <titulo>"
+  # <pontos> <motivo> <data>
+  ganhou: "<gray><data> <#00fb9a>+<pontos></#00fb9a> for <motivo>"
+  perdeu: "<gray><data> <red>-<pontos></red> for <motivo>"
+  motivo:
+    avaliacao: "a rating"
+    aluguel: "a rental"
+    negociacao: "a deal"
+    conquista: "an achievement"
+    administracao: "a staff decision"
+
+conquista:
+  # <conquista>
+  desbloqueada: "<yellow>★ Achievement unlocked: <white><conquista></white>!"
+  # <jogador> <quantidade> <total>
+  titulo: "<#00fb9a>▼ Achievements of <white><jogador></white>: <quantidade> of <total>"
+  # <conquista> <descricao> <atual> <meta>
+  completa: "<yellow>★ <white><conquista></white> <gray><descricao>"
+  falta: "<dark_gray>☆ <gray><conquista></gray> <descricao> (<atual>/<meta>)"
+  nome:
+    primeiro-terreno: "Home sweet home"
+    primeira-visita: "Come on in"
+    terreno-famoso: "Tourist spot"
+    boa-vizinhanca: "Good neighborhood"
+    dez-homes: "On the road"
+    explorador: "Explorer"
+    primeiro-subterreno: "A corner for everyone"
+    em-ascensao: "On the rise"
+    critico: "Critic"
+    inquilino: "Tenant"
+    bom-senhorio: "Good landlord"
+  descricao:
+    primeiro-terreno: "Create your first claim."
+    primeira-visita: "Welcome your first visitor."
+    terreno-famoso: "Welcome 25 different visitors to your claims."
+    boa-vizinhanca: "Invite 5 players."
+    dez-homes: "Create 10 homes."
+    explorador: "Visit 10 different claims."
+    primeiro-subterreno: "Create a subclaim."
+    em-ascensao: "Raise claims by 3 levels."
+    critico: "Rate 5 claims."
+    inquilino: "Rent a subclaim."
+    bom-senhorio: "Take 5 contracts to the end."
+
+preferencia:
+  titulo: "<#00fb9a>▼ Preferences: <gray>click to change."
+  # <preferencia> <id>
+  ligada: "<click:run_command:'/terreno preferencias <id>'><#00fb9a>✔</#00fb9a> <white><preferencia></white></click>"
+  desligada: "<click:run_command:'/terreno preferencias <id>'><red>✘</red> <gray><preferencia></gray></click>"
+  # <preferencia>
+  ligou: "<#00fb9a>On: <white><preferencia></white>."
+  desligou: "<gray>Off: <white><preferencia></white>."
+  nome:
+    pedidos-de-teleporte: "receive teleport requests"
+    correio: "receive mail from players"
+    aviso-ao-entrar: "see the name of the claim when entering"
+    alerta-de-invasao: "know when someone keeps trying to change things in your claim"
+    aviso-de-visita: "know when someone visits your claim"
+    anuncios: "see claim ads"
+
+correio:
+  # <quantidade>
+  por-ler: "<#00fb9a>✉ You have <white><quantidade></white> new message(s). <click:run_command:'/correio'><u>[Read]</u></click>"
+  vazio: "<gray>Your mailbox is empty."
+  titulo: "<#00fb9a>▼ Mail:"
+  # <jogador> <texto> <data> <id>
+  nova: "<#00bfff>✉ <white><jogador></white> <dark_gray><data></dark_gray> <white><texto></white> <click:suggest_command:'/correio enviar <jogador> '><#00fb9a><u>[Reply]</u></#00fb9a></click> <click:run_command:'/correio apagar <id>'><red><u>[Delete]</u></red></click>"
+  lida: "<gray>✉ <jogador> <dark_gray><data></dark_gray> <texto> <click:suggest_command:'/correio enviar <jogador> '><#00fb9a><u>[Reply]</u></#00fb9a></click> <click:run_command:'/correio apagar <id>'><red><u>[Delete]</u></red></click>"
+  aviso: "<gray>● <dark_gray><data></dark_gray> <texto>"
+  # <jogador>
+  enviado: "<#00fb9a>Message sent to <white><jogador></white>."
+  nao-recebe: "<red><white><jogador></white> is not receiving messages."
+  cheio: "<red>The mailbox of <white><jogador></white> is full."
+  chegou: "<#00fb9a>✉ New message from <white><jogador></white>. <click:run_command:'/correio'><u>[Read]</u></click>"
+  # <maximo>
+  longa: "<red>The message can have up to <maximo> characters."
+  apagada: "<gray>Message deleted."
+  limpar: "<yellow>Delete all your messages? <click:run_command:'/correio limpar confirmar'><red><u>[Delete]</u></red></click>"
+  limpo: "<#00fb9a>Your mailbox was emptied."
+
+teleporte:
+  # <segundos>
+  esperando: "<#00fb9a>You leave in <white><segundos></white> s. <gray>Stay still."
+  # <preco>
+  pagou: "<gray>You paid <white><preco></white>."
+  cancelado:
+    andou: "<red>Teleport canceled because you moved."
+    dano: "<red>Teleport canceled because you took damage."
+  recusado:
+    # <tempo>
+    combate: "<red>You were just in a fight. Wait <white><tempo></white>."
+    intervalo: "<red>Wait <white><tempo></white> to use this again."
+    mundo: "<red>You cannot teleport in this world or to it."
+    # <terreno>
+    terreno: "<red>The destination is in the claim <white><terreno></white>, which is closed to you."
+    bloqueado: "<red>You were blocked from the claim <white><terreno></white>."
+    # <preco>
+    dinheiro: "<red>This costs <white><preco></white>, and you do not have that much."
+    sem-economia: "<red>This is paid, and the server has no economy. Tell the staff."
+    destino: "<red>The destination no longer exists."
+    perigo: "<red>There is no safe spot near the destination."
+    servidor: "<red>The server did not let the teleport happen."
+
+tpa:
+  # <jogador> <segundos>
+  enviado: "<#00fb9a>Request sent to <white><jogador></white>. <gray>Valid for <segundos> s. To give up, use <click:run_command:'/tpcancel'><#00bfff>/tpcancel</#00bfff></click>."
+  # <jogador> <segundos> <aceitar> <recusar>
+  recebido: "<#00fb9a><white><jogador></white> wants to come to you. <gray>Valid for <segundos> s.</gray> <aceitar> <recusar>"
+  recebido-aqui: "<#00fb9a><white><jogador></white> wants you to go there. <gray>Valid for <segundos> s.</gray> <aceitar> <recusar>"
+  botao-aceitar: "<#00fb9a><u>[Accept]</u>"
+  botao-recusar: "<red><u>[Decline]</u>"
+  nenhum: "<gray>You have no teleport requests."
+  # <jogador>
+  aceitou: "<#00fb9a>You accepted the request from <white><jogador></white>."
+  recusou: "<gray>You declined the request from <white><jogador></white>."
+  foi-aceito: "<#00fb9a><white><jogador></white> accepted your request."
+  foi-recusado: "<red><white><jogador></white> declined your request."
+  foi-cancelado: "<gray><white><jogador></white> gave up on the teleport request."
+  expirou: "<gray>Your request to <white><jogador></white> expired without an answer."
+  cancelou: "<#00fb9a>Requests and teleports canceled."
+  nada-a-cancelar: "<gray>You have nothing to cancel."
+  bloqueou: "<#00fb9a><white><jogador></white> can no longer send you requests or mail."
+  desbloqueou: "<#00fb9a><white><jogador></white> was unblocked."
+  # <jogadores>
+  bloqueados: "<gray>Blocked: <white><jogadores></white>. Use <#00bfff>/tpblock <jogador></#00bfff> to unblock."
+  sem-bloqueados: "<gray>You have not blocked anyone. Use <#00bfff>/tpblock <jogador></#00bfff> to block."
+  recebendo: "<#00fb9a>You receive teleport requests again."
+  nao-recebendo: "<#00fb9a>You no longer receive teleport requests. <gray>Use /tptoggle to turn them back on."
+  # <jogador>
+  problema:
+    voce-mesmo: "<red>Choose someone else."
+    nao-recebe: "<red><white><jogador></white> is not receiving requests."
+    repetido: "<red>You already have an unanswered request to <white><jogador></white>."
+
+back:
+  voltou: "<#00fb9a>You are back where you were."
+  nenhum: "<gray>There is no place to go back to."
+
+home:
+  # <home>
+  criada: "<#00fb9a>Home <white><home></white> created here."
+  movida: "<#00fb9a>Home <white><home></white> moved here."
+  excluida: "<#00fb9a>Home <white><home></white> deleted."
+  chegou: "<#00fb9a>You arrived at <white><home></white>."
+  principal: "<#00fb9a><white><home></white> is now your main home."
+  descrita: "<#00fb9a>Description of <white><home></white> updated."
+  inexistente: "<red>You do not have a home called <white><home></white>."
+  nome-repetido: "<red>You already have a home called <white><home></white>."
+  # <antigo> <home>
+  renomeada: "<#00fb9a>The home <white><antigo></white> is now called <white><home></white>."
+  nenhuma: "<gray>You have no homes yet. Use <click:suggest_command:'/sethome '><#00bfff>/sethome</#00bfff></click> to create one here."
+  sem-principal: "<gray>Say which home to go to, or choose the main one with <#00bfff>/homes main</#00bfff>."
+  nome-invalido: "<red>Use up to 24 letters without accents, numbers, hyphens or underscores, with no spaces."
+  # <maximo>
+  limite: "<red>You already have the maximum of <white><maximo></white> homes."
+  descricao-longa: "<red>The description can have up to <maximo> characters."
+  # <terreno>
+  terreno-alheio: "<red>You cannot create a home in the claim <white><terreno></white>."
+  # <home> <jogador>
+  compartilhada: "<#00fb9a><white><jogador></white> can now go to <white><home></white>."
+  descompartilhada: "<#00fb9a><white><jogador></white> can no longer go to <white><home></white>."
+  ja-compartilhada: "<red><white><jogador></white> can already go to <white><home></white>."
+  nao-estava-compartilhada: "<red><white><home></white> is not shared with <white><jogador></white>."
+  recebida: "<#00fb9a><white><jogador></white> shared the home <white><home></white> with you. <click:run_command:'/homes amigos'><gray><u>[View]</u></gray></click>"
+  nao-compartilhada: "<red><white><jogador></white> has not shared a home called <white><home></white> with you."
+  lista:
+    # <quantidade> <maximo>
+    titulo: "<#00fb9a>▼ Your homes (<quantidade> of <maximo>):"
+    # <home> <lugar> <descricao>
+    principal: "<yellow>★ <click:run_command:'/home'><white><home></white></click> <gray><lugar></gray> <dark_gray><descricao>"
+    linha: "<#00bfff>⌂ <white><home></white> <gray><lugar></gray> <dark_gray><descricao>"
+  amigos:
+    vazio: "<gray>Nobody has shared a home with you."
+    titulo: "<#00fb9a>▼ Your friends' homes:"
+    # <home> <jogador> <descricao>
+    linha: "<#00bfff>⌂ <white><home></white> by <white><jogador></white> <dark_gray><descricao></dark_gray> <gray>/home <jogador> <home>"
+  historico:
+    vazio: "<gray>Nobody has used your homes yet."
+    titulo: "<#00fb9a>▼ Latest trips to your homes:"
+    # <data> <jogador> <home>
+    linha: "<gray><data> <white><jogador></white> went to <white><home></white>"
+
+warp:
+  nenhum: "<gray>There are no warps available to you."
+  titulo: "<#00fb9a>▼ Warps:"
+  # <warp> <descricao> <preco>
+  linha: "<#00bfff>➤ <white><warp></white> <gray><descricao>"
+  linha-paga: "<#00bfff>➤ <white><warp></white> <yellow>(<preco>)</yellow> <gray><descricao>"
+  # <warp>
+  chegou: "<#00fb9a>You arrived at <white><warp></white>."
+  inexistente: "<red>There is no warp called <white><warp></white>."
+  sem-permissao: "<red>You cannot use the warp <white><warp></white>."
+  repetido: "<red>There is already a warp called <white><warp></white>."
+  criado: "<#00fb9a>Warp <white><warp></white> created here."
+  excluido: "<#00fb9a>Warp <white><warp></white> deleted."
+  movido: "<#00fb9a>Warp <white><warp></white> moved here."
+  alterado: "<#00fb9a>Warp <white><warp></white> updated."
+  aberto: "<#00fb9a>Everyone can use the warp <white><warp></white>."
+  fechado: "<#00fb9a>The warp <white><warp></white> now needs the permission."
+  # <warp> <preco>
+  custo: "<#00fb9a>Using the warp <white><warp></white> now costs <white><preco></white>."
+  # <warp> <tempo>
+  espera: "<#00fb9a>The cooldown of the warp <white><warp></white> is now <white><tempo></white>."
+  sem-item: "<red>Hold the item that will be the icon."
+  permissao-invalida: "<red>Use only letters, numbers, dots, hyphens and underscores."
+
+protecao:
+  # Shown above the hotbar. <terreno>
+  negado: "<red>You do not have permission in the claim <white><terreno></white>."
+  # Shown to people who try to join while protection is stopped by a failure.
+  entrada-bloqueada: "<red>The server is under maintenance: claim protection did not start."
+
+admin:
+  reload:
+    sucesso: "<prefixo><green>Settings reloaded."
+    # <motivo>
+    erro: "<prefixo><red>Nothing was changed. Fix the problem and try again: <motivo>"
+    protecao-parada: "<prefixo><red>Claim protection failed and nobody new can join. Check the console."
+    # <antigo> <novo>
+    reinicio-necessario: "<prefixo><yellow>The database file only changes from <antigo> to <novo> when the server restarts."
+    idioma-no-reinicio: "<prefixo><yellow>The language only changes when the server restarts."
+  bypass:
+    ligado: "<prefixo><yellow>Bypass on. What you do in other people's claims is recorded."
+    desligado: "<prefixo><green>Bypass off."
+  abandonados:
+    vazio: "<prefixo><gray>There are no abandoned claims."
+    # <quantidade>
+    titulo: "<prefixo><gray>Abandoned claims: <quantidade>"
+    # <id> <terreno> <dono> <mundo> <x> <z> <restaurar>
+    linha: "<gray>#<id> <white><terreno></white> by <dono>, in <mundo> (<x>, <z>) <restaurar>"
+    botao: "<#00fb9a><u>[Restore]</u>"
+    # <id>
+    inexistente: "<prefixo><red>There is no abandoned claim with the number <id>."
+    # <terreno> <dono>
+    restaurado: "<prefixo><green>The claim <terreno> went back to <dono>."
+    area-ocupada: "<prefixo><red>The area of <terreno> already has another claim."
+  terreno:
+    # <id>
+    inexistente: "<red>There is no claim with the number <id>. See /claim admin list."
+    # <quantidade>
+    todos: "<#00fb9a>▼ All claims <gray>(<quantidade>):"
+    # <jogador> <quantidade>
+    de-jogador: "<#00fb9a>▼ Claims of <white><jogador></white> <gray>(<quantidade>):"
+    # <id> <terreno> <dono> <onde> <blocos> <nivel>
+    linha: "<gray>#<id> <white><hover:show_text:'<nivel>, <blocos> blocks'><terreno></hover></white> by <dono>, at <onde> <click:run_command:'/terreno admin ir <id>'><#00bfff><u>[Go]</u></#00bfff></click>"
+    # <jogador> <lugar> <cargo> <permissoes>
+    permissoes: "<#00fb9a>▼ <white><jogador></white> in <white><lugar></white> <gray>(<cargo>):<newline><permissoes>"
+    bloqueado: "<red>That player is blocked in this claim."
+    sem-sobreposicoes: "<#00fb9a>No claim is on top of another."
+    # <quantidade>
+    sobreposicoes: "<red>⚠ <quantidade> pair(s) of claims in the same place:"
+    historico: "<#00fb9a>▼ What was done in the claims:"
+    historico-vazio: "<gray>There are no records here."
+    # <terreno> <dono> <dias>
+    confirmar-remocao: "<yellow>Take <white><terreno></white> from <white><dono></white>? The rentals end, and it can be restored for <dias> days. <click:run_command:'/terreno admin deletar confirmar'><red><u>[Take]</u></red></click>"
+    # <terreno> <id>
+    removido: "<#00fb9a><white><terreno></white> no longer belongs to anyone. <click:suggest_command:'/terreno admin restaurar <id>'><#00bfff><u>[Restore]</u></#00bfff></click>"
+    # <terreno>
+    dono-removido: "<yellow>The staff took <white><terreno></white> from you. Talk to the team if you have questions."
+    foi-levado: "<yellow>The staff took you to <white><terreno></white>."
+    # <jogador> <terreno>
+    levou: "<#00fb9a><white><jogador></white> is in <white><terreno></white>."
+  numeros:
+    titulo: "<#00fb9a>▼ Server numbers:"
+    # <terrenos> <donos> <blocos> <abandonados>
+    terrenos: "<gray>Claims: <white><terrenos></white> by <white><donos></white> owner(s), with <white><blocos></white> blocks. Abandoned: <white><abandonados></white>"
+    # <niveis>
+    niveis: "<gray>Levels: <white><niveis>"
+    # <membros> <subterrenos> <alugados>
+    pessoas: "<gray>Members: <white><membros></white>. Subclaims: <white><subterrenos></white>, <white><alugados></white> rented"
+    # <visitas> <registros>
+    registros: "<gray>Visits: <white><visitas></white>. Stored records: <white><registros></white>"
+  importar:
+    sem-arquivos: "<red>I did not find the GriefPrevention files in plugins/GriefPreventionData. If it keeps its data in MySQL, this import does not work."
+    lendo: "<gray>Reading the GriefPrevention claims..."
+    nada: "<#00fb9a>There is nothing new to bring in."
+    titulo: "<#00fb9a>▼ What comes from GriefPrevention:"
+    # <terrenos> <subterrenos> <pessoas>
+    terrenos: "<gray>Claims: <white><terrenos></white>, with <white><subterrenos></white> subclaim(s) and <white><pessoas></white> player permission(s)."
+    # <jogadores> <blocos>
+    blocos: "<gray>Balance: <white><jogadores></white> player(s) receive <white><blocos></white> blocks in total."
+    # <quantidade> <motivo>
+    fora: "<yellow>Left out: <white><quantidade></white> <motivo>."
+    # <numero> <onde>
+    fora-lugar: "<gray>○ #<numero> at <onde>"
+    # <quantidade>
+    fora-mais: "<gray>And <quantidade> more. The full list is in the console."
+    motivo:
+      administracao: "admin claim(s), which have no owner"
+      mundo: "in a world that is not loaded"
+      ocupado: "on top of a claim that already exists here"
+      repetido: "that were imported before"
+      sem-terreno: "part(s) of a claim that was not found"
+    # <quantidade>
+    grupos: "<yellow><quantidade> permission(s) belonged to groups, which do not exist here. They are not imported."
+    # <arquivos>
+    ilegiveis: "<red>I could not read: <white><arquivos>"
+    confirmar: "<yellow>A backup is made first. <click:run_command:'/terreno admin importar griefprevention confirmar'><#00fb9a><u>[Import]</u></#00fb9a></click>"
+    importando: "<gray>Making the backup and importing..."
+    # <terrenos> <arquivo>
+    pronto: "<#00fb9a>Done: <white><terrenos></white> claim(s) imported. The backup from before is <white><arquivo></white>."
+    tire-o-outro: "<yellow>Now stop the server and take GriefPrevention out of the plugins folder, or both will protect the same places."
+  # <jogador> <pontos> <titulo>
+  reputacao: "<#00fb9a><white><jogador></white> now has <white><pontos></white> point(s): <titulo>"
+  mundos:
+    titulo: "<#00fb9a>▼ Worlds with claims:"
+    # <mundo> <quantidade> <identificador>
+    linha: "<gray>○ <white><mundo></white>: <quantidade> claim(s)"
+    perdido: "<red>⚠ World that no longer exists: <quantidade> claim(s). <gray>If it was copied or created again, <click:suggest_command:'/terreno admin mundos associar <identificador> '><#00bfff><u>[choose the new world]</u></#00bfff></click>"
+    inexistente: "<red>I did not find that world. See /claim admin worlds."
+    # <mundo>
+    existe: "<red>The world <white><mundo></white> still exists. You can only move the claims of a world that is gone."
+    ocupado: "<red>In <white><mundo></white> there are already claims in the same place."
+    # <mundo> <quantidade>
+    associado: "<#00fb9a><quantidade> claim(s) are now in <white><mundo></white>."
+  backup:
+    iniciado: "<prefixo><gray>Creating backup..."
+    # <arquivo>
+    sucesso: "<prefixo><green>Backup created: <arquivo>"
+    erro: "<prefixo><red>The backup failed. See the reason in the console."
+  status:
+    # <versao>
+    titulo: "<prefixo><gray>Version <versao>"
+    # <esquema> <tamanho>
+    banco: "<gray>Database: <green>connected</green>, schema <esquema>, <tamanho> KB"
+    banco-erro: "<gray>Database: <red>no answer</red>. See the reason in the console."
+    # <modulo> <estado>
+    modulo: "<gray>Module <modulo>: <estado>"
+  estado:
+    ativo: "<green>active"
+    desativado: "<dark_gray>turned off in the configuration"
+    falhou: "<red>failed to start (check the console)"
+    dependencia: "<yellow>stopped: depends on a module that is not active"

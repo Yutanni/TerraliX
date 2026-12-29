@@ -5,7 +5,7 @@ import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -24,7 +24,6 @@ import br.com.terralix.social.activity.Activity;
 import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
@@ -70,7 +69,7 @@ public final class MemberCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 action("membro", Permissions.CLAIM_MEMBER, member(this::list))
                         .then(action("listar", Permissions.CLAIM_MEMBER, member(this::list)))
@@ -100,7 +99,7 @@ public final class MemberCommands implements CommandGroup {
 
     /** {@code /trust} convida como construtor, e {@code /untrust} é o mesmo que remover o membro. */
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(
                 action("trust", Permissions.CLAIM_MEMBER, support.usage("/trust <jogador>"))
                         .then(support.playerName()
@@ -109,12 +108,12 @@ public final class MemberCommands implements CommandGroup {
                         .then(support.playerName().executes(support.run(active(this::remove)))));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> onPlayer(String name, BiConsumer<Player, String> handler) {
+    private LiteralArgumentBuilder<CommandSender> onPlayer(String name, BiConsumer<Player, String> handler) {
         return action(name, Permissions.CLAIM_MEMBER, support.usage("/terreno membro " + name + " <jogador>"))
                 .then(support.playerName().executes(support.run(active(handler))));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> answer(String name, BiConsumer<Player, Invite> handler) {
+    private LiteralArgumentBuilder<CommandSender> answer(String name, BiConsumer<Player, Invite> handler) {
         return action(name, Permissions.CLAIM_INVITE, member(this::myInvites))
                 .then(argument("convite", longArg(1)).executes(support.run((player, context) -> {
                     if (isActive(player)) {
@@ -135,7 +134,7 @@ public final class MemberCommands implements CommandGroup {
         });
     }
 
-    private BiConsumer<Player, CommandContext<CommandSourceStack>> active(
+    private BiConsumer<Player, CommandContext<CommandSender>> active(
             BiConsumer<Player, String> handler) {
         return (player, context) -> {
             if (isActive(player)) {

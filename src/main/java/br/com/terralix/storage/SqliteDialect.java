@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
 
-/** Banco em arquivo local. O driver já vem com o servidor Paper. */
+/** Banco em arquivo local. O driver já vem com o servidor. */
 public final class SqliteDialect implements SqlDialect {
 
     private static final List<Migration> MIGRATIONS = List.of(

@@ -11,11 +11,11 @@ import br.com.terralix.core.Context;
 import br.com.terralix.economy.Payments;
 import br.com.terralix.economy.rental.RentalService;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.social.visit.ClaimStats;
 import br.com.terralix.social.visit.VisitBook;
 import br.com.terralix.storage.Sql;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.Duration;
@@ -25,6 +25,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Location;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** Ver de longe: o mapa de exploração no chat e os números de um terreno. */
@@ -54,7 +55,7 @@ public final class OverviewCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(action("explorar", Permissions.CLAIM_MAP, support.player(this::explore)),
                 action("estatisticas", Permissions.CLAIM_INFO, support.player(this::statistics)));
     }
@@ -70,7 +71,7 @@ public final class OverviewCommands implements CommandGroup {
             for (int column = -COLUMNS; column <= COLUMNS; column++) {
                 line.append(cell(player, centerX + column, centerZ + row, row == 0 && column == 0));
             }
-            player.sendMessage(support.messages().clickable(line.build()));
+            Platform.current().send(player, support.messages().clickable(line.build()));
         }
         support.send(player, "explorar.legenda");
     }

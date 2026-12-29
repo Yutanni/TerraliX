@@ -9,8 +9,10 @@ import br.com.terralix.commands.Permissions;
 import br.com.terralix.config.Settings;
 import br.com.terralix.core.Context;
 import br.com.terralix.core.Module;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.players.PlayersModule;
 import br.com.terralix.teleport.CombatTracker;
+import br.com.terralix.utils.Moves;
 import java.time.Duration;
 import java.util.HashSet;
 import java.util.List;
@@ -158,7 +160,7 @@ public final class FlightService implements Module, Listener {
     }
 
     private void tell(Player player, String key) {
-        player.sendActionBar(context.messages().get().get(key, unparsed("jogador", player.getName())));
+        Platform.current().actionBar(player, context.messages().get().get(key, unparsed("jogador", player.getName())));
     }
 
     /** Percebe o que muda sem a pessoa andar: uma briga, o cargo que ela perdeu ou o terreno que sumiu. */
@@ -176,7 +178,7 @@ public final class FlightService implements Module, Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onMove(PlayerMoveEvent event) {
-        if (event.hasChangedBlock() && (flying.contains(event.getPlayer().getUniqueId()) || isWanted(event.getPlayer()))) {
+        if (Moves.changedBlock(event) && (flying.contains(event.getPlayer().getUniqueId()) || isWanted(event.getPlayer()))) {
             update(event.getPlayer(), event.getTo());
         }
     }

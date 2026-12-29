@@ -8,7 +8,7 @@ import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -32,7 +32,6 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
@@ -45,6 +44,7 @@ import java.util.function.ObjIntConsumer;
 import java.util.stream.Collectors;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** Os comandos da administração sobre os terrenos de qualquer pessoa. */
@@ -82,7 +82,7 @@ public final class AdminCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(
                 action("listar", Permissions.ADMIN_CLAIMS, support.player(p -> list(p, 1)))
                         .then(page(this::list)),
@@ -126,20 +126,20 @@ public final class AdminCommands implements CommandGroup {
     @FunctionalInterface
     private interface PageHandler {
 
-        void show(Player player, int page, CommandContext<CommandSourceStack> context);
+        void show(Player player, int page, CommandContext<CommandSender> context);
     }
 
-    private RequiredArgumentBuilder<CommandSourceStack, Integer> page(PageHandler handler) {
+    private RequiredArgumentBuilder<CommandSender, Integer> page(PageHandler handler) {
         return argument("pagina", integer(1))
                 .executes(support.run((p, c) -> handler.show(p, getInteger(c, "pagina"), c)));
     }
 
-    private RequiredArgumentBuilder<CommandSourceStack, Integer> page(ObjIntConsumer<Player> handler) {
+    private RequiredArgumentBuilder<CommandSender, Integer> page(ObjIntConsumer<Player> handler) {
         return page((p, page, c) -> handler.accept(p, page));
     }
 
     /** Um comando sobre o terreno de um número. */
-    private LiteralArgumentBuilder<CommandSourceStack> claim(String name, String permission, String more,
+    private LiteralArgumentBuilder<CommandSender> claim(String name, String permission, String more,
                                                              BiConsumer<Player, Claim> handler) {
         return action(name, permission, support.usage("/terreno admin " + name + " <id>" + more))
                 .then(argument("id", longArg(1)).executes(support.run((p, c) ->
@@ -307,7 +307,7 @@ public final class AdminCommands implements CommandGroup {
                         unparsed("comprimento", String.valueOf(area.length()))));
     }
 
-    private Command<CommandSourceStack> reputation(Function<CommandContext<CommandSourceStack>, String> reason) {
+    private Command<CommandSender> reputation(Function<CommandContext<CommandSender>, String> reason) {
         return support.run(ReputationService.MODULE, (player, c) ->
                 support.target(player, getString(c, "jogador"), List.of()).ifPresent(target ->
                         support.whenDone(player, reputation.adjust(target, getInteger(c, "pontos"), player.getUniqueId(),

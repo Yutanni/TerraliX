@@ -4,7 +4,7 @@ A land claiming, protection, teleport and administration plugin for Survival ser
 
 **English** · [Português](README.pt-BR.md)
 
-Version 1.6.1. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
+Version 1.7.0, for Spigot and Paper. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
 
 > **The plugin starts in Portuguese.** To play in English, set `idioma: en` in `config.yml`, as shown in [Switch to English](#switch-to-english). The commands on this page are the English ones.
 
@@ -13,11 +13,11 @@ Version 1.6.1. Besides protected claims, it has homes, warps, rentals, a real es
 
 ## Download
 
-**[Download TerraliX-1.6.1.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.1.jar)**, ready to use, with nothing to build.
+**[Download TerraliX-1.7.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.7.0.jar)**, ready to use, with nothing to build.
 
 ## Requirements
 
-- A Paper 26.3 server
+- A Spigot or Paper 26.3 server. The same jar works on both.
 - Java 25 (to run the server and to build)
 - Optional: Vault with an economy plugin, PlaceholderAPI 2.12.3 or newer, CoreProtect, squaremap or BlueMap,
   Geyser with Floodgate
@@ -162,11 +162,11 @@ updates them, keeps what you changed and saves the previous file next to the new
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
 ```
-./gradlew build       # builds, tests and creates build/libs/TerraliX-1.6.1.jar
+./gradlew build       # builds, tests and creates build/libs/TerraliX-1.7.0.jar
 ./gradlew runServer   # downloads Paper 26.3 and starts it with the plugin, in the run/ folder
 ```
 
-The first time, `runServer` stops and asks you to accept the EULA in `run/eula.txt`.
+`build` downloads the Spigot API and the Paper API. The first time, `runServer` stops and asks you to accept the EULA in `run/eula.txt`.
 
 ## License
 
@@ -174,3 +174,6 @@ Copyright (C) 2026 Yutanni
 
 TerraliX is free software, distributed under the [GNU General Public License v3.0](LICENSE). You can use, change and
 share it. If you distribute a copy, changed or not, keep the same license and make the source code available.
+
+The jar includes [Adventure](https://github.com/PaperMC/adventure), by KyoriPowered, under the MIT license. Its text is in
+`META-INF/licenses/adventure.txt`.

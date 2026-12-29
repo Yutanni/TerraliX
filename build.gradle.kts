@@ -1,21 +1,26 @@
 plugins {
     java
     id("xyz.jpenilla.run-paper") version "3.2.0"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "br.com.terralix"
-version = "1.6.1"
+version = "1.7.0"
 
-// Versão fixa: o mesmo código gera sempre o mesmo resultado.
+// Versões fixas: o mesmo código gera sempre o mesmo resultado.
 // Para atualizar, veja os builds em https://papermc.io/downloads/paper
 val paperApi = "26.3.build.258-stable"
+val spigotApi = "26.3-R0.1-20261208.093510-12"
+// A mesma versão que o Paper 26.3 já traz.
+val adventure = "5.2.0"
 val minecraft = "26.3"
 
 repositories {
-    mavenCentral()
-    maven("https://repo.papermc.io/repository/maven-public/") {
-        name = "papermc"
+    mavenCentral {
+        content { excludeGroup("org.spigotmc") }
     }
+    // Tem as duas APIs, a do Paper e a do Spigot.
+    maven("https://repo.papermc.io/repository/maven-public/") { name = "papermc" }
     // Cada um só para a API do plugin dele.
     exclusiveContent {
         forRepository { maven("https://jitpack.io") { name = "jitpack" } }
@@ -27,8 +32,32 @@ repositories {
     }
 }
 
+// O código em src/main só usa a API do Spigot, então funciona nos dois servidores. O que só existe no
+// Paper fica em src/paper, e só é carregado quando o servidor é Paper.
+val paper = sourceSets.create("paper")
+// Os textos do Paper ficam à parte porque só ali vale o Adventure dele, e não a cópia do plugin.
+val paperText = sourceSets.create("paperText")
+
+/** O que vai dentro do jar, porque o Spigot não traz. */
+val bundled = configurations.create("bundled")
+
+configurations {
+    compileOnly { extendsFrom(bundled) }
+}
+
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:$paperApi")
+    compileOnly("org.spigotmc:spigot-api:$spigotApi")
+    bundled("net.kyori:adventure-text-minimessage:$adventure")
+    bundled("net.kyori:adventure-text-serializer-gson:$adventure") {
+        // Os dois servidores já trazem.
+        exclude("com.google.code.gson")
+    }
+    bundled("net.kyori:adventure-text-serializer-legacy:$adventure")
+    bundled("net.kyori:adventure-text-serializer-plain:$adventure")
+    // Os dois servidores já trazem, mas fora da API do Spigot.
+    compileOnly("com.mojang:brigadier:1.3.11")
+    compileOnly("it.unimi.dsi:fastutil:8.5.18")
+    compileOnly("org.jspecify:jspecify:1.0.0")
     // Opcionais: o plugin funciona sem eles e só usa o que estiver instalado.
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
     compileOnly("com.github.PlaceholderAPI:PlaceholderAPI:2.11.6") { isTransitive = false }
@@ -38,7 +67,14 @@ dependencies {
     // O BlueMap usa os vetores dela nos nomes dos métodos.
     compileOnly("com.flowpowered:flow-math:1.0.3") { isTransitive = false }
 
+    "paperCompileOnly"("io.papermc.paper:paper-api:$paperApi")
+    "paperCompileOnly"(sourceSets.main.map { it.output })
+    "paperCompileOnly"(paperText.output)
+    "paperTextCompileOnly"("io.papermc.paper:paper-api:$paperApi")
+
     testImplementation("io.papermc.paper:paper-api:$paperApi")
+    testImplementation(paper.output)
+    testImplementation(paperText.output)
     testImplementation("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
     testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
@@ -65,6 +101,30 @@ tasks {
         filesMatching("plugin.yml") { expand(properties) }
     }
 
+    // Partes do jar final, que não servem sozinhas.
+    val parts = layout.buildDirectory.dir("tmp/partes")
+    jar { destinationDirectory = parts }
+
+    // O Adventure entra com outro nome de pacote. Com o nome original, os outros plugins do Spigot o
+    // encontrariam aqui e pensariam que o servidor é Paper.
+    shadowJar {
+        destinationDirectory = parts
+        configurations = listOf(bundled)
+        from(paper.output)
+        relocate("net.kyori", "br.com.terralix.libs.kyori")
+        exclude("META-INF/maven/**", "META-INF/versions/**", "META-INF/services/**", "META-INF/proguard/**",
+                "META-INF/LICENSE*", "**/module-info.class", "org/jetbrains/**", "org/intellij/**", "org/jspecify/**")
+    }
+
+    val pluginJar = register<Jar>("pluginJar") {
+        description = "Junta tudo no jar que vai para a pasta plugins."
+        group = "build"
+        from(zipTree(shadowJar.flatMap { it.archiveFile }))
+        from(paperText.output)
+    }
+
+    assemble { dependsOn(pluginJar) }
+
     // Os testes carregam o TestPlugin com o mesmo plugin.yml do plugin.
     processTestResources {
         from(processResources) {
@@ -73,7 +133,27 @@ tasks {
         }
     }
 
-    test {
+    // Os mesmos testes, agora com a parte do Spigot. O servidor simulado imita o Paper, que também tem essa API.
+    val testSpigot = register<Test>("testSpigot") {
+        description = "Roda os testes com a parte do Spigot."
+        group = "verification"
+        testClassesDirs = sourceSets.test.get().output.classesDirs
+        classpath = sourceSets.test.get().runtimeClasspath
+        systemProperty("terralix.spigot", true)
+        filter {
+            // O MockBukkit põe a mensagem da barra de ação junto com o chat e perde o texto ao passar o mouse.
+            excludeTestsMatching("*.ClaimCommandsTest.listaOrdenaESeparaEmPaginas")
+            excludeTestsMatching("*.ProtectionTest.soODonoQuebraEConstroi")
+            excludeTestsMatching("*.RulesTest.explicacoesAparecemAoPassarOMouse")
+            // Precisam do usercache.json, que só um servidor de verdade grava.
+            excludeTestsMatching("*.MembersTest.conviteEsperaQuemEstaForaESobreviveAoReinicio")
+            excludeTestsMatching("*.MailTest.mensagensEsperamQuemEstaFora")
+        }
+    }
+
+    check { dependsOn(testSpigot) }
+
+    withType<Test>().configureEach {
         useJUnitPlatform()
         // O driver do SQLite carrega uma biblioteca nativa.
         jvmArgs("--enable-native-access=ALL-UNNAMED")
@@ -93,5 +173,6 @@ tasks {
 
     runServer {
         minecraftVersion(minecraft)
+        pluginJars(pluginJar.flatMap { it.archiveFile })
     }
 }

@@ -1,10 +1,9 @@
 package br.com.terralix.commands;
 
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.literal;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.function.Consumer;
 import org.bukkit.command.CommandSender;
 
@@ -15,17 +14,17 @@ final class Subcommands {
     }
 
     /** Um subcomando sem argumentos que exige uma permissão. */
-    static LiteralArgumentBuilder<CommandSourceStack> action(
+    static LiteralArgumentBuilder<CommandSender> action(
             String name, String permission, Consumer<CommandSender> handler) {
         return literal(name)
                 .requires(source -> has(source, permission))
                 .executes(context -> {
-                    handler.accept(context.getSource().getSender());
+                    handler.accept(context.getSource());
                     return Command.SINGLE_SUCCESS;
                 });
     }
 
-    static boolean has(CommandSourceStack source, String permission) {
-        return source.getSender().hasPermission(permission);
+    static boolean has(CommandSender source, String permission) {
+        return source.hasPermission(permission);
     }
 }

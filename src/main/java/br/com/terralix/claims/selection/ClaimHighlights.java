@@ -190,7 +190,7 @@ public final class ClaimHighlights {
     }
 
     private static boolean isGround(Block block) {
-        return block.isSolid() || block.isLiquid();
+        return block.getType().isSolid() || block.isLiquid();
     }
 
     /**

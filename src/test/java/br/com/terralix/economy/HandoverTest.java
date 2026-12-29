@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import br.com.terralix.PluginTest;
 import br.com.terralix.TestPlugin;
+import br.com.terralix.platform.Platform;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.UUID;
@@ -31,7 +32,7 @@ class HandoverTest extends PluginTest {
 
     private void store(ItemStack item) throws Exception {
         StringBuilder hex = new StringBuilder();
-        for (byte b : item.serializeAsBytes()) {
+        for (byte b : Platform.current().save(item)) {
             hex.append(String.format("%02x", b));
         }
         execute("INSERT INTO rental_storage (player_uuid, place, item, created_at) VALUES ('" + ana.getUniqueId()
@@ -112,9 +113,9 @@ class HandoverTest extends PluginTest {
 
         PlayerMock admin = admin();
         settle();
-        run(admin, "terreno admin entregas Ana", "1 pilha(s) de itens e $0");
-        run(admin, "terreno admin entregas confirmar", "1 pilha(s) de Ana voltaram");
-        assertTrue(say(admin, "terreno admin entregas confirmar").contains("nada"));
+        run(admin, "terreno admin entregas Ana", "1 pilha(s) de itens");
+        run(admin, "terreno admin entregas confirmar itens", "1 pilha(s) de Ana voltaram");
+        assertTrue(say(admin, "terreno admin entregas confirmar itens").contains("nada"));
         run(ana, "terreno aluguel buscar", "Você pegou tudo");
         assertEquals(10, diamonds());
         run(admin, "terreno admin entregas Ana", "não tem nenhuma entrega");
@@ -126,7 +127,7 @@ class HandoverTest extends PluginTest {
     void soAAdministracaoVeAsEntregas() {
         say(ana, "terreno admin entregas Ana");
         assertTrue(query("SELECT id FROM claim_logs WHERE action = 'DELIVERY_RELEASED'").isEmpty());
-        assertFalse(say(ana, "terreno admin entregas confirmar").contains("voltaram"));
+        assertFalse(say(ana, "terreno admin entregas confirmar itens").contains("voltaram"));
     }
 
     @Test
@@ -143,8 +144,8 @@ class HandoverTest extends PluginTest {
 
         PlayerMock admin = admin();
         settle();
-        run(admin, "terreno admin entregas Ana", "0 pilha(s) de itens e $300");
-        run(admin, "terreno admin entregas confirmar", "$300 volta");
+        run(admin, "terreno admin entregas Ana", "$300 em 1 pagamento(s)");
+        run(admin, "terreno admin entregas confirmar dinheiro", "$300 de Ana voltaram");
         settle();
         assertEquals(350, money());
         assertTrue(query("SELECT id FROM pending_payouts").isEmpty());
@@ -160,6 +161,66 @@ class HandoverTest extends PluginTest {
         minute();
         assertEquals(300, money());
         assertEquals(List.of("REVIEW"), query("SELECT state FROM pending_payouts"));
+    }
+
+    @Test
+    void oQueChegouEhEncerradoENaoVoltaComOProximo() throws Exception {
+        economy.available = false;
+        owe(300);
+        restart("UPDATE pending_payouts SET state = 'DELIVERING'");
+        economy.available = true;
+        PlayerMock admin = admin();
+        settle();
+        run(admin, "terreno admin entregas Ana", "$300 em 1 pagamento(s)");
+        run(admin, "terreno admin entregas chegou dinheiro", "$300 de Ana não serão pagos de novo");
+        assertEquals(List.of("CLOSED"), query("SELECT state FROM pending_payouts"));
+
+        owe(50);
+        execute("UPDATE pending_payouts SET state = 'REVIEW' WHERE amount = 50");
+        run(admin, "terreno admin entregas Ana", "$50 em 1 pagamento(s)");
+        run(admin, "terreno admin entregas confirmar dinheiro", "$50 de Ana voltaram");
+        settle();
+        assertEquals(50, money());
+    }
+
+    @Test
+    void aRespostaValeSoParaOQueFoiMostrado() throws Exception {
+        store(new ItemStack(Material.DIAMOND, 10));
+        owe(300);
+        execute("UPDATE rental_storage SET state = 'REVIEW'");
+        execute("UPDATE pending_payouts SET state = 'REVIEW'");
+        plugin.reload();
+        PlayerMock admin = admin();
+        settle();
+        run(admin, "terreno admin entregas Ana", "$300 em 1 pagamento(s)");
+        owe(50);
+        execute("UPDATE pending_payouts SET state = 'REVIEW' WHERE amount = 50");
+
+        run(admin, "terreno admin entregas confirmar dinheiro", "$300 de Ana voltaram");
+        settle();
+        assertEquals(300, money());
+        assertEquals(List.of("50.0"), query("SELECT amount FROM pending_payouts WHERE state = 'REVIEW'"));
+        assertEquals(List.of("REVIEW"), query("SELECT state FROM rental_storage"));
+
+        // Os itens continuam esperando a resposta deles.
+        run(admin, "terreno admin entregas chegou itens", "1 pilha(s) de Ana não serão entregues");
+        assertEquals(List.of("CLOSED"), query("SELECT state FROM rental_storage"));
+        assertTrue(say(ana, "terreno aluguel buscar").contains("está vazio"));
+        assertEquals(0, diamonds());
+    }
+
+    @Test
+    void umErroDaEconomiaNaDevolucaoEsperaAAdministracao() throws Exception {
+        createClaim(ana, 0, 0, 9, 9, "Vila");
+        economy.set(ana.getUniqueId(), 100);
+        execute("CREATE TRIGGER falha BEFORE INSERT ON claim_vault_entries BEGIN SELECT RAISE(ABORT, 'falha'); END");
+        economy.crashing = true;
+        run(ana, "terreno cofre depositar 40", "Não foi possível salvar");
+        economy.crashing = false;
+        settle();
+        assertEquals(List.of("REVIEW"), query("SELECT state FROM pending_payouts WHERE amount = 40"));
+        minute();
+        assertEquals(100, money());
     }
 
     @Test

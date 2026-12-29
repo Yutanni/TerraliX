@@ -12,6 +12,7 @@ import br.com.terralix.economy.Payments;
 import br.com.terralix.economy.rental.Rental;
 import br.com.terralix.economy.rental.RentalService;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.social.visit.ClaimDirectory;
 import br.com.terralix.social.visit.VisitBook;
 import br.com.terralix.social.visit.VisitTravel;
@@ -147,7 +148,7 @@ public final class SignService implements Listener {
     }
 
     private void load(Chunk chunk) {
-        for (BlockState state : chunk.getTileEntities(block -> Tag.ALL_SIGNS.isTagged(block.getType()), false)) {
+        for (BlockState state : Platform.current().tiles(chunk, block -> Tag.ALL_SIGNS.isTagged(block.getType()))) {
             if (state instanceof Sign sign && sign.getPersistentDataContainer().has(kindKey)) {
                 loaded.add(state.getLocation());
             }
@@ -156,7 +157,7 @@ public final class SignService implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     void onWrite(SignChangeEvent event) {
-        List<String> lines = event.lines().stream().map(PlainTextComponentSerializer.plainText()::serialize).toList();
+        List<String> lines = Platform.current().lines(event);
         Optional<Kind> kind = Kind.of(lines.getFirst());
         // As informações aparecem na frente.
         if (kind.isEmpty() || event.getSide() != Side.FRONT) {
@@ -198,7 +199,7 @@ public final class SignService implements Listener {
         long subdivisionId = subdivision == null ? 0 : subdivision.id();
         // O jogo só grava o texto depois do evento.
         context.tasks().main().execute(() -> {
-            if (at.getBlock().getState(false) instanceof Sign sign) {
+            if (at.getBlock().getState() instanceof Sign sign) {
                 PersistentDataContainer data = sign.getPersistentDataContainer();
                 data.set(kindKey, PersistentDataType.STRING, kindId);
                 data.set(claimKey, PersistentDataType.LONG, claimId);
@@ -216,7 +217,7 @@ public final class SignService implements Listener {
     void onClick(PlayerInteractEvent event) {
         Block block = event.getClickedBlock();
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || block == null || !loaded.contains(block.getLocation())
-                || !(block.getState(false) instanceof Sign sign)) {
+                || !(block.getState() instanceof Sign sign)) {
             return;
         }
         Optional<Kind> kind = kindOf(sign);
@@ -255,18 +256,12 @@ public final class SignService implements Listener {
     }
 
     private void refresh(Location at) {
-        if (!(at.getBlock().getState(false) instanceof Sign sign) || kindOf(sign).isEmpty()) {
+        if (!(at.getBlock().getState() instanceof Sign sign) || kindOf(sign).isEmpty()) {
             loaded.remove(at);
             return;
         }
         List<Component> lines = text(kindOf(sign).get(), sign);
-        SignSide front = sign.getSide(Side.FRONT);
-        boolean changed = false;
-        for (int i = 0; i < lines.size(); i++) {
-            changed |= !front.line(i).equals(lines.get(i));
-            front.line(i, lines.get(i));
-        }
-        if (changed) {
+        if (Platform.current().write(sign.getSide(Side.FRONT), lines)) {
             sign.update();
         }
     }

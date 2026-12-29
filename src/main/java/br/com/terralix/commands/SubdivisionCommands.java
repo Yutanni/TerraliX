@@ -15,7 +15,6 @@ import br.com.terralix.config.Settings;
 import br.com.terralix.permissions.ClaimRole;
 import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +22,7 @@ import java.util.OptionalInt;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno sub}: os subterrenos. Quase tudo vale para o subterreno em que o jogador está. */
@@ -57,13 +57,13 @@ public final class SubdivisionCommands implements CommandGroup {
 
     /** {@code sub} e {@code subterreno} fazem o mesmo. */
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(node("sub"), node("subterreno"));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> node(String name) {
+    private LiteralArgumentBuilder<CommandSender> node(String name) {
         String permission = Permissions.CLAIM_SUBDIVISION;
-        LiteralArgumentBuilder<CommandSourceStack> node = action(name, permission, support.player(this::list))
+        LiteralArgumentBuilder<CommandSender> node = action(name, permission, support.player(this::list))
                 .then(action("listar", permission, support.player(this::list)))
                 .then(action("info", permission, support.player(this::info)))
                 .then(action("criar", permission, support.usage("/terreno sub criar <nome>"))

@@ -16,7 +16,6 @@ import br.com.terralix.social.activity.Activities;
 import br.com.terralix.social.activity.Activity;
 import br.com.terralix.social.visit.VisitBook;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.Set;
@@ -24,6 +23,7 @@ import java.util.UUID;
 import java.util.stream.IntStream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -62,7 +62,7 @@ public final class TutorialCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(action("tutorial", Permissions.CLAIM_CREATE, support.player(MODULE, p -> show(p, "")))
                 .then(choice("passo", STEPS.stream().map(Step::id).toList())
                         .executes(support.run(MODULE, (p, c) -> show(p, getString(c, "passo"))))));

@@ -9,7 +9,6 @@ import br.com.terralix.admin.log.LogFilter;
 import br.com.terralix.admin.log.LogKind;
 import br.com.terralix.utils.Durations;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -20,6 +19,7 @@ import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.Server;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -36,7 +36,7 @@ public final class LogQuery {
         this.support = support;
     }
 
-    RequiredArgumentBuilder<CommandSourceStack, String> argument(Server server) {
+    RequiredArgumentBuilder<CommandSender, String> argument(Server server) {
         return Filters.argument(KEYS, key -> switch (key) {
             case "jogador" -> server.getOnlinePlayers().stream().map(Player::getName).toList();
             case "acao" -> Arrays.stream(LogKind.values()).map(LogKind::id).toList();
@@ -126,6 +126,6 @@ public final class LogQuery {
             return Component.text("?");
         }
         Material material = Material.matchMaterial(data.split("\\[", 2)[0]);
-        return material == null ? Component.text(data) : Component.translatable(material.translationKey());
+        return material == null ? Component.text(data) : Component.translatable(material.getTranslationKey());
     }
 }

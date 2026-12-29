@@ -9,10 +9,12 @@ import br.com.terralix.config.Messages;
 import br.com.terralix.config.SocialSettings;
 import br.com.terralix.core.Context;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.players.Preference;
 import br.com.terralix.teleport.TeleportKind;
 import br.com.terralix.teleport.TeleportService;
 import br.com.terralix.teleport.Trip;
+import br.com.terralix.utils.Moves;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
@@ -22,7 +24,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.kyori.adventure.title.Title;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -50,8 +51,9 @@ public final class VisitTracker implements Listener {
     private record Inside(long claim, Instant since, boolean visiting) {
     }
 
-    private static final Title.Times ENTRY_TIMES = Title.Times.times(Duration.ofMillis(250), Duration.ofMillis(2_250),
-            Duration.ofMillis(500));
+    private static final Duration FADE_IN = Duration.ofMillis(250);
+    private static final Duration STAY = Duration.ofMillis(2_250);
+    private static final Duration FADE_OUT = Duration.ofMillis(500);
 
     private final Map<UUID, Inside> inside = new HashMap<>();
     /** Terreno em que cada jogador entra mesmo bloqueado, porque a administração mandou. */
@@ -98,7 +100,7 @@ public final class VisitTracker implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     void onMove(PlayerMoveEvent event) {
-        if (!event.hasChangedBlock()) {
+        if (!Moves.changedBlock(event)) {
             return;
         }
         Claim to = context.claims().at(event.getTo());
@@ -111,7 +113,7 @@ public final class VisitTracker implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onMoved(PlayerMoveEvent event) {
-        if (event.hasChangedBlock()) {
+        if (Moves.changedBlock(event)) {
             update(event.getPlayer(), context.claims().at(event.getTo()));
         }
     }
@@ -170,7 +172,7 @@ public final class VisitTracker implements Listener {
     }
 
     private void keepOut(Player player, Claim claim) {
-        player.sendActionBar(context.messages().get().get("visita.bloqueado", unparsed("terreno", claim.name())));
+        Platform.current().actionBar(player, context.messages().get().get("visita.bloqueado", unparsed("terreno", claim.name())));
     }
 
     /** Leva para a divisa mais próxima quem acabou de ser bloqueado. */
@@ -210,7 +212,7 @@ public final class VisitTracker implements Listener {
             letIn.remove(player.getUniqueId());
         }
         if (claim == null && context.players().isOn(player.getUniqueId(), Preference.ENTRY_NOTICE)) {
-            player.sendActionBar(context.messages().get().get("visita.saiu"));
+            Platform.current().actionBar(player, context.messages().get().get("visita.saiu"));
         }
         arrive(player, claim);
     }
@@ -247,17 +249,17 @@ public final class VisitTracker implements Listener {
         Instant left = justLeft.getOrDefault(player.getUniqueId(), Map.of()).get(claim.id());
         boolean repeated = left != null && left.plus(notice.repeat()).isAfter(Instant.now());
         if (!visiting || repeated) {
-            player.sendActionBar(texts.get("visita.entrou", about));
+            Platform.current().actionBar(player, texts.get("visita.entrou", about));
             return;
         }
         if (notice.title()) {
             // Só quando o dono ligou o PvP: onde o servidor inteiro permite lutar, isso não é novidade.
             boolean danger = Boolean.TRUE.equals(claim.flags().get(ClaimFlag.PVP))
                     && context.settings().get().flags().isOn(claim, ClaimFlag.PVP);
-            player.showTitle(Title.title(texts.get("visita.titulo", about),
-                    texts.get(danger ? "visita.subtitulo-pvp" : "visita.subtitulo", about), ENTRY_TIMES));
+            Platform.current().title(player, texts.get("visita.titulo", about),
+                    texts.get(danger ? "visita.subtitulo-pvp" : "visita.subtitulo", about), FADE_IN, STAY, FADE_OUT);
         } else {
-            player.sendActionBar(texts.get("visita.entrou", about));
+            Platform.current().actionBar(player, texts.get("visita.entrou", about));
         }
         if (notice.sound()) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_CHIME, 0.6f, 1.2f);

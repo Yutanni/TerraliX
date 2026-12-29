@@ -9,7 +9,7 @@ import br.com.terralix.config.Messages;
 import br.com.terralix.core.Context;
 import br.com.terralix.core.Module;
 import br.com.terralix.permissions.ClaimRole;
-import io.papermc.paper.event.player.AsyncChatEvent;
+import br.com.terralix.platform.Platform;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -18,7 +18,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -54,6 +53,8 @@ public final class ClaimChat implements Module, Listener {
     @Override
     public void enable() {
         context.listen(this);
+        // Depois dos plugins de silenciar, que cancelam antes, e antes dos que mostram a mensagem para todos.
+        Platform.current().onChat(context.plugin(), this, EventPriority.LOW, this::capture);
     }
 
     @Override
@@ -110,22 +111,20 @@ public final class ClaimChat implements Module, Listener {
         context.logger().info("[chat de " + claim.name() + " #" + claim.id() + "] " + author.getName() + ": " + text);
     }
 
-    /** Depois dos plugins de silenciar, que cancelam antes, e antes dos que mostram a mensagem para todos. */
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onChat(AsyncChatEvent event) {
-        Player player = event.getPlayer();
+    /** @return se a mensagem é do terreno, e não do chat de todos */
+    private boolean capture(Player player, String message) {
         Long id = fixed.get(player.getUniqueId());
         if (id == null) {
-            return;
+            return false;
         }
-        event.setCancelled(true);
-        String text = PlainTextComponentSerializer.plainText().serialize(event.message()).strip();
+        String text = message.strip();
         context.tasks().main().execute(() -> context.claims().byId(id).filter(claim -> isIn(claim, player.getUniqueId()))
                 .ifPresentOrElse(claim -> say(player, claim, text), () -> {
                     // A mensagem não vai para o chat de todos: ela era só para o terreno.
                     release(player);
                     context.messages().get().send(player, "chat.saiu-do-terreno");
                 }));
+        return true;
     }
 
     @EventHandler

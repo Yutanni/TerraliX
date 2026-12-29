@@ -7,7 +7,7 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -26,7 +26,6 @@ import br.com.terralix.social.activity.Activities;
 import br.com.terralix.social.activity.Activity;
 import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -39,6 +38,7 @@ import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Server;
 import org.bukkit.World;
 import org.bukkit.block.BlockFace;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -135,7 +135,7 @@ public final class LandCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 resize("expandir", 1),
                 resize("reduzir", -1),
@@ -155,7 +155,7 @@ public final class LandCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(
                 action("abandonados", Permissions.ADMIN_RESTORE, support.player(this::listAbandoned)),
                 action("restaurar", Permissions.ADMIN_RESTORE, support.usage("/terreno admin restaurar <id>"))
@@ -165,7 +165,7 @@ public final class LandCommands implements CommandGroup {
 
     // Tamanho
 
-    private LiteralArgumentBuilder<CommandSourceStack> resize(String name, int direction) {
+    private LiteralArgumentBuilder<CommandSender> resize(String name, int direction) {
         return action(name, Permissions.CLAIM_RESIZE, support.usage("/terreno " + name + " <blocos> [direção]"))
                 .then(argument("blocos", integer(1, MAX_STEP))
                         .executes(support.run((p, c) -> resize(p, Side.facing(p), direction * getInteger(c, "blocos"))))

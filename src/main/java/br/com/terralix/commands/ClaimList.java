@@ -3,7 +3,7 @@ package br.com.terralix.commands;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -13,7 +13,6 @@ import br.com.terralix.claims.ClaimService;
 import br.com.terralix.config.Messages;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -54,14 +53,14 @@ final class ClaimList {
     }
 
     /** @param forPlayers adapta uma ação de jogador para qualquer pessoa que use o comando */
-    LiteralArgumentBuilder<CommandSourceStack> node(Function<Consumer<Player>, Consumer<CommandSender>> forPlayers) {
-        LiteralArgumentBuilder<CommandSourceStack> node =
+    LiteralArgumentBuilder<CommandSender> node(Function<Consumer<Player>, Consumer<CommandSender>> forPlayers) {
+        LiteralArgumentBuilder<CommandSender> node =
                 action("listar", Permissions.CLAIM_LIST, forPlayers.apply(p -> send(p, Order.MUNDO, 1)));
         for (Order order : Order.values()) {
             node.then(action(order.id(), Permissions.CLAIM_LIST, forPlayers.apply(p -> send(p, order, 1)))
                     .then(argument("pagina", integer(1)).executes(context -> {
                         int page = getInteger(context, "pagina");
-                        forPlayers.apply(p -> send(p, order, page)).accept(context.getSource().getSender());
+                        forPlayers.apply(p -> send(p, order, page)).accept(context.getSource());
                         return Command.SINGLE_SUCCESS;
                     })));
         }

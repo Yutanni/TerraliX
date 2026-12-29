@@ -4,7 +4,7 @@ import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 
 import br.com.terralix.claims.BlockBalance;
@@ -14,11 +14,11 @@ import br.com.terralix.config.BalanceSettings;
 import br.com.terralix.core.Context;
 import br.com.terralix.economy.Payments;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.UUID;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** O extrato do saldo de blocos: de onde vieram, quanto está em uso e quanto sobra. */
@@ -38,13 +38,13 @@ public final class BalanceCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(action("saldo", Permissions.CLAIM_LIST,
                 support.player(BlockBalance.MODULE, p -> statement(p, p.getUniqueId()))));
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(action("saldo", Permissions.ADMIN_EDIT, support.usage("/terreno admin saldo <jogador> [blocos]"))
                 .then(support.playerName()
                         .executes(support.run(BlockBalance.MODULE, (p, c) ->

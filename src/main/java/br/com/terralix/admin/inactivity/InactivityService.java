@@ -13,6 +13,7 @@ import br.com.terralix.core.Context;
 import br.com.terralix.core.SimpleModule;
 import br.com.terralix.economy.rental.Rental;
 import br.com.terralix.economy.rental.RentalService;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.social.mail.MailService;
 import br.com.terralix.storage.Sql;
 import java.sql.Connection;
@@ -199,7 +200,7 @@ public final class InactivityService implements Listener {
             people = Stream.of(people, claim.members().keySet().stream(), tenants).flatMap(Function.identity());
         }
         return people.map(context.server()::getOfflinePlayer)
-                .map(player -> player.isOnline() ? Instant.now() : Instant.ofEpochMilli(player.getLastSeen()))
+                .map(player -> player.isOnline() ? Instant.now() : Instant.ofEpochMilli(Platform.current().lastSeen(player)))
                 .filter(known::isBefore).max(Comparator.naturalOrder()).orElse(known);
     }
 

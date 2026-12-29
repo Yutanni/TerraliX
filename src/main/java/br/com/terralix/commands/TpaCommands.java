@@ -17,7 +17,6 @@ import br.com.terralix.teleport.tpa.TpaService;
 import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -26,6 +25,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import net.kyori.adventure.text.event.ClickEvent;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -50,7 +50,7 @@ public final class TpaCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(
                 action("tpa", Permissions.TPA, support.usage("/tpa <jogador>"))
                         .then(support.playerName().executes(run((p, name) -> ask(p, name, false)))),
@@ -66,7 +66,7 @@ public final class TpaCommands implements CommandGroup {
                 action("tptoggle", Permissions.TPA, support.player(TeleportModule.ID, this::toggle)));
     }
 
-    private Command<CommandSourceStack> run(BiConsumer<Player, String> handler) {
+    private Command<CommandSender> run(BiConsumer<Player, String> handler) {
         return support.run(TeleportModule.ID, (player, context) -> handler.accept(player, getString(context, "jogador")));
     }
 

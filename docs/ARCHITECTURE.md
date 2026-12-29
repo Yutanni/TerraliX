@@ -12,23 +12,25 @@ The seven phases and the extras in the specification are done. After them came t
 1.4.0, rules for each claim, the block balance, flying, the tutorial and the web map. Version 1.5.0 brought a chat and a
 vault for each claim, the GriefPrevention import and support for people playing on phones or consoles, and 1.6.0 put the
 whole plugin in English. 1.6.1 only strengthens what was already there: nothing the plugin holds is delivered twice, not
-even when the server crashes halfway. The commands, permissions and placeholders are listed in [COMMANDS.md](COMMANDS.md).
+even when the server crashes halfway. 1.7.0 also runs on Spigot servers, with the same jar. The commands, permissions and placeholders are listed in [COMMANDS.md](COMMANDS.md).
 
-The visuals were checked in a real client in 1.1.1 and 1.5.0. The server tests use simulated players, which confirm the
+The visuals were checked in a real client in 1.1.1, 1.5.0 and, on Spigot, 1.7.0. The server tests use simulated players, which confirm the
 items, the text and the clicks but do not show how they look on screen.
 
 ## 2. Chosen versions
 
 | Item | Choice | Reason |
 |---|---|---|
-| Paper API | `26.3.build.258-stable` | Stable version. 26.4.1 is still in alpha. |
-| Java | 25 | It is the version Paper recommends for 26.3. |
+| Spigot API | `26.3-R0.1` | It is the part that Paper has too. The whole plugin is written with it. |
+| Paper API | `26.3.build.258-stable` | Only for what Paper does better. Stable version; 26.4.1 is still in alpha. |
+| Java | 25 | It is the version Minecraft 26.3 requires, on Spigot and on Paper. |
 | Build | Gradle 9.9.4 with the Kotlin DSL | It is the format used in the Paper documentation, and it can start a test server with `runServer`. |
-| SQLite | driver 3.49.1.0 | It already comes with the Paper 26.3 server, so the plugin jar carries nothing extra. |
+| SQLite | driver 3.49.1.0 | It already comes with Spigot and Paper 26.3. |
+| Text | Adventure 5.2.0, inside the jar | Spigot does not have it. Its package is renamed, so that no other plugin finds it. |
 | Tests | JUnit 6 and MockBukkit 4.134.1 | MockBukkit simulates the server on the same 26.3 version. |
 
-**Compatibility:** the plugin supports the 26.3 line. A new version of Paper comes in once it is stable and the tests pass
-on it. Versions 1.21 and earlier are left out because they use Java 21 and a different API. We do not use internal server
+**Compatibility:** the plugin supports the 26.3 line of Spigot and Paper. A new version comes in once it is stable and the
+tests pass on it. Versions 1.21 and earlier are left out because they use Java 21 and a different API. We do not use internal server
 classes (NMS), which makes updating easier.
 
 **Folia:** out of scope. The plugin does not declare support, and Folia refuses plugins that do not.
@@ -39,7 +41,7 @@ works with no extra code, because the plugin checks permissions through the serv
 | Plugin | Tested with | Without it |
 |---|---|---|
 | Vault and an economy plugin | Vault 1.7.3 and a test economy | Anything with a price is refused, with a notice. Anything that costs 0 works. With `modulos.economia: false`, the shop goes away and the prices in `config.yml` become 0. |
-| PlaceholderAPI | 2.12.3. Version 2.11.6 does not start on Paper 26.3. | The placeholders do not exist. |
+| PlaceholderAPI | 2.12.3. Version 2.11.6 does not start on 26.3. | The placeholders do not exist. |
 | CoreProtect | 25.0 | TerraliX's own log and rollback work the same way. |
 | squaremap or BlueMap | squaremap 1.4.4 and BlueMap 5.31 | Claims do not show up on a web map. Nothing else changes. |
 
@@ -50,7 +52,7 @@ Dynmap was left out: its newest version, as of December 2026, is for Minecraft 1
 ```mermaid
 flowchart TD
     J[Player] --> C[commands and gui]
-    J --> L[Paper listeners]
+    J --> L[Server listeners]
     L --> P[protection]
     C --> S[Module services]
     P --> A[permissions: who can?]
@@ -91,6 +93,28 @@ Rules that keep the modules independent:
 
 Each listener lives in the package of the module it belongs to, not in a general `listeners` package. That way, turning a
 module off also turns off its listeners. It is the only change to the suggested structure.
+
+### Spigot and Paper in the same jar
+
+The main code only sees the Spigot API. Whatever differs between the two servers sits behind the `Platform` interface:
+
+| Where | What it is | Compiled with |
+|---|---|---|
+| `src/main`, package `platform` | `SpigotPlatform`, using the Spigot API | Spigot |
+| `src/paper` | `PaperPlatform`, which replaces only what Paper does better | Paper |
+| `src/paperText` | `PaperText`, which hands the text to Paper in its own format | Paper |
+
+At startup, `Platforms` picks one of them. The `pluginJar` task puts everything in a single jar, and `./gradlew build` runs
+the tests twice, once with each part.
+
+What players or the staff may notice on Spigot:
+
+- A teleport waits for the destination to load. If nobody has been there, the server may freeze for a moment.
+- The server does not say when a copper golem picks a chest. The plugin checks once a second and keeps a golem away from
+  chests it may not use.
+- The names of game items are in English in the menus, because Spigot does not take translated names there.
+- Items that went into the rental storage on a Paper server do not open on Spigot. Nothing is lost:
+  it works again on Paper. From Spigot to Paper, everything opens.
 
 ## 4. Threads, cache and writes
 
@@ -169,6 +193,9 @@ stopped when they cross the border between claims of different owners or come fr
 stricter: they destroy nothing inside a claim, not even when the owner caused them. A restricted subclaim is isolated from
 the rest of the claim, and none of this crosses its border.
 
+A copper golem uses the chests of the place it belongs to: where it was created, or where someone with access took it with
+a lead or in a vehicle. Walking into a claim does not give it access to the chests there.
+
 **What the protection does not cover yet:**
 
 - Redstone signals that cross the border. A circuit placed right outside can trigger a mechanism inside.
@@ -212,7 +239,7 @@ withdrawal, and `imports`, with what already came from another plugin, so that i
 it: each row is reserved (`DELIVERING`) before the money or the item goes out, and is only deleted after the delivery. If
 the server crashes in between, there is no way to know whether the delivery happened. The row moves to `REVIEW`, the
 console says so, and it only goes back to waiting (`WAITING`) when someone from the staff checks and uses
-`/claim admin deliveries <player>`.
+`/claim admin deliveries <player>`. If they answer that the delivery arrived, the row stays as `CLOSED` and never goes out again.
 
 - **Upgrade:** on startup, the plugin applies the missing migrations, each in a transaction, and makes a backup first if
   there is already data.
@@ -308,7 +335,7 @@ commands/
     Confirmations, ContractBook, EstateCommands, EstateDeals, EstateDesk,
     EstateText, Filters, FlagCommands, Help, HomeCommands, ImportCommands,
     InactivityCommands, LandCommands, LogCommands, LogQuery, MemberCommands,
-    OverviewCommands, PermissionCommands, Permissions, PortalCommands,
+    Nodes, OverviewCommands, PermissionCommands, Permissions, PortalCommands,
     ProfileCommands, PromotionCommands, RentalCommands, RollbackCommands,
     ShopCommands, Subcommands, SubdivisionCommands, TerrenoCommand,
     TpaCommands, TutorialCommands, VaultCommands, VisitCommands,
@@ -325,7 +352,7 @@ core/
 economy/
     EconomyGateway, Handover, Payments, Payouts, ServerEconomy, ShopItem, VaultEconomy
 economy/rental/
-    ContainerAccess, PaperContainerAccess, Rental, RentalLedger,
+    ContainerAccess, ServerContainerAccess, Rental, RentalLedger,
     RentalModule, RentalPayment, RentalRepository, RentalReview,
     RentalService, RentalStatus, RentalStorage, RentalTerms
 economy/vault/
@@ -346,11 +373,18 @@ permissions/invite/
     Invite, InviteNotifier, InviteRepository, InviteService, MembersModule
 permissions/member/
     MemberRepository, MemberService
+platform/
+    KnownPlayers, Origins, Platform, Platforms, SpigotCommand,
+    SpigotPlatform, SpigotText
+platform/paper/ (src/paper)
+    PaperCommands, PaperPlatform
+platform/paper/text/ (src/paperText)
+    PaperText
 players/
     BedrockPlayers, PlayerCache, PlayerSettings, PlayersModule, Preference
 protection/
     BlockProtectionListener, ClaimFlagListener, ClaimGuard, DenialListener,
-    EntityProtectionListener, IntrusionAlerts, LoginLock, ProtectionModule,
+    EntityProtectionListener, GolemGuard, IntrusionAlerts, LoginLock, ProtectionModule,
     WorldProtectionListener
 realestate/
     Appraiser, Auction, AuctionService, Estate, EstateRepository, Financing,
@@ -377,7 +411,7 @@ storage/
 storage/backup/
     BackupModule, BackupService
 teleport/
-    CombatTracker, CooldownTracker, PaperWorldAccess, SafeLocationFinder,
+    CombatTracker, CooldownTracker, ServerWorldAccess, SafeLocationFinder,
     TeleportKind, TeleportModule, TeleportService, Trip, WorldAccess
 teleport/back/
     BackService
@@ -388,7 +422,8 @@ teleport/tpa/
 teleport/warp/
     Warp, WarpService, WarpsModule
 utils/
-    Actors, Durations, Money, PermissionNumbers, Place, PlayerNames, Tasks
+    Actors, Durations, Items, Money, Moves, PermissionNumbers, Place,
+    PlayerNames, SavedPlace, Tasks
 ```
 
 Files in `src/main/resources/`:
@@ -407,7 +442,7 @@ versoes/         the originals from earlier versions, used to update the files
 - **Load:** `LoadTest` creates 10 thousand claims, 50 thousand members, 100 thousand visits and 200 thousand log records.
   Walking and breaking blocks cost hundredths of a millisecond, and a reload takes less than a second.
 - **Real server:** a script with simulated players inside Paper 26.3, with Vault, PlaceholderAPI, CoreProtect, squaremap
-  and BlueMap. Almost every blocked attempt has an identical one outside the claim, to prove that the test works. The
+  and BlueMap, and the same script on Spigot 26.3. Almost every blocked attempt has an identical one outside the claim, to prove that the test works. The
   script also upgrades a 0.4.1 server and restarts the server to check what was saved.
 
 ## 9. Commands and permissions
@@ -418,7 +453,7 @@ They are in [COMMANDS.md](COMMANDS.md).
 
 | Risk | How it is handled |
 |---|---|
-| Vault is old and may fail on a new Paper version | The economy sits behind `EconomyGateway`. Vault 1.7.3 was tested on 26.3. |
+| Vault is old and may fail on a new server version | The economy sits behind `EconomyGateway`. Vault 1.7.3 was tested on 26.3. |
 | Rare mechanisms slip past the protection | One test for each type of event and an attack script on a real server. |
 | `claim_logs` grows without limit | Batched writes and a retention period in `registros.guardar-dias`. |
 | Deleting and recreating a world changes its UUID | The old claims are left with no world. `/claim admin worlds link` links them to the new one. |

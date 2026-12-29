@@ -12,7 +12,6 @@ import br.com.terralix.PluginTest;
 import br.com.terralix.TestPlugin;
 import br.com.terralix.config.ConfigException;
 import br.com.terralix.economy.FakeEconomy;
-import io.papermc.paper.event.player.AsyncChatEvent;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -22,7 +21,6 @@ import java.util.UUID;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.kyori.adventure.chat.SignedMessage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Location;
@@ -157,11 +155,7 @@ class MenuTest extends PluginTest {
 
     private void answer(PlayerMock player, String text) throws InterruptedException {
         assertNull(view(player));
-        AsyncChatEvent event = new AsyncChatEvent(false, player, Set.of(player), (source, name, message, viewer) -> message,
-                Component.text(text), Component.text(text), SignedMessage.system(text, Component.text(text)));
-        server.getPluginManager().callEvent(event);
-        assertTrue(event.isCancelled());
-        settle();
+        assertTrue(chat(player, text));
         // O menu mostra o resultado um pouco depois do comando.
         settle();
     }

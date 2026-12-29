@@ -38,7 +38,7 @@ public final class Payouts {
     public void recover() {
         context.logFailure(handover.recover().thenAccept(players -> players.stream().distinct().forEach(player ->
                 context.logger().severe("O servidor parou no meio de um pagamento para " + context.names().of(player)
-                        + ". Confira o saldo e, se o dinheiro não chegou, use /terreno admin entregas "
+                        + ". Confira o saldo e responda com /terreno admin entregas "
                         + context.names().of(player) + "."))), "Falha ao conferir os pagamentos interrompidos.");
     }
 
@@ -49,9 +49,24 @@ public final class Payouts {
     /** Usado dentro da transação que gera o pagamento. */
     public static void add(Connection connection, UUID player, double amount, String reason) throws SQLException {
         if (amount > 0) {
-            Sql.update(connection, "INSERT INTO pending_payouts (player_uuid, amount, reason, created_at) VALUES (?, ?, ?, ?)",
-                    player, amount, reason, System.currentTimeMillis());
+            insert(connection, player, amount, reason, "WAITING");
         }
+    }
+
+    /** Um valor que a economia talvez já tenha entregado: só a administração pode mandar pagar de novo. */
+    static void addDoubtful(Connection connection, UUID player, double amount, String reason) throws SQLException {
+        insert(connection, player, amount, reason, "REVIEW");
+    }
+
+    private static void insert(Connection connection, UUID player, double amount, String reason, String state) throws SQLException {
+        Sql.update(connection, "INSERT INTO pending_payouts (player_uuid, amount, reason, created_at, state) VALUES (?, ?, ?, ?, ?)",
+                player, amount, reason, System.currentTimeMillis(), state);
+    }
+
+    static void logDoubtful(Context context, UUID player, double amount, String reason, RuntimeException error) {
+        String name = context.names().of(player);
+        context.logger().log(Level.SEVERE, "A economia falhou ao entregar " + amount + " para " + name + " (" + reason
+                + "). Confira o saldo e responda com /terreno admin entregas " + name + ".", error);
     }
 
     public void deliver() {
@@ -77,9 +92,7 @@ public final class Payouts {
             } catch (RuntimeException e) {
                 // O dinheiro pode ter entrado antes do erro: pagar de novo poderia pagar em dobro.
                 doubtful.add(payout.id());
-                context.logger().log(Level.SEVERE, "A economia falhou ao entregar " + payout.amount() + " para "
-                        + context.names().of(payout.player()) + " (" + payout.reason() + "). Confira o saldo e, se o dinheiro "
-                        + "não chegou, use /terreno admin entregas " + context.names().of(payout.player()) + ".", e);
+                logDoubtful(context, payout.player(), payout.amount(), payout.reason(), e);
             }
             if (waiting.contains(payout.id()) && refused.add(payout.id())) {
                 context.logger().severe("A economia recusou " + payout.amount() + " para " + payout.player() + " ("

@@ -1,5 +1,6 @@
 package br.com.terralix.protection;
 
+import br.com.terralix.platform.Platform;
 import net.kyori.adventure.text.Component;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -31,7 +32,7 @@ public final class LoginLock implements Listener {
     void onLogin(AsyncPlayerPreLoginEvent event) {
         Component message = reason;
         if (message != null) {
-            event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, message);
+            Platform.current().deny(event, message);
         }
     }
 }

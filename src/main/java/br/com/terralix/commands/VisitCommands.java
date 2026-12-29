@@ -7,7 +7,7 @@ import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -27,7 +27,6 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -64,7 +63,7 @@ public final class VisitCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 action("visitar", Permissions.VISIT, player(p -> central(p, "")))
                         .then(claimName().executes(run((p, c) -> choose(p, getString(c, "terreno"), "/terreno visitar ",
@@ -96,21 +95,21 @@ public final class VisitCommands implements CommandGroup {
         });
     }
 
-    private Command<CommandSourceStack> run(BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    private Command<CommandSender> run(BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return context -> {
-            player(p -> handler.accept(p, context)).accept(context.getSource().getSender());
+            player(p -> handler.accept(p, context)).accept(context.getSource());
             return Command.SINGLE_SUCCESS;
         };
     }
 
-    private RequiredArgumentBuilder<CommandSourceStack, String> claimName() {
+    private RequiredArgumentBuilder<CommandSender, String> claimName() {
         return claimName(directory);
     }
 
     /** O nome ou o número de um terreno que a pessoa pode conhecer. */
-    static RequiredArgumentBuilder<CommandSourceStack, String> claimName(ClaimDirectory directory) {
+    static RequiredArgumentBuilder<CommandSender, String> claimName(ClaimDirectory directory) {
         return argument("terreno", greedyString()).suggests((context, builder) -> {
-            if (context.getSource().getSender() instanceof Player player) {
+            if (context.getSource() instanceof Player player) {
                 directory.names(player).stream().filter(name -> CommandSupport.startsWith(name, builder.getRemaining()))
                         .limit(50).forEach(builder::suggest);
             }
@@ -186,7 +185,7 @@ public final class VisitCommands implements CommandGroup {
                 .clickEvent(ClickEvent.runCommand("/terreno visitar #" + claim.id())));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> answer(String name, boolean accepted) {
+    private LiteralArgumentBuilder<CommandSender> answer(String name, boolean accepted) {
         return action(name, Permissions.VISIT, support.usage("/terreno visita " + name + " <jogador> <número do terreno>"))
                 .then(support.playerName().then(argument("terreno", longArg(1)).executes(run((player, c) ->
                         context.claims().byId(getLong(c, "terreno"))
@@ -197,7 +196,7 @@ public final class VisitCommands implements CommandGroup {
 
     // Favoritos
 
-    private LiteralArgumentBuilder<CommandSourceStack> favorite(String name, boolean favorite) {
+    private LiteralArgumentBuilder<CommandSender> favorite(String name, boolean favorite) {
         String command = "/terreno favorito " + name + " ";
         return action(name, Permissions.VISIT, player(p -> support.claimHere(p).ifPresent(claim -> setFavorite(p, claim, favorite))))
                 .then(claimName().executes(run((p, c) -> choose(p, getString(c, "terreno"), command,

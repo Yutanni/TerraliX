@@ -18,12 +18,12 @@ import br.com.terralix.permissions.ClaimRole;
 import br.com.terralix.permissions.invite.InviteService;
 import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -60,7 +60,7 @@ public final class ClaimCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 action("criar", Permissions.CLAIM_CREATE, support.player(p -> support.send(p, "terreno.criar.como")))
                         .then(support.freeText("nome", this::chooseName)),
@@ -76,12 +76,12 @@ public final class ClaimCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(action("bypass", Permissions.ADMIN_BYPASS, support.player(this::toggleBypass)));
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(action("proteger", Permissions.CLAIM_CREATE, support.player(this::giveTool)));
     }
 

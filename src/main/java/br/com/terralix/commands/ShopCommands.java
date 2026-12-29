@@ -13,7 +13,6 @@ import br.com.terralix.economy.Payments;
 import br.com.terralix.economy.ShopItem;
 import br.com.terralix.permissions.ClaimRole;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
@@ -23,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -49,7 +49,7 @@ public final class ShopCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 action("loja", Permissions.SHOP, support.player(Payments.MODULE, this::show)),
                 action("comprar", Permissions.SHOP, support.usage("/terreno comprar <" + String.join("|", ITEMS) + ">"))

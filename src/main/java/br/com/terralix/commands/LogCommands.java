@@ -6,11 +6,12 @@ import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unpa
 
 import br.com.terralix.admin.log.BlockLog;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.platform.Platform;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Optional;
 import org.bukkit.Server;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno logs}: o que aconteceu no terreno. */
@@ -31,7 +32,7 @@ public final class LogCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(action("logs", Permissions.CLAIM_LOGS, support.player(BlockLog.MODULE, p -> show(p, "")))
                 .then(query.argument(server).executes(support.run(BlockLog.MODULE,
                         (p, c) -> show(p, getString(c, "filtros"))))));
@@ -49,7 +50,7 @@ public final class LogCommands implements CommandGroup {
                     // Um registro a mais só para saber se há outra página.
                     support.whenDone(player, log.search(filter.in(claim.id()), PAGE_SIZE + 1, (page - 1) * PAGE_SIZE), found -> {
                         support.send(player, found.isEmpty() ? "logs.vazio" : "logs.titulo", unparsed("terreno", claim.name()));
-                        found.stream().limit(PAGE_SIZE).map(query::line).forEach(player::sendMessage);
+                        found.stream().limit(PAGE_SIZE).map(query::line).forEach(line -> Platform.current().send(player, line));
                         support.sendPages(player, page, found.size() > PAGE_SIZE ? page + 1 : page,
                                 target -> "/terreno logs " + filters.get().atPage(target));
                     });

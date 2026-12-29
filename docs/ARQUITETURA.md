@@ -9,23 +9,25 @@ As sete fases e os extras da especificação estão prontos. Depois vieram a imo
 1.4.0, as regras por terreno, o saldo de blocos, o voo, o tutorial e o mapa no navegador. A 1.5.0 trouxe o chat e o
 cofre de cada terreno, a importação do GriefPrevention e o suporte a quem joga pelo celular ou console, e a 1.6.0, o
 plugin inteiro em inglês. A 1.6.1 só reforça o que já existia: nada guardado é entregue duas vezes, nem quando o
-servidor cai no meio. A lista de comandos, permissões e placeholders está em [COMANDOS.md](COMANDOS.md) e,
+servidor cai no meio. A 1.7.0 roda também em servidores Spigot, com o mesmo jar. A lista de comandos, permissões e placeholders está em [COMANDOS.md](COMANDOS.md) e,
 em inglês, em [COMMANDS.md](COMMANDS.md).
 
-O visual foi conferido em um cliente de verdade na 1.1.1 e na 1.5.0. Os testes em servidor usam jogadores
+O visual foi conferido em um cliente de verdade na 1.1.1, na 1.5.0 e, no Spigot, na 1.7.0. Os testes em servidor usam jogadores
 simulados, que confirmam os itens, textos e cliques, mas não mostram como eles aparecem na tela.
 
 ## 2. Versões escolhidas
 
 | Item | Escolha | Motivo |
 |---|---|---|
-| Paper API | `26.3.build.258-stable` | Versão estável. A 26.4.1 ainda está em alfa. |
-| Java | 25 | É a versão indicada pelo Paper para a 26.3. |
+| Spigot API | `26.3-R0.1` | É a parte que o Paper também tem. O plugin inteiro é escrito com ela. |
+| Paper API | `26.3.build.258-stable` | Só para o que o Paper faz melhor. Versão estável; a 26.4.1 ainda está em alfa. |
+| Java | 25 | É a versão que o Minecraft 26.3 exige, no Spigot e no Paper. |
 | Build | Gradle 9.9.4 com Kotlin DSL | É o formato da documentação do Paper e permite subir um servidor de teste com `runServer`. |
-| SQLite | driver 3.49.1.0 | Já vem no servidor Paper 26.3, então o jar do plugin não carrega nada extra. |
+| SQLite | driver 3.49.1.0 | Já vem no Spigot e no Paper 26.3. |
+| Textos | Adventure 5.2.0, dentro do jar | O Spigot não traz. Vai com outro nome de pacote, para nenhum outro plugin o encontrar. |
 | Testes | JUnit 6 e MockBukkit 4.134.1 | O MockBukkit simula o servidor na mesma versão 26.3. |
 
-**Compatibilidade:** o plugin suporta a linha 26.3. Uma versão nova do Paper entra depois de ficar
+**Compatibilidade:** o plugin suporta a linha 26.3 do Spigot e do Paper. Uma versão nova entra depois de ficar
 estável e de os testes passarem nela. Versões 1.21 e anteriores ficam de fora, porque usam Java 21 e
 uma API diferente. Não usamos classes internas do servidor (NMS), o que facilita atualizar.
 
@@ -37,7 +39,7 @@ código extra, porque o plugin consulta as permissões pela API do servidor.
 | Plugin | Testado com | Sem ele |
 |---|---|---|
 | Vault e um plugin de economia | Vault 1.7.3 e uma economia de teste | O que tem preço é recusado, com um aviso. O que custa 0 funciona. Com `modulos.economia: false`, a loja some e os preços do `config.yml` viram 0. |
-| PlaceholderAPI | 2.12.3. A 2.11.6 não inicia no Paper 26.3. | Os placeholders não existem. |
+| PlaceholderAPI | 2.12.3. A 2.11.6 não inicia no 26.3. | Os placeholders não existem. |
 | CoreProtect | 25.0 | O registro e o rollback do TerraliX funcionam do mesmo jeito. |
 | squaremap ou BlueMap | squaremap 1.4.4 e BlueMap 5.31 | Os terrenos não aparecem em um mapa no navegador. O resto não muda. |
 
@@ -48,7 +50,7 @@ O Dynmap ficou de fora: a versão mais nova dele, em dezembro de 2026, é para o
 ```mermaid
 flowchart TD
     J[Jogador] --> C[commands e gui]
-    J --> L[Listeners do Paper]
+    J --> L[Listeners do servidor]
     L --> P[protection]
     C --> S[Serviços dos módulos]
     P --> A[permissions: quem pode?]
@@ -75,6 +77,7 @@ Regras que mantêm os módulos independentes:
 | `config` | Ler e validar os arquivos `.yml` | nada |
 | `storage` | Conexão, transações, migrações e backups | nada |
 | `utils` | Agendamento, nomes de jogadores, prazos | nada |
+| `platform` | O que é diferente entre o Spigot e o Paper | nada |
 | `players` | Preferências e bloqueios de cada jogador | `storage` |
 | `claims` | Seleção, criação, limites, níveis, subterrenos, índice espacial | `storage` |
 | `permissions` | Cargos, membros, convites e decisão de acesso | `claims` |
@@ -90,6 +93,28 @@ Regras que mantêm os módulos independentes:
 
 Cada listener fica no pacote do módulo a que pertence, e não em um pacote `listeners` geral. Assim,
 desligar o módulo desliga também os listeners dele. É a única mudança na estrutura sugerida.
+
+### Spigot e Paper no mesmo jar
+
+O código principal só enxerga a API do Spigot. O que muda de um servidor para o outro fica atrás da interface `Platform`:
+
+| Onde | O que é | Compilado com |
+|---|---|---|
+| `src/main`, pacote `platform` | `SpigotPlatform`, com a API do Spigot | Spigot |
+| `src/paper` | `PaperPlatform`, que troca só o que o Paper faz melhor | Paper |
+| `src/paperText` | `PaperText`, que entrega os textos ao Paper no formato dele | Paper |
+
+Ao ligar, `Platforms` escolhe uma das duas. A tarefa `pluginJar` junta tudo em um jar só, e `./gradlew build` roda os
+testes duas vezes, uma com cada parte.
+
+O que o jogador ou a administração pode notar no Spigot:
+
+- O teleporte espera o destino carregar. Se ninguém passou por lá, o servidor pode dar uma pequena travada.
+- O servidor não avisa quando um golem de cobre escolhe um baú. O plugin olha de segundo em segundo e afasta do baú o
+  golem que não pode usá-lo.
+- O nome dos itens do jogo aparece em inglês nos menus, porque ali o Spigot não aceita nomes traduzidos.
+- Os itens que entraram no guarda-volumes em um servidor Paper não abrem no Spigot. Nada
+  se perde: volta a funcionar no Paper. Do Spigot para o Paper, tudo abre.
 
 ## 4. Threads, cache e gravação
 
@@ -171,6 +196,9 @@ são bloqueadas quando cruzam o limite entre terrenos de donos diferentes ou vê
 fogo são mais rígidos: não destroem nada dentro de um terreno, nem quando a causa é o próprio dono.
 Um subterreno restrito é isolado do resto do terreno, e nada disso atravessa a borda dele.
 
+O golem de cobre usa os baús do lugar de onde ele é: aquele em que nasceu ou para onde alguém autorizado o levou pela
+guia ou em um veículo. Entrar andando em um terreno não lhe dá acesso aos baús.
+
 **O que a proteção ainda não cobre:**
 
 - Sinal de redstone que cruza a divisa. Um circuito encostado por fora pode acionar um mecanismo de dentro.
@@ -214,6 +242,7 @@ A `V009__entregas_reservadas.sql` põe a coluna `state` em `pending_payouts` e `
 `Handover`: cada linha é reservada (`DELIVERING`) antes de o dinheiro ou o item sair, e só some depois da entrega. Se o
 servidor cair nesse intervalo, não há como saber se a entrega aconteceu. A linha passa para `REVIEW`, o console avisa, e
 só volta a esperar (`WAITING`) quando alguém da administração confere e usa `/terreno admin entregas <jogador>`.
+Se a pessoa responde que a entrega chegou, a linha fica como `CLOSED` e não sai mais.
 
 - **Atualização:** ao iniciar, o plugin aplica as migrações que faltam, cada uma em uma transação, e
   antes faz um backup se já houver dados.
@@ -310,7 +339,7 @@ commands/
     Confirmations, ContractBook, EstateCommands, EstateDeals, EstateDesk,
     EstateText, Filters, FlagCommands, Help, HomeCommands, ImportCommands,
     InactivityCommands, LandCommands, LogCommands, LogQuery, MemberCommands,
-    OverviewCommands, PermissionCommands, Permissions, PortalCommands,
+    Nodes, OverviewCommands, PermissionCommands, Permissions, PortalCommands,
     ProfileCommands, PromotionCommands, RentalCommands, RollbackCommands,
     ShopCommands, Subcommands, SubdivisionCommands, TerrenoCommand,
     TpaCommands, TutorialCommands, VaultCommands, VisitCommands,
@@ -327,7 +356,7 @@ core/
 economy/
     EconomyGateway, Handover, Payments, Payouts, ServerEconomy, ShopItem, VaultEconomy
 economy/rental/
-    ContainerAccess, PaperContainerAccess, Rental, RentalLedger,
+    ContainerAccess, ServerContainerAccess, Rental, RentalLedger,
     RentalModule, RentalPayment, RentalRepository, RentalReview,
     RentalService, RentalStatus, RentalStorage, RentalTerms
 economy/vault/
@@ -348,11 +377,18 @@ permissions/invite/
     Invite, InviteNotifier, InviteRepository, InviteService, MembersModule
 permissions/member/
     MemberRepository, MemberService
+platform/
+    KnownPlayers, Origins, Platform, Platforms, SpigotCommand,
+    SpigotPlatform, SpigotText
+platform/paper/ (src/paper)
+    PaperCommands, PaperPlatform
+platform/paper/text/ (src/paperText)
+    PaperText
 players/
     BedrockPlayers, PlayerCache, PlayerSettings, PlayersModule, Preference
 protection/
     BlockProtectionListener, ClaimFlagListener, ClaimGuard, DenialListener,
-    EntityProtectionListener, IntrusionAlerts, LoginLock, ProtectionModule,
+    EntityProtectionListener, GolemGuard, IntrusionAlerts, LoginLock, ProtectionModule,
     WorldProtectionListener
 realestate/
     Appraiser, Auction, AuctionService, Estate, EstateRepository, Financing,
@@ -379,7 +415,7 @@ storage/
 storage/backup/
     BackupModule, BackupService
 teleport/
-    CombatTracker, CooldownTracker, PaperWorldAccess, SafeLocationFinder,
+    CombatTracker, CooldownTracker, ServerWorldAccess, SafeLocationFinder,
     TeleportKind, TeleportModule, TeleportService, Trip, WorldAccess
 teleport/back/
     BackService
@@ -390,7 +426,8 @@ teleport/tpa/
 teleport/warp/
     Warp, WarpService, WarpsModule
 utils/
-    Actors, Durations, Money, PermissionNumbers, Place, PlayerNames, Tasks
+    Actors, Durations, Items, Money, Moves, PermissionNumbers, Place,
+    PlayerNames, SavedPlace, Tasks
 ```
 
 Arquivos em `src/main/resources/`:
@@ -409,7 +446,7 @@ versoes/         os originais de versões anteriores, para a atualização dos a
 - **Carga:** `LoadTest` cria 10 mil terrenos, 50 mil membros, 100 mil visitas e 200 mil registros. Andar e quebrar
   blocos custam centésimos de milissegundo, e o reload leva menos de um segundo.
 - **Servidor real:** um roteiro com jogadores simulados dentro de um Paper 26.3, com Vault, PlaceholderAPI,
-  CoreProtect, squaremap e BlueMap. Quase toda tentativa bloqueada tem uma igual fora do terreno, para provar que o teste funciona.
+  CoreProtect, squaremap e BlueMap, e o mesmo roteiro em um Spigot 26.3. Quase toda tentativa bloqueada tem uma igual fora do terreno, para provar que o teste funciona.
   O roteiro também atualiza um servidor da 0.4.1 e reinicia o servidor para conferir o que foi salvo.
 
 ## 9. Comandos e permissões
@@ -420,7 +457,7 @@ Estão em [COMANDOS.md](COMANDOS.md) e, em inglês, em [COMMANDS.md](COMMANDS.md
 
 | Risco | Como tratar |
 |---|---|
-| Vault é antigo e pode falhar em um Paper novo | A economia fica atrás de `EconomyGateway`. O Vault 1.7.3 foi testado no 26.3. |
+| Vault é antigo e pode falhar em um servidor novo | A economia fica atrás de `EconomyGateway`. O Vault 1.7.3 foi testado no 26.3. |
 | Mecanismos raros escapam da proteção | Um teste para cada tipo de evento e um roteiro de ataque em servidor real. |
 | `claim_logs` cresce sem limite | Gravação em lotes e prazo de retenção em `registros.guardar-dias`. |
 | Apagar e recriar um mundo muda o UUID dele | Os terrenos antigos ficam sem mundo. `/terreno admin mundos associar` os liga ao mundo novo. |

@@ -3,7 +3,7 @@ package br.com.terralix.commands;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -28,7 +28,6 @@ import br.com.terralix.utils.PlayerNames;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -260,9 +259,9 @@ public final class CommandSupport {
     }
 
     /** Como {@link #player(Consumer)}, para quem precisa dos argumentos. */
-    Command<CommandSourceStack> run(BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    Command<CommandSender> run(BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return context -> {
-            player(p -> handler.accept(p, context)).accept(context.getSource().getSender());
+            player(p -> handler.accept(p, context)).accept(context.getSource());
             return Command.SINGLE_SUCCESS;
         };
     }
@@ -280,9 +279,9 @@ public final class CommandSupport {
         };
     }
 
-    Command<CommandSourceStack> run(String module, BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    Command<CommandSender> run(String module, BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return context -> {
-            player(module, p -> handler.accept(p, context)).accept(context.getSource().getSender());
+            player(module, p -> handler.accept(p, context)).accept(context.getSource());
             return Command.SINGLE_SUCCESS;
         };
     }
@@ -302,15 +301,15 @@ public final class CommandSupport {
     }
 
     /** Um texto livre, que vai até o fim do comando. */
-    RequiredArgumentBuilder<CommandSourceStack, String> freeText(String name, BiConsumer<Player, String> handler) {
+    RequiredArgumentBuilder<CommandSender, String> freeText(String name, BiConsumer<Player, String> handler) {
         return argument(name, greedyString())
                 .executes(run((player, context) -> handler.accept(player, getString(context, name).strip())));
     }
 
     /** O nome de um jogador, sugerindo quem está no servidor. */
-    RequiredArgumentBuilder<CommandSourceStack, String> playerName() {
+    RequiredArgumentBuilder<CommandSender, String> playerName() {
         return argument("jogador", word()).suggests((context, builder) -> {
-            CommandSender sender = context.getSource().getSender();
+            CommandSender sender = context.getSource();
             for (Player online : sender.getServer().getOnlinePlayers()) {
                 boolean visible = !(sender instanceof Player viewer) || viewer.canSee(online);
                 if (visible && startsWith(online.getName(), builder.getRemaining())) {
@@ -322,7 +321,7 @@ public final class CommandSupport {
     }
 
     /** Uma palavra entre {@code options}. Quem lê o valor ainda precisa verificar se ele existe. */
-    static RequiredArgumentBuilder<CommandSourceStack, String> choice(String name, Collection<String> options) {
+    static RequiredArgumentBuilder<CommandSender, String> choice(String name, Collection<String> options) {
         return argument(name, word()).suggests((context, builder) -> {
             options.stream().filter(option -> startsWith(option, builder.getRemaining())).forEach(builder::suggest);
             return builder.buildFuture();

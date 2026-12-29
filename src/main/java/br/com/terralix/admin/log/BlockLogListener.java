@@ -2,6 +2,7 @@ package br.com.terralix.admin.log;
 
 import br.com.terralix.claims.Claim;
 import br.com.terralix.core.Context;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.utils.Actors;
 import java.time.Duration;
 import java.util.List;
@@ -140,8 +141,8 @@ final class BlockLogListener implements Listener {
     void onOpen(InventoryOpenEvent event) {
         Location where = event.getInventory().getLocation();
         if (where != null && event.getPlayer() instanceof Player player && context.settings().get().logs().containers()
-                && !(event.getInventory().getHolder(false) instanceof Player)) {
-            record(where, player, LogKind.CONTAINER, null, null, where.getBlock().getType().getKey().getKey());
+                && !(Platform.current().holder(event.getInventory()) instanceof Player)) {
+            record(where, player, LogKind.CONTAINER, null, null, where.getBlock().getType().name().toLowerCase(Locale.ROOT));
         }
     }
 

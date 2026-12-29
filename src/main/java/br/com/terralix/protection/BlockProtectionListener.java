@@ -2,8 +2,8 @@ package br.com.terralix.protection;
 
 import br.com.terralix.permissions.ActionClassifier;
 import br.com.terralix.permissions.ClaimAction;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.utils.Actors;
-import io.papermc.paper.event.player.PlayerOpenSignEvent;
 import java.util.Optional;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -29,6 +29,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerTakeLecternBookEvent;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 
 /** Impede que jogadores mexam em blocos de terrenos alheios. */
 final class BlockProtectionListener implements Listener {
@@ -37,6 +38,12 @@ final class BlockProtectionListener implements Listener {
 
     BlockProtectionListener(ClaimGuard guard) {
         this.guard = guard;
+    }
+
+    /** Ouve o que cada plataforma avisa de um jeito. */
+    void start(Plugin plugin) {
+        Platform.current().onEditSign(plugin, this, EventPriority.LOW,
+                (player, sign) -> guard.denies(player, sign, ClaimAction.BUILD));
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -77,15 +84,6 @@ final class BlockProtectionListener implements Listener {
     private void onBucket(PlayerBucketEvent event) {
         ClaimAction action = event instanceof PlayerBucketFillEvent ? ClaimAction.BREAK : ClaimAction.BUILD;
         if (guard.denies(event.getPlayer(), event.getBlock(), action)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onOpenSign(PlayerOpenSignEvent event) {
-        // Ao colocar a placa, a permissão já foi verificada.
-        if (event.getCause() != PlayerOpenSignEvent.Cause.PLACE
-                && guard.denies(event.getPlayer(), event.getSign().getLocation(), ClaimAction.BUILD)) {
             event.setCancelled(true);
         }
     }
@@ -170,12 +168,12 @@ final class BlockProtectionListener implements Listener {
         if (!(event.getPlayer() instanceof Player player)) {
             return;
         }
-        InventoryHolder holder = event.getInventory().getHolder(false);
+        InventoryHolder holder = Platform.current().holder(event.getInventory());
         if (holder instanceof Player || holder instanceof Entity entity && Actors.isOwnPet(player, entity)) {
             return;
         }
         if (holder instanceof DoubleChest chest) {
-            if (deniesSide(player, chest.getLeftSide(false)) || deniesSide(player, chest.getRightSide(false))) {
+            if (deniesSide(player, chest.getLeftSide()) || deniesSide(player, chest.getRightSide())) {
                 event.setCancelled(true);
             }
             return;

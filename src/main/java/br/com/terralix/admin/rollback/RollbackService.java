@@ -5,7 +5,6 @@ import br.com.terralix.admin.log.LogEntry;
 import br.com.terralix.core.Context;
 import br.com.terralix.integration.BlockHistory;
 import br.com.terralix.teleport.WorldAccess;
-import io.papermc.paper.math.Position;
 import java.sql.PreparedStatement;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -23,6 +22,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.BlockInventoryHolder;
@@ -154,16 +154,19 @@ public final class RollbackService {
     /** @param planned falso mostra de novo os blocos de verdade */
     private static void show(Player admin, Plan plan, boolean planned) {
         World world = admin.getWorld();
-        Map<Position, BlockData> blocks = new HashMap<>();
+        List<BlockState> blocks = new ArrayList<>();
         for (Step step : plan.steps()) {
             AuditLog.Position at = step.at();
             if (at.world().equals(world.getUID()) && world.isChunkLoaded(at.x() >> 4, at.z() >> 4)) {
-                blocks.put(Position.block(at.x(), at.y(), at.z()),
-                        planned ? step.target() : world.getBlockAt(at.x(), at.y(), at.z()).getBlockData());
+                BlockState shown = world.getBlockAt(at.x(), at.y(), at.z()).getState();
+                if (planned) {
+                    shown.setBlockData(step.target());
+                }
+                blocks.add(shown);
             }
         }
         if (!blocks.isEmpty()) {
-            admin.sendMultiBlockChange(blocks);
+            admin.sendBlockChanges(blocks);
         }
     }
 
@@ -262,7 +265,7 @@ public final class RollbackService {
     }
 
     private static boolean hasItems(Block block) {
-        return block.getState(false) instanceof BlockInventoryHolder holder && !holder.getInventory().isEmpty();
+        return block.getState() instanceof BlockInventoryHolder holder && !holder.getInventory().isEmpty();
     }
 
     private void finish(Job current) {

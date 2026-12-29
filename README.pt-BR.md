@@ -4,7 +4,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 [English](README.md) · **Português**
 
-**Estado:** versão 1.6.1, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
+**Estado:** versão 1.7.0, para Spigot e Paper, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
 
 - [docs/COMANDOS.md](docs/COMANDOS.md): comandos, permissões, placas, placeholders e como mudar os menus.
 - [docs/COMMANDS.md](docs/COMMANDS.md): a mesma lista em inglês.
@@ -12,11 +12,11 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 ## Baixar
 
-**[Baixar o TerraliX-1.6.1.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.1.jar)**, pronto para usar, sem compilar.
+**[Baixar o TerraliX-1.7.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.7.0.jar)**, pronto para usar, sem compilar.
 
 ## Requisitos
 
-- Servidor Paper 26.3
+- Servidor Spigot ou Paper 26.3. O mesmo jar serve nos dois.
 - Java 25 (no servidor e para compilar)
 - Opcionais: Vault com um plugin de economia, PlaceholderAPI 2.12.3 ou mais novo, CoreProtect, squaremap ou BlueMap,
   Geyser com Floodgate
@@ -26,11 +26,11 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 No Windows, use `gradlew.bat` no lugar de `./gradlew`.
 
 ```
-./gradlew build       # compila, testa e gera build/libs/TerraliX-1.6.1.jar
+./gradlew build       # compila, testa e gera build/libs/TerraliX-1.7.0.jar
 ./gradlew runServer   # baixa um Paper 26.3 e o inicia com o plugin, na pasta run/
 ```
 
-Na primeira vez, o `runServer` para e pede para aceitar o EULA em `run/eula.txt`.
+O `build` baixa a API do Spigot e a do Paper. Na primeira vez, o `runServer` para e pede para aceitar o EULA em `run/eula.txt`.
 
 ## Instalar
 
@@ -169,3 +169,6 @@ Copyright (C) 2026 Yutanni
 
 O TerraliX é um software livre, distribuído sob a [GNU General Public License v3.0](LICENSE). Você pode usar, mudar e
 compartilhar. Se distribuir uma cópia, mudada ou não, mantenha a mesma licença e deixe o código-fonte disponível.
+
+O jar inclui o [Adventure](https://github.com/PaperMC/adventure), da KyoriPowered, sob a licença MIT. O texto dela está em
+`META-INF/licenses/adventure.txt`.

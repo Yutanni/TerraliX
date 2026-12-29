@@ -37,12 +37,12 @@ final class TerraliXPlaceholders extends PlaceholderExpansion implements Cleanab
 
     @Override
     public String getAuthor() {
-        return String.join(", ", context.plugin().getPluginMeta().getAuthors());
+        return String.join(", ", context.plugin().getDescription().getAuthors());
     }
 
     @Override
     public String getVersion() {
-        return context.plugin().getPluginMeta().getVersion();
+        return context.plugin().getDescription().getVersion();
     }
 
     /** Continua registrado quando o PlaceholderAPI recarrega. */

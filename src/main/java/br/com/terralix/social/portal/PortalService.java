@@ -7,6 +7,7 @@ import br.com.terralix.core.SimpleModule;
 import br.com.terralix.social.visit.VisitBook;
 import br.com.terralix.social.visit.VisitTravel;
 import br.com.terralix.storage.Sql;
+import br.com.terralix.utils.Moves;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -111,7 +112,7 @@ public final class PortalService implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onMove(PlayerMoveEvent event) {
-        if (event.hasChangedBlock() && !portals.isEmpty()) {
+        if (Moves.changedBlock(event) && !portals.isEmpty()) {
             at(event.getTo()).flatMap(portal -> context.claims().byId(portal.target()))
                     .ifPresent(target -> travel.enterPortal(event.getPlayer(), target));
         }

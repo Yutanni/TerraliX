@@ -30,9 +30,8 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
-import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.event.world.StructureGrowEvent;
-import org.bukkit.potion.PotionEffectType;
+import org.bukkit.potion.PotionEffectTypeCategory;
 import org.jspecify.annotations.Nullable;
 
 /** Faz valer as regras que o dono escolhe e que não têm a ver com a proteção de blocos. */
@@ -44,6 +43,9 @@ final class ClaimFlagListener implements Listener {
             SpawnReason.VILLAGE_INVASION, SpawnReason.NETHER_PORTAL, SpawnReason.TRAP, SpawnReason.LIGHTNING);
     private static final Set<Material> FROZEN = EnumSet.of(Material.ICE, Material.FROSTED_ICE, Material.SNOW,
             Material.SNOW_BLOCK);
+
+    /** Pérola, e a fruta do coro, que tem um nome no Spigot e outro no Paper. */
+    private static final Set<String> THROWN = Set.of("ENDER_PEARL", "CONSUMABLE_EFFECT", "CHORUS_FRUIT");
 
     private final ClaimGuard guard;
 
@@ -79,7 +81,7 @@ final class ClaimFlagListener implements Listener {
     /** Uma poção de cura jogada em um amigo não é uma briga. */
     private static boolean isHarmful(PotionSplashEvent event) {
         return event.getPotion().getEffects().stream().anyMatch(effect ->
-                effect.getType().getEffectCategory() == PotionEffectType.Category.HARMFUL);
+                effect.getType().getCategory() == PotionEffectTypeCategory.HARMFUL);
     }
 
     private void cancelIfPeaceful(Cancellable event, Entity attacker, Entity target) {
@@ -182,7 +184,7 @@ final class ClaimFlagListener implements Listener {
     /** Quem faz parte do terreno e pode abrir as portas dele chega como quiser. */
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onPearl(PlayerTeleportEvent event) {
-        boolean thrown = event.getCause() == TeleportCause.ENDER_PEARL || event.getCause() == TeleportCause.CONSUMABLE_EFFECT;
+        boolean thrown = THROWN.contains(event.getCause().name());
         if (thrown && !guard.allows(event.getTo(), ClaimFlag.PEARLS)
                 && guard.denies(event.getPlayer(), event.getTo(), ClaimAction.DOOR)) {
             event.setCancelled(true);

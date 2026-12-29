@@ -6,7 +6,7 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -26,7 +26,6 @@ import br.com.terralix.utils.Place;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +36,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** Como o dono recebe visitas: quem entra, por onde e o que lê ao chegar. */
@@ -63,7 +63,7 @@ public final class VisitingCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(
                 action("acesso", Permissions.CLAIM_VISITING, support.usage("/terreno acesso <" + String.join("|", MODES) + ">"))
                         .then(choice("acesso", MODES).executes(run((p, c) -> setMode(p, getString(c, "acesso"))))),
@@ -83,16 +83,16 @@ public final class VisitingCommands implements CommandGroup {
                         run((p, c) -> visitors(p, getInteger(c, "pagina"))))));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> node(String name, Consumer<Player> handler) {
+    private LiteralArgumentBuilder<CommandSender> node(String name, Consumer<Player> handler) {
         return action(name, Permissions.CLAIM_VISITING, support.player(VisitBook.MODULE, handler));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> onPlayer(String name, BiConsumer<Player, String> handler, String usage) {
+    private LiteralArgumentBuilder<CommandSender> onPlayer(String name, BiConsumer<Player, String> handler, String usage) {
         return action(name, Permissions.CLAIM_VISITING, support.usage(usage))
                 .then(support.playerName().executes(run((p, c) -> handler.accept(p, getString(c, "jogador")))));
     }
 
-    private Command<CommandSourceStack> run(BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    private Command<CommandSender> run(BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return support.run(VisitBook.MODULE, handler);
     }
 

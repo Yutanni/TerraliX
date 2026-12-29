@@ -1,8 +1,8 @@
 package br.com.terralix.config;
 
+import br.com.terralix.platform.Platform;
 import br.com.terralix.players.BedrockPlayers;
 import java.util.function.Supplier;
-import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -11,6 +11,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
@@ -66,14 +67,14 @@ public final class Messages {
         return yaml.isString(key);
     }
 
-    public void send(Audience audience, String key, TagResolver... placeholders) {
-        deliver(audience, get(key, placeholders));
+    public void send(CommandSender receiver, String key, TagResolver... placeholders) {
+        deliver(receiver, get(key, placeholders));
     }
 
     /** Envia um texto que já está pronto, do jeito que o jogo de cada um consegue mostrar. */
-    public void deliver(Audience audience, Component text) {
+    public void deliver(CommandSender receiver, Component text) {
         Component translated = clickable(text);
-        audience.sendMessage(audience instanceof Player player && BedrockPlayers.isBedrock(player.getUniqueId())
+        Platform.current().send(receiver, receiver instanceof Player player && BedrockPlayers.isBedrock(player.getUniqueId())
                 ? withoutClicks(translated) : translated);
     }
 

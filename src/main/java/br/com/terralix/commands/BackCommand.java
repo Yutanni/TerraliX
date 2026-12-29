@@ -8,8 +8,8 @@ import br.com.terralix.teleport.TeleportService;
 import br.com.terralix.teleport.Trip;
 import br.com.terralix.teleport.back.BackService;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** O comando {@code /back}. */
@@ -26,7 +26,7 @@ public final class BackCommand implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(action("back", Permissions.BACK, support.player(TeleportModule.ID, this::back)));
     }
 

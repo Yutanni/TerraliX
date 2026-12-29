@@ -45,7 +45,7 @@ public final class Actors {
             case Projectile projectile -> projectile.getShooter();
             case TNTPrimed tnt -> tnt.getSource();
             case AreaEffectCloud cloud -> cloud.getSource();
-            case LightningStrike lightning -> lightning.getCausingEntity();
+            case LightningStrike lightning -> lightning.getCausingPlayer();
             case Tameable pet -> pet.getOwner();
             default -> null;
         };
@@ -62,6 +62,6 @@ public final class Actors {
 
     /** O bicho de estimação ou a montaria domada continua do dono em qualquer terreno. */
     public static boolean isOwnPet(Player player, Entity entity) {
-        return entity instanceof Tameable pet && player.getUniqueId().equals(pet.getOwnerUniqueId());
+        return entity instanceof Tameable pet && pet.getOwner() != null && player.getUniqueId().equals(pet.getOwner().getUniqueId());
     }
 }

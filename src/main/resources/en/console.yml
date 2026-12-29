@@ -83,12 +83,12 @@ avisos:
   - pt: "A economia recusou {0} para {1} ({2}). O plugin vai continuar tentando."
     en: "The economy plugin refused {0} for {1} ({2}). TerraliX will keep trying."
   - {pt: "Falha ao guardar um pagamento: {0}.", en: "Failed to store a payment: {0}."}
-  - pt: "A economia falhou ao entregar {0} para {1} ({2}). Confira o saldo e, se o dinheiro não chegou, use /terreno admin entregas {3}."
-    en: "The economy plugin failed while delivering {0} to {1} ({2}). Check the balance and, if the money did not arrive, use /claim admin deliveries {3}."
-  - pt: "O servidor parou no meio de um pagamento para {0}. Confira o saldo e, se o dinheiro não chegou, use /terreno admin entregas {1}."
-    en: "The server stopped in the middle of a payment to {0}. Check the balance and, if the money did not arrive, use /claim admin deliveries {1}."
-  - pt: "O servidor parou enquanto {0} pegava {1} pilhas de itens do guarda-volumes. Confira o inventário e, se elas não chegaram, use /terreno admin entregas {2}."
-    en: "The server stopped while {0} was collecting {1} stacks of items from the storage. Check the inventory and, if they did not arrive, use /claim admin deliveries {2}."
+  - pt: "A economia falhou ao entregar {0} para {1} ({2}). Confira o saldo e responda com /terreno admin entregas {3}."
+    en: "The economy plugin failed while delivering {0} to {1} ({2}). Check the balance and answer with /claim admin deliveries {3}."
+  - pt: "O servidor parou no meio de um pagamento para {0}. Confira o saldo e responda com /terreno admin entregas {1}."
+    en: "The server stopped in the middle of a payment to {0}. Check the balance and answer with /claim admin deliveries {1}."
+  - pt: "O servidor parou enquanto {0} pegava {1} pilhas de itens do guarda-volumes. Confira o inventário e responda com /terreno admin entregas {2}."
+    en: "The server stopped while {0} was collecting {1} stacks of items from the storage. Check the inventory and answer with /claim admin deliveries {2}."
   - pt: "A pilha {0} do guarda-volumes de {1} não pôde ser lida. Ela continua guardada."
     en: "Stack {0} in the storage of {1} could not be read. It is still stored."
   - pt: "Falha ao entregar uma pilha do guarda-volumes, que continua lá: {0}."
@@ -138,6 +138,7 @@ avisos:
   - {pt: "Falha ao entregar os pagamentos que esperam.", en: "Failed to deliver the waiting payments."}
   - {pt: "Falha ao gravar o saldo de blocos.", en: "Failed to save the claim block balance."}
   - {pt: "Falha ao gravar o tutorial.", en: "Failed to save the tutorial."}
+  - {pt: "Falha ao executar /{0}.", en: "Failed to run /{0}."}
   - {pt: "O backup foi criado, mas a limpeza dos antigos falhou", en: "The backup was created, but cleaning up the old ones failed"}
 
   # De onde veio um pagamento

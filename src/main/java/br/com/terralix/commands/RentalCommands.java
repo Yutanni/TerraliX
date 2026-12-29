@@ -10,7 +10,7 @@ import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static io.papermc.paper.command.brigadier.Commands.argument;
+import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -31,7 +31,6 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -46,6 +45,7 @@ import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -71,7 +71,7 @@ public final class RentalCommands implements CommandGroup {
     @FunctionalInterface
     private interface PriceHandler {
 
-        void handle(Player player, CommandContext<CommandSourceStack> arguments, Price price);
+        void handle(Player player, CommandContext<CommandSender> arguments, Price price);
     }
 
     private static final double MAX_TYPED_PRICE = 1e12;
@@ -95,7 +95,7 @@ public final class RentalCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> claimNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> claimNodes() {
         return List.of(node("aluguel", this::own)
                 .then(node("listar", p -> listAvailable(p, 1))
                         .then(argument("pagina", integer(1)).executes(run((p, c) -> listAvailable(p, getInteger(c, "pagina"))))))
@@ -132,19 +132,19 @@ public final class RentalCommands implements CommandGroup {
 
     // Peças da árvore
 
-    private LiteralArgumentBuilder<CommandSourceStack> node(String name, Consumer<Player> handler) {
+    private LiteralArgumentBuilder<CommandSender> node(String name, Consumer<Player> handler) {
         return action(name, Permissions.RENTAL, support.player(RentalService.MODULE, handler));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> usage(String name, String arguments) {
+    private LiteralArgumentBuilder<CommandSender> usage(String name, String arguments) {
         return action(name, Permissions.RENTAL, support.usage("/terreno aluguel " + name + " " + arguments));
     }
 
-    private Command<CommandSourceStack> run(BiConsumer<Player, CommandContext<CommandSourceStack>> handler) {
+    private Command<CommandSender> run(BiConsumer<Player, CommandContext<CommandSender>> handler) {
         return support.run(RentalService.MODULE, handler);
     }
 
-    private ArgumentBuilder<CommandSourceStack, ?> price(PriceHandler handler) {
+    private ArgumentBuilder<CommandSender, ?> price(PriceHandler handler) {
         return argument("preco", doubleArg(0, MAX_TYPED_PRICE)).then(choice("prazo", List.of("diario", "semanal",
                 "quinzenal", "mensal", "12h"))
                 .executes(run((p, c) -> handler.handle(p, c, new Price(getDouble(c, "preco"), getString(c, "prazo"), "", 0))))
@@ -159,10 +159,10 @@ public final class RentalCommands implements CommandGroup {
     @FunctionalInterface
     private interface AnswerHandler {
 
-        void handle(Player player, CommandContext<CommandSourceStack> arguments, boolean yes);
+        void handle(Player player, CommandContext<CommandSender> arguments, boolean yes);
     }
 
-    private ArgumentBuilder<CommandSourceStack, ?> yesOrNo(AnswerHandler handler) {
+    private ArgumentBuilder<CommandSender, ?> yesOrNo(AnswerHandler handler) {
         return choice("valor", List.of(CommandSupport.YES, CommandSupport.NO)).executes(run((player, c) -> {
             String value = getString(c, "valor");
             if (value.equals(CommandSupport.YES) || value.equals(CommandSupport.NO)) {
@@ -173,7 +173,7 @@ public final class RentalCommands implements CommandGroup {
         }));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> proposal(String name, BiConsumer<Player, Rental> handler) {
+    private LiteralArgumentBuilder<CommandSender> proposal(String name, BiConsumer<Player, Rental> handler) {
         return node(name, player -> proposalFor(player, null, handler)).then(argument("numero", longArg(1))
                 .executes(run((p, c) -> proposalFor(p, getLong(c, "numero"), handler))));
     }

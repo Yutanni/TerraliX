@@ -3,8 +3,8 @@ package br.com.terralix.protection;
 import br.com.terralix.claims.ClaimFlag;
 import br.com.terralix.config.Settings;
 import br.com.terralix.permissions.ClaimAction;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.utils.Actors;
-import io.papermc.paper.event.entity.ItemTransportingEntityValidateTargetEvent;
 import java.util.List;
 import java.util.function.Supplier;
 import org.bukkit.Location;
@@ -78,7 +78,7 @@ final class WorldProtectionListener implements Listener {
     }
 
     private static Location origin(Entity entity) {
-        Location origin = entity.getOrigin();
+        Location origin = Platform.current().origin(entity);
         return origin == null ? entity.getLocation() : origin;
     }
 
@@ -194,14 +194,6 @@ final class WorldProtectionListener implements Listener {
         }
     }
 
-    /** Golems de cobre carregam itens de um baú para outro. */
-    @EventHandler(priority = EventPriority.LOW)
-    void onItemTransport(ItemTransportingEntityValidateTargetEvent event) {
-        if (config().hoppers() && guard.invades(event.getEntity().getLocation(), event.getBlock().getLocation())) {
-            event.setAllowed(false);
-        }
-    }
-
     // Entidades que mudam blocos.
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -209,7 +201,7 @@ final class WorldProtectionListener implements Listener {
         Entity entity = event.getEntity();
         Block block = event.getBlock();
         if (entity instanceof FallingBlock) {
-            Location origin = entity.getOrigin();
+            Location origin = Platform.current().origin(entity);
             if (origin != null && guard.invades(origin, block.getLocation())) {
                 event.setCancelled(true);
             }

@@ -8,8 +8,8 @@ import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static io.papermc.paper.command.brigadier.Commands.argument;
-import static io.papermc.paper.command.brigadier.Commands.literal;
+import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.economy.EconomyGateway;
@@ -26,13 +26,13 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 import org.bukkit.Material;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -55,7 +55,7 @@ public final class WarpCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> rootNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> rootNodes() {
         return List.of(
                 action("warp", Permissions.WARP, support.player(WarpsModule.ID, this::list))
                         .then(warpName(false).executes(support.run(WarpsModule.ID, (p, c) -> go(p, getString(c, "warp"))))),
@@ -63,7 +63,7 @@ public final class WarpCommands implements CommandGroup {
                 adminNode());
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> adminNode() {
+    private LiteralArgumentBuilder<CommandSender> adminNode() {
         return action("warpadmin", Permissions.ADMIN_WARP, support.usage(
                 "/warpadmin <criar|excluir|local|descricao|icone|permissao|custo|espera> <warp>"))
                 .then(literal("criar").then(argument("warp", word()).executes(support.run(WarpsModule.ID,
@@ -91,10 +91,10 @@ public final class WarpCommands implements CommandGroup {
 
     private interface Edit {
 
-        void run(Player player, Warp warp, CommandContext<CommandSourceStack> context);
+        void run(Player player, Warp warp, CommandContext<CommandSender> context);
     }
 
-    private Command<CommandSourceStack> edit(Edit edit) {
+    private Command<CommandSender> edit(Edit edit) {
         return support.run(WarpsModule.ID, (player, context) ->
                 find(player, getString(context, "warp")).ifPresent(warp -> edit.run(player, warp, context)));
     }
@@ -104,9 +104,9 @@ public final class WarpCommands implements CommandGroup {
     }
 
     /** @param all se sugere também os que a pessoa não pode usar */
-    private RequiredArgumentBuilder<CommandSourceStack, String> warpName(boolean all) {
+    private RequiredArgumentBuilder<CommandSender, String> warpName(boolean all) {
         return argument("warp", word()).suggests((context, builder) -> {
-            List<Warp> options = all ? warps.all() : warps.openTo(context.getSource().getSender());
+            List<Warp> options = all ? warps.all() : warps.openTo(context.getSource());
             options.stream().map(Warp::name).filter(name -> CommandSupport.startsWith(name, builder.getRemaining()))
                     .forEach(builder::suggest);
             return builder.buildFuture();

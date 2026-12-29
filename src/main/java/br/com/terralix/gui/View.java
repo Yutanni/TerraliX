@@ -1,5 +1,6 @@
 package br.com.terralix.gui;
 
+import br.com.terralix.platform.Platform;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -29,7 +30,7 @@ final class View implements InventoryHolder {
         this.screen = screen;
         this.previous = previous;
         this.title = title;
-        this.inventory = player.getServer().createInventory(this, size, title);
+        this.inventory = Platform.current().inventory(this, size, title);
     }
 
     @Override

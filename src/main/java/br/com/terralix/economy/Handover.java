@@ -6,8 +6,10 @@ import br.com.terralix.storage.Sql;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -65,8 +67,8 @@ public final class Handover {
             for (long id : delivered) {
                 Sql.update(connection, "DELETE FROM " + table + " WHERE id = ?", id);
             }
-            setState(connection, notDelivered, "WAITING");
-            setState(connection, doubtful, "REVIEW");
+            setState(connection, table, notDelivered, "WAITING");
+            setState(connection, table, doubtful, "REVIEW");
             more.save(connection);
             return null;
         }).thenRun(() -> {
@@ -85,7 +87,7 @@ public final class Handover {
         void save(Connection connection) throws SQLException;
     }
 
-    private void setState(Connection connection, Collection<Long> ids, String state) throws SQLException {
+    private static void setState(Connection connection, String table, Collection<Long> ids, String state) throws SQLException {
         for (long id : ids) {
             Sql.update(connection, "UPDATE " + table + " SET state = ? WHERE id = ?", state, id);
         }
@@ -97,7 +99,7 @@ public final class Handover {
         context.logFailure(context.database().transaction(connection -> {
             for (long id : Sql.list(connection, "SELECT id FROM " + table + " WHERE state = 'DELIVERING'", row -> row.getLong(1))) {
                 if (!doubtful.contains(id)) {
-                    setState(connection, List.of(id), "WAITING");
+                    setState(connection, table, List.of(id), "WAITING");
                 }
             }
             return null;
@@ -106,30 +108,52 @@ public final class Handover {
 
     // Conferência
 
-    /** O que espera a administração para um jogador: pilhas do guarda-volumes e dinheiro. */
-    public record Review(int stacks, double money) {
+    /** O que espera a administração para um jogador: as pilhas do guarda-volumes e os pagamentos, pelo id. */
+    public record Review(Set<Long> items, Map<Long, Double> payments) {
+
+        public double money() {
+            return payments.values().stream().mapToDouble(Double::doubleValue).sum();
+        }
 
         public boolean isEmpty() {
-            return stacks == 0 && money == 0;
+            return items.isEmpty() && payments.isEmpty();
+        }
+
+        public Review onlyItems() {
+            return new Review(items, Map.of());
+        }
+
+        public Review onlyMoney() {
+            return new Review(Set.of(), payments);
         }
     }
 
     public static Review inReview(Connection connection, UUID player) throws SQLException {
-        return Sql.list(connection, "SELECT (SELECT COUNT(*) FROM " + ITEMS + " WHERE state = 'REVIEW' AND player_uuid = ?), "
-                + "(SELECT COALESCE(SUM(amount), 0) FROM " + PAYOUTS + " WHERE state = 'REVIEW' AND player_uuid = ?)",
-                row -> new Review(row.getInt(1), row.getDouble(2)), player, player).getFirst();
+        Map<Long, Double> payments = new HashMap<>();
+        Sql.list(connection, "SELECT id, amount FROM " + PAYOUTS + " WHERE state = 'REVIEW' AND player_uuid = ?",
+                row -> payments.put(row.getLong(1), row.getDouble(2)), player);
+        return new Review(new HashSet<>(Sql.list(connection, "SELECT id FROM " + ITEMS + " WHERE state = 'REVIEW' AND player_uuid = ?",
+                row -> row.getLong(1), player)), payments);
     }
 
-    /** Alguém conferiu que nada chegou, e tudo volta a esperar entrega. */
-    public static Review release(Connection connection, UUID player, UUID admin) throws SQLException {
-        Review review = inReview(connection, player);
-        if (!review.isEmpty()) {
-            for (String table : List.of(ITEMS, PAYOUTS)) {
-                Sql.update(connection, "UPDATE " + table + " SET state = 'WAITING' WHERE state = 'REVIEW' AND player_uuid = ?", player);
-            }
-            AuditLog.insert(connection, new AuditLog.Entry(null, admin, "DELIVERY_RELEASED", null, "jogador=" + player
-                    + "; pilhas=" + review.stacks() + "; dinheiro=" + review.money()));
+    /**
+     * Alguém conferiu. O que não chegou volta a esperar entrega; o que chegou fica guardado como {@code CLOSED} e não
+     * sai mais, para uma resposta errada ainda ter conserto.
+     *
+     * @param chosen o que a pessoa viu; o que entrou em conferência depois disso não muda
+     * @return o que mudou, sem o que outra pessoa já tinha respondido
+     */
+    public static Review answer(Connection connection, UUID player, Review chosen, boolean arrived, UUID admin) throws SQLException {
+        Review changed = inReview(connection, player);
+        changed.items().retainAll(chosen.items());
+        changed.payments().keySet().retainAll(chosen.payments().keySet());
+        if (!changed.isEmpty()) {
+            String state = arrived ? "CLOSED" : "WAITING";
+            setState(connection, ITEMS, changed.items(), state);
+            setState(connection, PAYOUTS, changed.payments().keySet(), state);
+            AuditLog.insert(connection, new AuditLog.Entry(null, admin, arrived ? "DELIVERY_CLOSED" : "DELIVERY_RELEASED", null,
+                    "jogador=" + player + "; pilhas=" + changed.items().size() + "; dinheiro=" + changed.money()));
         }
-        return review;
+        return changed;
     }
 }

@@ -3,8 +3,12 @@ package br.com.terralix.gui;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.config.MenuSettings;
+import br.com.terralix.platform.Platform;
+import br.com.terralix.utils.Items;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -13,6 +17,7 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Server;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
 /** Transforma um item do menus.yml em um item do jogo. */
@@ -21,6 +26,14 @@ final class ItemRenderer {
     private static final String TEXT = "<texto>";
     private static final int LINE_LENGTH = 40;
 
+    /**
+     * O que o jogo acrescenta ao item, como dano e atributos, e que não interessa em um menu. No Spigot a lista também
+     * traz a nossa descrição e o nosso nome. No Paper esses dois não existem, por isso a comparação é pelo nome.
+     */
+    private static final ItemFlag[] EXTRAS = Arrays.stream(ItemFlag.values())
+            .filter(flag -> !Set.of("HIDE_LORE", "HIDE_CUSTOM_NAME").contains(flag.name()))
+            .toArray(ItemFlag[]::new);
+
     private final Server server;
 
     ItemRenderer(Server server) {
@@ -28,11 +41,10 @@ final class ItemRenderer {
     }
 
     ItemStack render(MenuSettings.Item item, Look look, TagResolver placeholders) {
-        ItemStack stack = ItemStack.of(look.icon() == null ? item.icon() : look.icon());
-        stack.editMeta(meta -> {
-            meta.displayName(text(item.name(), placeholders));
-            meta.lore(item.lore().stream().flatMap(line -> lines(line, look.text(), placeholders)).toList());
-            meta.addItemFlags(ItemFlag.values());
+        ItemStack stack = new ItemStack(look.icon() == null ? item.icon() : look.icon());
+        Items.edit(stack, ItemMeta.class, meta -> {
+            Platform.current().describe(meta, text(item.name(), placeholders), item.lore().stream().flatMap(line -> lines(line, look.text(), placeholders)).toList());
+            meta.addItemFlags(EXTRAS);
             // Sem nome nem descrição, o jogo mostraria uma caixinha vazia ao passar o mouse.
             meta.setHideTooltip(item.name().isBlank() && item.lore().isEmpty());
             if (item.glowing() || look.glowing()) {

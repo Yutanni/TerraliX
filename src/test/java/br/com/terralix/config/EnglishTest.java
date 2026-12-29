@@ -57,6 +57,17 @@ class EnglishTest extends PluginTest {
         assertEquals(config, Files.readString(plugin.getDataPath().resolve("config.yml")));
     }
 
+    /** O original antigo também precisa existir em inglês, ou o plugin não liga depois de atualizado. */
+    @ParameterizedTest
+    @ValueSource(ints = {10, 11})
+    void asMensagensDeUmaVersaoAntigaSaoAtualizadas(int version) throws Exception {
+        String old = resource("/versoes/" + version + "/en/messages.yml");
+        Files.writeString(plugin.getDataPath().resolve("en/messages.yml"), old.replace("Your storage is empty.", "Nothing here."));
+        plugin.reload();
+        String updated = Files.readString(plugin.getDataPath().resolve("en/messages.yml"));
+        assertTrue(updated.contains("Nothing here.") && updated.contains("versao-mensagens: 12"), updated);
+    }
+
     @Test
     void trocarDeIdiomaEsperaOReinicio() throws Exception {
         PlayerMock admin = admin();

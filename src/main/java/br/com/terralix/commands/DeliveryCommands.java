@@ -10,20 +10,24 @@ import br.com.terralix.economy.Payments;
 import br.com.terralix.economy.Payouts;
 import br.com.terralix.economy.rental.RentalStorage;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /**
  * {@code /terreno admin entregas}: o que o servidor entregava a um jogador quando caiu. Só uma pessoa pode
- * conferir se chegou, e só ela manda entregar de novo.
+ * conferir se chegou, e só ela encerra o caso ou manda entregar de novo.
  */
 public final class DeliveryCommands implements CommandGroup {
 
-    private final Confirmations<UUID> releases = new Confirmations<>(Duration.ofMinutes(5));
+    /** O que uma pessoa viu: a resposta dela vale só para isto. */
+    private record Shown(UUID target, Handover.Review review) {
+    }
+
+    private final Confirmations<Shown> shown = new Confirmations<>(Duration.ofMinutes(5));
     private final CommandSupport support;
     private final Context context;
     private final Payouts payouts;
@@ -39,10 +43,18 @@ public final class DeliveryCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(action("entregas", Permissions.ADMIN_EDIT, support.usage("/terreno admin entregas <jogador>"))
-                .then(action("confirmar", Permissions.ADMIN_EDIT, support.player(this::release)))
+                .then(answer("chegou", true))
+                .then(answer("confirmar", false))
                 .then(support.playerName().executes(support.run((p, c) -> show(p, getString(c, "jogador"))))));
+    }
+
+    /** Itens e dinheiro têm respostas separadas: um pode ter chegado sem o outro. */
+    private LiteralArgumentBuilder<CommandSender> answer(String name, boolean arrived) {
+        return action(name, Permissions.ADMIN_EDIT, support.usage("/terreno admin entregas " + name + " itens|dinheiro"))
+                .then(action("itens", Permissions.ADMIN_EDIT, support.player(p -> answer(p, true, arrived))))
+                .then(action("dinheiro", Permissions.ADMIN_EDIT, support.player(p -> answer(p, false, arrived))));
     }
 
     private void show(Player player, String name) {
@@ -53,22 +65,48 @@ public final class DeliveryCommands implements CommandGroup {
                         support.send(player, "admin.entregas.vazio", about);
                         return;
                     }
-                    releases.ask(player.getUniqueId(), target);
+                    shown.ask(player.getUniqueId(), new Shown(target, found));
                     support.send(player, "admin.entregas.conferir", about);
+                    if (!found.items().isEmpty()) {
+                        support.send(player, "admin.entregas.itens", about);
+                    }
+                    if (!found.payments().isEmpty()) {
+                        support.send(player, "admin.entregas.dinheiro", about);
+                    }
                 }));
     }
 
-    private void release(Player player) {
-        releases.take(player.getUniqueId()).ifPresentOrElse(target -> support.whenDone(player,
-                context.write(connection -> Handover.release(connection, target, player.getUniqueId())), released -> {
-                    storage.released(target, released.stacks());
-                    payouts.deliver();
-                    support.send(player, released.isEmpty() ? "admin.entregas.vazio" : "admin.entregas.liberou", about(target, released));
-                }), () -> support.send(player, "nada-a-confirmar"));
+    private void answer(Player player, boolean items, boolean arrived) {
+        Shown seen = shown.take(player.getUniqueId()).orElse(null);
+        if (seen == null) {
+            support.send(player, "nada-a-confirmar");
+            return;
+        }
+        UUID target = seen.target();
+        Handover.Review chosen = items ? seen.review().onlyItems() : seen.review().onlyMoney();
+        Handover.Review rest = items ? seen.review().onlyMoney() : seen.review().onlyItems();
+        if (!rest.isEmpty()) {
+            shown.ask(player.getUniqueId(), new Shown(target, rest));
+        }
+        if (chosen.isEmpty()) {
+            support.send(player, "nada-a-confirmar");
+            return;
+        }
+        support.whenDone(player, context.write(connection ->
+                Handover.answer(connection, target, chosen, arrived, player.getUniqueId())), changed -> {
+                    storage.answered(target, changed.items().size(), arrived);
+                    if (!arrived) {
+                        payouts.deliver();
+                    }
+                    support.send(player, changed.isEmpty() ? "admin.entregas.vazio" : "admin.entregas."
+                            + (items ? "itens-" : "dinheiro-") + (arrived ? "chegou" : "de-novo"), about(target, changed));
+                });
     }
 
     private TagResolver about(UUID target, Handover.Review review) {
-        return TagResolver.resolver(unparsed("jogador", support.name(target)), unparsed("quantidade", String.valueOf(review.stacks())),
+        return TagResolver.resolver(unparsed("jogador", support.name(target)),
+                unparsed("quantidade", String.valueOf(review.items().size())),
+                unparsed("pagamentos", String.valueOf(review.payments().size())),
                 unparsed("valor", payments.format(review.money())));
     }
 }

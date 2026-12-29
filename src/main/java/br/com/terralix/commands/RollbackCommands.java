@@ -9,11 +9,11 @@ import br.com.terralix.admin.log.LogFilter;
 import br.com.terralix.admin.rollback.RollbackService;
 import br.com.terralix.core.Context;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /** {@code /terreno admin rollback}. */
@@ -34,7 +34,7 @@ public final class RollbackCommands implements CommandGroup {
     }
 
     @Override
-    public List<LiteralArgumentBuilder<CommandSourceStack>> adminNodes() {
+    public List<LiteralArgumentBuilder<CommandSender>> adminNodes() {
         return List.of(node("rollback", player -> preview(player, ""))
                 .then(node("confirmar", this::confirm))
                 .then(node("cancelar", player -> support.send(player,
@@ -44,7 +44,7 @@ public final class RollbackCommands implements CommandGroup {
                         (p, c) -> preview(p, getString(c, "filtros"))))));
     }
 
-    private LiteralArgumentBuilder<CommandSourceStack> node(String name, Consumer<Player> handler) {
+    private LiteralArgumentBuilder<CommandSender> node(String name, Consumer<Player> handler) {
         return action(name, Permissions.ADMIN_ROLLBACK, support.player(BlockLog.MODULE, handler));
     }
 
