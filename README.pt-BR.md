@@ -4,7 +4,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 [English](README.md) · **Português**
 
-**Estado:** versão 1.6.0, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
+**Estado:** versão 1.6.1, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
 
 - [docs/COMANDOS.md](docs/COMANDOS.md): comandos, permissões, placas, placeholders e como mudar os menus.
 - [docs/COMMANDS.md](docs/COMMANDS.md): a mesma lista em inglês.
@@ -12,7 +12,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 ## Baixar
 
-**[Baixar o TerraliX-1.6.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.0.jar)**, pronto para usar, sem compilar.
+**[Baixar o TerraliX-1.6.1.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.1.jar)**, pronto para usar, sem compilar.
 
 ## Requisitos
 
@@ -26,7 +26,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 No Windows, use `gradlew.bat` no lugar de `./gradlew`.
 
 ```
-./gradlew build       # compila, testa e gera build/libs/TerraliX-1.6.0.jar
+./gradlew build       # compila, testa e gera build/libs/TerraliX-1.6.1.jar
 ./gradlew runServer   # baixa um Paper 26.3 e o inicia com o plugin, na pasta run/
 ```
 

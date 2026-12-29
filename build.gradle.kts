@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "br.com.terralix"
-version = "1.6.0"
+version = "1.6.1"
 
 // Versão fixa: o mesmo código gera sempre o mesmo resultado.
 // Para atualizar, veja os builds em https://papermc.io/downloads/paper

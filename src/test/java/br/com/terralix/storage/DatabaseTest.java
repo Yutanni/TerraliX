@@ -25,7 +25,7 @@ import org.junit.jupiter.api.io.TempDir;
 class DatabaseTest {
 
     private static final Logger LOGGER = Logger.getAnonymousLogger();
-    private static final int LATEST = 8;
+    private static final int LATEST = 9;
     private static final String INSERT_CLAIM = """
             INSERT INTO claims (owner_uuid, world_uuid, min_x, min_z, max_x, max_z, name, created_at, last_activity_at)
             VALUES ('dono', 'mundo', 0, 0, 9, 9, 'Casa', 1, 1)""";

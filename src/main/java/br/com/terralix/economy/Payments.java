@@ -74,20 +74,33 @@ public final class Payments {
         if (!economy.withdraw(player, price)) {
             return CompletableFuture.failedFuture(new RefusedException());
         }
-        return work.get().whenComplete((ignored, error) -> {
+        return attempt(work).whenComplete((ignored, error) -> {
             if (error != null) {
                 give(player, price, "devolução de uma compra que falhou");
             }
         });
     }
 
-    /** Entrega dinheiro. Uma recusa vai para o console, com o que a administração precisa para acertar. */
-    public boolean give(UUID player, double amount, String reason) {
-        boolean given = amount <= 0 || economy.deposit(player, amount);
-        if (!given) {
-            context.logger().severe("A economia recusou " + format(amount) + " para " + player + " (" + reason + ").");
+    /** Começa um trabalho. Um erro antes de ele começar é igual a uma falha no meio, para o dinheiro voltar do mesmo jeito. */
+    public static <T> CompletableFuture<T> attempt(Supplier<CompletableFuture<T>> work) {
+        try {
+            return work.get();
+        } catch (RuntimeException e) {
+            return CompletableFuture.failedFuture(e);
         }
-        return given;
+    }
+
+    /** Entrega dinheiro. Se a economia recusar, o valor espera no banco com os outros pagamentos. */
+    public void give(UUID player, double amount, String reason) {
+        if (amount <= 0 || economy.deposit(player, amount)) {
+            return;
+        }
+        context.logger().severe("A economia recusou " + amount + " para " + player + " (" + reason
+                + "). O plugin vai continuar tentando.");
+        context.logFailure(context.write(connection -> {
+            Payouts.add(connection, player, amount, reason);
+            return null;
+        }), "Falha ao guardar um pagamento: " + amount + ", " + player + ", " + reason + ".");
     }
 
     /** Tira dinheiro sem avisar ninguém. @return falso se o jogador não tem o valor */

@@ -242,6 +242,7 @@ depends on the player's role there.
 | `/claim admin rollback <filters>` | Shows what would be undone, with the filters of /claim logs | `terralix.admin.rollback` |
 | `/claim admin rollback confirm\|cancel\|undo` | Undoes, gives up on or redoes the last rollback | `terralix.admin.rollback` |
 | `/claim admin balance <player> [blocks]` | Shows a player's block balance, or gives and takes blocks | `terralix.admin.editar` |
+| `/claim admin deliveries <player>` | Checks a delivery that was interrupted when the server crashed | `terralix.admin.editar` |
 | `/claim admin import griefprevention` | Brings in the claims from GriefPrevention, after showing what will change | `terralix.admin.importar` |
 | `/claim admin reputation <player> <points> [reason]` | Gives or takes reputation | `terralix.admin.reputacao` |
 | `/warpadmin` | Creates and changes warps | `terralix.admin.warp` |

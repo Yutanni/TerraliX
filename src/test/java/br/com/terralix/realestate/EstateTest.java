@@ -155,6 +155,20 @@ class EstateTest extends PluginTest {
     // Comprar
 
     @Test
+    void umErroDepoisDaVendaGravadaNaoDevolveODinheiro() throws Exception {
+        sell("500");
+        assertContains("Comprar Vila por", say(bia, CMD + "comprar 1"));
+        bia.performCommand(CMD + "confirmar");
+        // O dinheiro já saiu, e avisar as duas partes vai falhar.
+        economy.speechless = true;
+        settle();
+        economy.speechless = false;
+        assertOwner("bia");
+        assertMoney(500, bia);
+        assertMoney(500, ana);
+    }
+
+    @Test
     void comprarPassaOTerrenoEODinheiro() throws Exception {
         configure("imobiliaria.imposto-de-venda-porcento", 10);
         ana.teleport(block(0, 0).getLocation());

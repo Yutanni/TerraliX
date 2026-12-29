@@ -20,7 +20,8 @@ public final class SqliteDialect implements SqlDialect {
             Migration.fromResource(5, "imobiliária", "/db/sqlite/V005__imobiliaria.sql"),
             Migration.fromResource(6, "imobiliária sem corretores", "/db/sqlite/V006__imobiliaria_sem_corretores.sql"),
             Migration.fromResource(7, "regras e saldo", "/db/sqlite/V007__regras_e_saldo.sql"),
-            Migration.fromResource(8, "cofre e importação", "/db/sqlite/V008__cofre_e_importacao.sql"));
+            Migration.fromResource(8, "cofre e importação", "/db/sqlite/V008__cofre_e_importacao.sql"),
+            Migration.fromResource(9, "entregas reservadas", "/db/sqlite/V009__entregas_reservadas.sql"));
 
     private final Path file;
 

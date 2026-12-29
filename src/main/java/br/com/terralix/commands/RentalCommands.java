@@ -604,8 +604,14 @@ public final class RentalCommands implements CommandGroup {
 
     private void collect(Player player) {
         int before = rentals.storage().count(player.getUniqueId());
+        int inReview = rentals.storage().inReview(player.getUniqueId());
+        if (inReview > 0) {
+            support.send(player, "aluguel.guarda-volumes.em-conferencia", unparsed("quantidade", String.valueOf(inReview)));
+        }
         if (before == 0) {
-            support.send(player, "aluguel.guarda-volumes.vazio");
+            if (inReview == 0) {
+                support.send(player, "aluguel.guarda-volumes.vazio");
+            }
             return;
         }
         support.whenDone(player, rentals.storage().deliver(player), left -> support.send(player,

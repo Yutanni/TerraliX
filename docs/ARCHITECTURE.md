@@ -11,7 +11,8 @@ files. The commands are the English ones.
 The seven phases and the extras in the specification are done. After them came the real estate market (1.2.0) and, in
 1.4.0, rules for each claim, the block balance, flying, the tutorial and the web map. Version 1.5.0 brought a chat and a
 vault for each claim, the GriefPrevention import and support for people playing on phones or consoles, and 1.6.0 put the
-whole plugin in English. The commands, permissions and placeholders are listed in [COMMANDS.md](COMMANDS.md).
+whole plugin in English. 1.6.1 only strengthens what was already there: nothing the plugin holds is delivered twice, not
+even when the server crashes halfway. The commands, permissions and placeholders are listed in [COMMANDS.md](COMMANDS.md).
 
 The visuals were checked in a real client in 1.1.1 and 1.5.0. The server tests use simulated players, which confirm the
 items, the text and the clicks but do not show how they look on screen.
@@ -207,6 +208,12 @@ blocks each player earned by playing, bought or received. People who already had
 `V008__cofre_e_importacao.sql` creates `claim_vaults`, with each claim's money, `claim_vault_entries`, with each deposit and
 withdrawal, and `imports`, with what already came from another plugin, so that it does not come again.
 
+`V009__entregas_reservadas.sql` adds the `state` column to `pending_payouts` and `rental_storage`. `Handover` looks after
+it: each row is reserved (`DELIVERING`) before the money or the item goes out, and is only deleted after the delivery. If
+the server crashes in between, there is no way to know whether the delivery happened. The row moves to `REVIEW`, the
+console says so, and it only goes back to waiting (`WAITING`) when someone from the staff checks and uses
+`/claim admin deliveries <player>`.
+
 - **Upgrade:** on startup, the plugin applies the missing migrations, each in a transaction, and makes a backup first if
   there is already data.
 - **Downgrade:** an old plugin refuses to open a newer database, so as not to damage it.
@@ -297,6 +304,7 @@ claims/subdivision/
 commands/
     AccessCommands, AdminCommands, BackCommand, BalanceCommands,
     ChatCommands, ClaimCommands, ClaimList, CommandGroup, CommandSupport,
+    DeliveryCommands,
     Confirmations, ContractBook, EstateCommands, EstateDeals, EstateDesk,
     EstateText, Filters, FlagCommands, Help, HomeCommands, ImportCommands,
     InactivityCommands, LandCommands, LogCommands, LogQuery, MemberCommands,
@@ -315,7 +323,7 @@ config/
 core/
     Context, Module, ModuleManager, ModuleState, SimpleModule
 economy/
-    EconomyGateway, Payments, Payouts, ServerEconomy, ShopItem, VaultEconomy
+    EconomyGateway, Handover, Payments, Payouts, ServerEconomy, ShopItem, VaultEconomy
 economy/rental/
     ContainerAccess, PaperContainerAccess, Rental, RentalLedger,
     RentalModule, RentalPayment, RentalRepository, RentalReview,
@@ -389,7 +397,7 @@ Files in `src/main/resources/`:
 plugin.yml       permissions and optional plugins
 config.yml, messages.yml, menus.yml   the originals the plugin copies to the server
 en/              the same files in English, the command names and the console notices
-db/sqlite/       database migrations, V001 to V008
+db/sqlite/       database migrations, V001 to V009
 versoes/         the originals from earlier versions, used to update the files
 ```
 

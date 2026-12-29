@@ -4,27 +4,46 @@ import br.com.terralix.core.Context;
 import br.com.terralix.storage.Sql;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
 
 /**
  * Entrega o dinheiro que sai do aluguel e da imobiliária. Cada valor é gravado junto com o que o causou e só some do
- * banco depois de entregue, então uma economia fora do ar atrasa o pagamento, mas não o perde.
+ * banco depois de entregue, então uma economia fora do ar atrasa o pagamento, mas não o perde. {@link Handover}
+ * cuida para que nenhum seja pago duas vezes.
  */
 public final class Payouts {
+
+    private static final int BATCH = 200;
 
     private record Payout(long id, UUID player, double amount, String reason) {
     }
 
-    /** O que já foi entregue e espera sair do banco. */
-    private final Set<Long> delivered = new HashSet<>();
     /** O que a economia recusou, para o console receber um aviso só. */
     private final Set<Long> refused = new HashSet<>();
     private final Context context;
+    private final Handover handover;
 
     public Payouts(Context context) {
         this.context = context;
+        this.handover = new Handover(context, Handover.PAYOUTS);
+    }
+
+    /** Antes da primeira entrega, quando o servidor liga. */
+    public void recover() {
+        context.logFailure(handover.recover().thenAccept(players -> players.stream().distinct().forEach(player ->
+                context.logger().severe("O servidor parou no meio de um pagamento para " + context.names().of(player)
+                        + ". Confira o saldo e, se o dinheiro não chegou, use /terreno admin entregas "
+                        + context.names().of(player) + "."))), "Falha ao conferir os pagamentos interrompidos.");
+    }
+
+    public void stop() {
+        handover.stop();
     }
 
     /** Usado dentro da transação que gera o pagamento. */
@@ -39,27 +58,35 @@ public final class Payouts {
         if (!context.economy().isAvailable()) {
             return;
         }
-        context.logFailure(context.read(connection -> Sql.list(connection,
-                "SELECT id, player_uuid, amount, reason FROM pending_payouts ORDER BY id", row -> new Payout(row.getLong(1),
-                        UUID.fromString(row.getString(2)), row.getDouble(3), row.getString(4))))
-                .thenAccept(waiting -> waiting.forEach(this::deliver)), "Falha ao ler os pagamentos que esperam entrega.");
+        context.logFailure(handover.reserve(null, BATCH, "id, player_uuid, amount, reason", row -> new Payout(row.getLong(1),
+                UUID.fromString(row.getString(2)), row.getDouble(3), row.getString(4))).thenCompose(this::deliver),
+                "Falha ao entregar os pagamentos que esperam.");
     }
 
-    private void deliver(Payout payout) {
-        if (delivered.contains(payout.id())) {
-            return;
+    private CompletableFuture<Void> deliver(List<Payout> reserved) {
+        if (reserved.isEmpty()) {
+            return CompletableFuture.completedFuture(null);
         }
-        if (!context.economy().deposit(payout.player(), payout.amount())) {
-            if (refused.add(payout.id())) {
+        Set<Long> delivered = new HashSet<>();
+        Set<Long> waiting = new HashSet<>();
+        Set<Long> doubtful = new HashSet<>();
+        for (Payout payout : reserved.stream().sorted(Comparator.comparingLong(Payout::id)).toList()) {
+            handover.start(payout.id());
+            try {
+                (context.economy().deposit(payout.player(), payout.amount()) ? delivered : waiting).add(payout.id());
+            } catch (RuntimeException e) {
+                // O dinheiro pode ter entrado antes do erro: pagar de novo poderia pagar em dobro.
+                doubtful.add(payout.id());
+                context.logger().log(Level.SEVERE, "A economia falhou ao entregar " + payout.amount() + " para "
+                        + context.names().of(payout.player()) + " (" + payout.reason() + "). Confira o saldo e, se o dinheiro "
+                        + "não chegou, use /terreno admin entregas " + context.names().of(payout.player()) + ".", e);
+            }
+            if (waiting.contains(payout.id()) && refused.add(payout.id())) {
                 context.logger().severe("A economia recusou " + payout.amount() + " para " + payout.player() + " ("
                         + payout.reason() + "). O plugin vai continuar tentando.");
             }
-            return;
         }
-        delivered.add(payout.id());
-        context.logFailure(context.write(connection ->
-                        Sql.update(connection, "DELETE FROM pending_payouts WHERE id = ?", payout.id()))
-                .thenRun(() -> delivered.remove(payout.id())), "O pagamento " + payout.id()
-                + " foi entregue, mas continua na tabela pending_payouts.");
+        refused.removeAll(delivered);
+        return handover.finish(delivered, waiting, doubtful, Handover.Saving.NOTHING);
     }
 }

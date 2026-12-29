@@ -49,7 +49,7 @@ class TerraliXTest extends PluginTest {
 
         admin.performCommand("terreno admin status");
         List<String> status = receivedUntil(admin, "Módulo backup: ativo");
-        assertTrue(String.join("\n", status).contains("estrutura 8"), status.toString());
+        assertTrue(String.join("\n", status).contains("estrutura 9"), status.toString());
 
         admin.performCommand("terreno admin backup");
         receivedUntil(admin, "Backup criado: backup-");

@@ -70,7 +70,8 @@ final class RentalReview {
             for (Rental rental : rentals) {
                 previous = previous.thenCompose(ignored -> review(rental.subdivision(), now));
             }
-            previous.whenComplete((ignored, error) -> reviewing.remove(claim));
+            context.logFailure(previous.whenComplete((ignored, error) -> reviewing.remove(claim)),
+                    "Falha ao revisar os aluguéis do terreno " + claim + ".");
         });
     }
 

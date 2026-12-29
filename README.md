@@ -4,7 +4,7 @@ A land claiming, protection, teleport and administration plugin for Survival ser
 
 **English** · [Português](README.pt-BR.md)
 
-Version 1.6.0. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
+Version 1.6.1. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
 
 > **The plugin starts in Portuguese.** To play in English, set `idioma: en` in `config.yml`, as shown in [Switch to English](#switch-to-english). The commands on this page are the English ones.
 
@@ -13,7 +13,7 @@ Version 1.6.0. Besides protected claims, it has homes, warps, rentals, a real es
 
 ## Download
 
-**[Download TerraliX-1.6.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.0.jar)**, ready to use, with nothing to build.
+**[Download TerraliX-1.6.1.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.6.1.jar)**, ready to use, with nothing to build.
 
 ## Requirements
 
@@ -162,7 +162,7 @@ updates them, keeps what you changed and saves the previous file next to the new
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
 ```
-./gradlew build       # builds, tests and creates build/libs/TerraliX-1.6.0.jar
+./gradlew build       # builds, tests and creates build/libs/TerraliX-1.6.1.jar
 ./gradlew runServer   # downloads Paper 26.3 and starts it with the plugin, in the run/ folder
 ```
 

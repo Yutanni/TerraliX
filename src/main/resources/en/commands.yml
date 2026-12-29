@@ -71,6 +71,7 @@ comandos:
   dividir: share
   entrada: entrance
   entregar: return
+  entregas: deliveries
   enviar: send
   espera: cooldown
   estatisticas: stats

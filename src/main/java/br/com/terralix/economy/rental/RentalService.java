@@ -376,8 +376,8 @@ public final class RentalService {
         Settlement settled = taken ? planned : new Settlement(0, planned.retained(), planned.returned());
         String place = describe(claim, rental);
         Rental closing = rental.closing(ending == Ending.TERM ? RentalStatus.COMPLETED : RentalStatus.CANCELLED);
-        return ledger.save(claim, closing, (connection, saved) -> settle(connection, saved, claim.owner(), place, settled,
-                ending, actor)).handle((saved, error) -> {
+        return Payments.attempt(() -> ledger.save(claim, closing, (connection, saved) -> settle(connection, saved, claim.owner(),
+                place, settled, ending, actor))).handle((saved, error) -> {
             if (error != null) {
                 payments.give(claim.owner(), settled.refund(), "encerramento de aluguel que falhou");
                 throw new CompletionException(error);

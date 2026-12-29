@@ -29,6 +29,7 @@ import br.com.terralix.commands.ChatCommands;
 import br.com.terralix.commands.ClaimCommands;
 import br.com.terralix.commands.CommandGroup;
 import br.com.terralix.commands.CommandSupport;
+import br.com.terralix.commands.DeliveryCommands;
 import br.com.terralix.commands.EstateCommands;
 import br.com.terralix.commands.EstateText;
 import br.com.terralix.commands.FlagCommands;
@@ -164,6 +165,8 @@ public class TerraliX extends JavaPlugin {
     private Messages messages;
     private MenuSettings menuSettings;
     private Database database;
+    private Payouts payouts;
+    private RentalService rentals;
     private ModuleManager modules;
     private PlaceholderSupport placeholders;
     private String openDatabaseFile;
@@ -198,6 +201,8 @@ public class TerraliX extends JavaPlugin {
         if (modules != null) {
             placeholders.stop();
             modules.disableAll();
+            payouts.stop();
+            rentals.storage().stop();
         }
         if (database != null) {
             database.close();
@@ -268,7 +273,7 @@ public class TerraliX extends JavaPlugin {
         ProtectionTool tool = new ProtectionTool(this::settings, this::messages);
         ProblemText problems = new ProblemText(claims, this::settings, this::messages);
         Payments payments = new Payments(context);
-        Payouts payouts = new Payouts(context);
+        payouts = new Payouts(context);
         SubdivisionService subdivisions =
                 new SubdivisionService(claims, new SubdivisionRepository(database), this::settings);
         SelectionListener selectionListener = new SelectionListener(selections, claims, highlights, tool, subdivisions,
@@ -283,7 +288,7 @@ public class TerraliX extends JavaPlugin {
         CombatTracker combat = new CombatTracker(this::settings);
         WorldAccess worldAccess = worldAccess();
         TeleportService teleports = new TeleportService(new CooldownTracker(), combat, worldAccess, claims, access,
-                economy, tasks, this::settings, this::messages, getLogger());
+                economy, payments, tasks, this::settings, this::messages, getLogger());
         TpaService tpa = new TpaService(playerSettings, database, this::settings, getLogger());
         BackService back = new BackService(playerSettings, this::settings, getLogger());
         HomeService homes =
@@ -293,7 +298,7 @@ public class TerraliX extends JavaPlugin {
 
         // Convívio
         MailService mail = new MailService(context);
-        RentalService rentals = new RentalService(context, payments, payouts, mail, containerAccess());
+        rentals = new RentalService(context, payments, payouts, mail, containerAccess());
         VisitBook visitBook = new VisitBook(context);
         VisitTracker visitTracker = new VisitTracker(context, visitBook, teleports);
         VisitTravel visitTravel = new VisitTravel(context, teleports, worldAccess);
@@ -378,6 +383,7 @@ public class TerraliX extends JavaPlugin {
                 new PromotionCommands(support, context, payments),
                 new AdminCommands(support, context, administration, problems, blockLog, visitTravel, visitTracker,
                         reputation, mail),
+                new DeliveryCommands(support, context, payouts, rentals.storage(), payments),
                 new InactivityCommands(support, context, inactivity),
                 new RollbackCommands(support, context, blockLog, rollbacks),
                 new ProfileCommands(support, context, reputation, achievements, mail),
@@ -391,6 +397,8 @@ public class TerraliX extends JavaPlugin {
         commandNames = commands.names();
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> commands.register(event.registrar()));
 
+        payouts.recover();
+        rentals.storage().recover();
         enableModules();
     }
 

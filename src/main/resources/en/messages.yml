@@ -5,7 +5,7 @@
 # If you delete a message, the plugin uses the original text.
 
 # Do not change this: the plugin uses this number to recognize the file format.
-versao-mensagens: 10
+versao-mensagens: 11
 
 prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
 
@@ -204,6 +204,7 @@ ajuda:
     admin-inativo: "releases or keeps an inactive claim"
     admin-rollback: "shows what would be undone, with the filters of /claim logs"
     admin-rollback-confirmar: "undoes, gives up on or redoes the last rollback"
+    admin-entregas: "checks a delivery that was interrupted when the server crashed"
     admin-importar: "brings in the claims from GriefPrevention, after showing what will change"
     admin-saldo: "shows a player's block balance, or gives and takes blocks"
     admin-reputacao: "gives or takes reputation"
@@ -852,6 +853,8 @@ aluguel:
     vazio: "<gray>Your storage is empty."
     tudo: "<#00fb9a>You took everything that was in your storage."
     parte: "<yellow>Your inventory is full. There are still <white><quantidade></white> stacks of items stored, with no deadline to pick them up."
+    # When the server stopped in the middle of a delivery. <quantidade>
+    em-conferencia: "<yellow><white><quantidade></white> stacks of items are waiting for the staff to check, because the server stopped while you were collecting them."
   # <maximo>
   problema:
     sem-oferta: "<red>This subclaim is not for rent."
@@ -1279,6 +1282,8 @@ logs:
     WORLD_REASSIGNED: "moved the claims to another world"
     BYPASS_ON: "turned bypass on"
     BYPASS_OFF: "turned bypass off"
+    STORAGE_COLLECTED: "collected items from the storage"
+    DELIVERY_RELEASED: "had an interrupted delivery sent again"
     ROLLBACK: "undid block changes"
     ROLLBACK_UNDONE: "redid what a rollback undid"
     INACTIVITY_FIRST_WARNING: "first inactivity notice"
@@ -1863,6 +1868,11 @@ admin:
     tire-o-outro: "<yellow>Now stop the server and take GriefPrevention out of the plugins folder, or both will protect the same places."
   # <jogador> <pontos> <titulo>
   reputacao: "<#00fb9a><white><jogador></white> now has <white><pontos></white> point(s): <titulo>"
+  # A delivery interrupted when the server crashed. <jogador> <quantidade> <valor>
+  entregas:
+    vazio: "<gray><white><jogador></white> has no delivery to check."
+    conferir: "<yellow>The server stopped while delivering to <white><jogador></white>: <white><quantidade></white> stack(s) of items and <white><valor></white>. Deliver again only if this did not arrive. <click:run_command:'/terreno admin entregas confirmar'><#00fb9a><u>[Deliver again]</u></#00fb9a></click>"
+    liberou: "<#00fb9a><white><quantidade></white> stack(s) of <white><jogador></white> went back to the storage, and <white><valor></white> went back to the payment queue."
   mundos:
     titulo: "<#00fb9a>▼ Worlds with claims:"
     # <mundo> <quantidade> <identificador>

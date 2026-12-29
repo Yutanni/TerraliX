@@ -40,6 +40,10 @@ public final class SaleService {
         void run(Connection connection, Sale sale) throws SQLException;
     }
 
+    /** @param received quanto vai para quem vendeu */
+    private record Sold(Sale sale, Claim claim, double received) {
+    }
+
     private final Context context;
     private final Market market;
     private final RentalService rentals;
@@ -95,7 +99,7 @@ public final class SaleService {
 
     /** Cobra o comprador e vende. O dinheiro volta se a venda falhar. */
     CompletableFuture<Sale> charge(UUID buyer, Claim claim, double price, Sale.Kind kind, Extra extra) {
-        return payments.pay(buyer, price, () -> transfer(buyer, claim, price, price, kind, extra));
+        return payments.pay(buyer, price, () -> save(buyer, claim, price, price, kind, extra)).thenApply(this::conclude);
     }
 
     /** Compra em parcelas: cobra só a entrada, e o terreno fica como garantia do resto. */
@@ -103,16 +107,16 @@ public final class SaleService {
         double down = plan.downPayment(listing.price());
         int tax = market.settings().saleTax();
         AtomicReference<@Nullable Financing> saved = new AtomicReference<>();
-        return payments.pay(buyer, down, () -> transfer(buyer, claim, plan.total(listing.price()), down, Sale.Kind.FINANCED,
+        return payments.pay(buyer, down, () -> save(buyer, claim, plan.total(listing.price()), down, Sale.Kind.FINANCED,
                 (connection, sale) -> saved.set(EstateRepository.insert(connection, new Financing(0, sale.id(), claim.id(),
                         listing.seller(), buyer, listing.official(), plan.installment(listing.price()), plan.installments(), 0,
                         plan.days(), Instant.now().plus(Duration.ofDays(plan.days())), Duration.ZERO, tax)))))
-                .thenApply(sale -> {
+                .thenApply(sold -> {
                     Financing financing = saved.get();
                     if (financing != null) {
                         market.put(financing);
                     }
-                    return sale;
+                    return conclude(sold);
                 });
     }
 
@@ -123,6 +127,10 @@ public final class SaleService {
      * @param paid  quanto do preço já foi pago e deve ser entregue agora
      */
     CompletableFuture<Sale> transfer(UUID buyer, Claim claim, double price, double paid, Sale.Kind kind, Extra extra) {
+        return save(buyer, claim, price, paid, kind, extra).thenApply(this::conclude);
+    }
+
+    private CompletableFuture<Sold> save(UUID buyer, Claim claim, double price, double paid, Sale.Kind kind, Extra extra) {
         Listing listing = market.listing(claim.id()).orElseThrow();
         int tax = listing.official() ? 0 : market.settings().saleTax();
         Sale draft = new Sale(0, claim.id(), claim.name(), claim.area(), claim.owner(), buyer, listing.official(), kind, price,
@@ -137,16 +145,20 @@ public final class SaleService {
             }
             EstateRepository.log(connection, claim.id(), buyer, "CLAIM_SOLD", "venda=" + sale.id() + "; de=" + claim.owner()
                     + "; preço=" + price + "; tipo=" + kind);
-            return sale;
-        }).thenApply(sale -> {
-            market.sales.add(sale);
-            Collection<Proposal> refused = market.close(claim.id());
-            rentals.forgetOffers(claim);
-            invites.forget(claim.id());
-            payouts.deliver();
-            announce(sale, listing.official() ? 0 : afterTax(paid, tax), refused);
-            return sale;
+            return new Sold(sale, claim, listing.official() ? 0 : afterTax(paid, tax));
         });
+    }
+
+    /** O que vem depois de a venda estar no banco. Um erro aqui não desfaz a venda nem devolve o dinheiro. */
+    private Sale conclude(Sold sold) {
+        Sale sale = sold.sale();
+        market.sales.add(sale);
+        Collection<Proposal> refused = market.close(sale.claim());
+        rentals.forgetOffers(sold.claim());
+        invites.forget(sale.claim());
+        payouts.deliver();
+        announce(sale, sold.received(), refused);
+        return sale;
     }
 
     /** O imposto sai de circulação, e o resto espera a entrega na mesma transação da venda. */

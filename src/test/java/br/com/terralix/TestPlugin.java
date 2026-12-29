@@ -27,8 +27,19 @@ public class TestPlugin extends TerraliX {
     /** O config.yml que já está na pasta quando o servidor liga, ou nulo para uma pasta nova. */
     public static @Nullable String existingConfig;
 
+    /** O banco que já está na pasta quando o servidor liga, ou nulo para começar do zero. */
+    public static byte @Nullable [] existingDatabase;
+
     @Override
     public void onEnable() {
+        if (existingDatabase != null) {
+            try {
+                Files.createDirectories(getDataPath());
+                Files.write(getDataPath().resolve("terralix.db"), existingDatabase);
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+        }
         if (existingConfig != null) {
             try {
                 Files.createDirectories(getDataPath());

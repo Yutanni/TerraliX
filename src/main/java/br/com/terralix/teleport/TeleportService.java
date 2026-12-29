@@ -8,6 +8,7 @@ import br.com.terralix.commands.Permissions;
 import br.com.terralix.config.Messages;
 import br.com.terralix.config.Settings;
 import br.com.terralix.economy.EconomyGateway;
+import br.com.terralix.economy.Payments;
 import br.com.terralix.permissions.ClaimAccess;
 import br.com.terralix.utils.Durations;
 import br.com.terralix.utils.Tasks;
@@ -68,14 +69,15 @@ public final class TeleportService implements Listener {
     private final ClaimService claims;
     private final ClaimAccess access;
     private final EconomyGateway economy;
+    private final Payments payments;
     private final Tasks tasks;
     private final Supplier<Settings> settings;
     private final Supplier<Messages> messages;
     private final Logger logger;
 
     public TeleportService(CooldownTracker cooldowns, CombatTracker combat, WorldAccess world, ClaimService claims,
-                           ClaimAccess access, EconomyGateway economy, Tasks tasks, Supplier<Settings> settings,
-                           Supplier<Messages> messages, Logger logger) {
+                           ClaimAccess access, EconomyGateway economy, Payments payments, Tasks tasks,
+                           Supplier<Settings> settings, Supplier<Messages> messages, Logger logger) {
         this.cooldowns = cooldowns;
         this.combat = combat;
         this.finder = new SafeLocationFinder(world);
@@ -83,6 +85,7 @@ public final class TeleportService implements Listener {
         this.claims = claims;
         this.access = access;
         this.economy = economy;
+        this.payments = payments;
         this.tasks = tasks;
         this.settings = settings;
         this.messages = messages;
@@ -206,7 +209,7 @@ public final class TeleportService implements Listener {
         leaving.add(player.getUniqueId());
         world.load(wanted, radius)
                 .thenComposeAsync(ignored -> move(player, trip, wanted, radius), tasks.main())
-                .whenCompleteAsync((moved, error) -> {
+                .handleAsync((moved, error) -> {
                     leaving.remove(player.getUniqueId());
                     if (error != null) {
                         logger.log(Level.SEVERE, "Falha ao teleportar " + player.getName() + ".", error);
@@ -214,7 +217,11 @@ public final class TeleportService implements Listener {
                     } else if (moved) {
                         arrive(player, trip);
                     }
-                }, tasks.main());
+                    return null;
+                }, tasks.main()).exceptionally(error -> {
+                    logger.log(Level.SEVERE, "Falha ao receber quem se teleportou: " + player.getName() + ".", error);
+                    return null;
+                });
     }
 
     /** @return falso se o jogador já foi avisado de que não vai */
@@ -239,17 +246,14 @@ public final class TeleportService implements Listener {
             refuse(player, "dinheiro", unparsed("preco", economy.format(price)));
             return no;
         }
-        return world.move(player, safe.get()).handleAsync((moved, error) -> {
+        return Payments.attempt(() -> world.move(player, safe.get())).handleAsync((moved, error) -> {
             if (Boolean.TRUE.equals(moved)) {
                 if (price > 0) {
                     send(player, "teleporte.pagou", unparsed("preco", economy.format(price)));
                 }
                 return true;
             }
-            if (price > 0 && !economy.deposit(id, price)) {
-                logger.severe("Não foi possível devolver " + economy.format(price) + " a " + player.getName()
-                        + " por um teleporte que falhou.");
-            }
+            payments.give(id, price, "teleporte que falhou");
             if (error != null) {
                 throw new CompletionException(error);
             }

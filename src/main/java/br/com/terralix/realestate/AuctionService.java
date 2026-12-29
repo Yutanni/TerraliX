@@ -127,8 +127,9 @@ public final class AuctionService {
             if (!result.bids().isEmpty()) {
                 tellSeller(claim, "imobiliaria.aviso.lance", about, unparsed("jogador", context.names().of(player)));
                 if (saved.endsAt().isAfter(auction.endsAt())) {
-                    bidders(saved).thenAccept(all -> all.stream().map(context.server()::getPlayer).filter(Objects::nonNull)
-                            .forEach(bidder -> context.messages().get().send(bidder, "imobiliaria.leilao.prorrogado", about)));
+                    context.logFailure(bidders(saved).thenAccept(all -> all.stream().map(context.server()::getPlayer)
+                            .filter(Objects::nonNull).forEach(bidder -> context.messages().get().send(bidder,
+                                    "imobiliaria.leilao.prorrogado", about))), "Falha ao avisar os lances do leilão " + saved.id() + ".");
                 }
             }
             return saved;

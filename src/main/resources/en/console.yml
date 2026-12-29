@@ -72,6 +72,7 @@ avisos:
   - {pt: "Terrenos abandonados apagados por prazo: {0}.", en: "Abandoned claims deleted because of their age: {0}."}
   - {pt: "Falha ao gravar um terreno de {0}.", en: "Failed to save a claim of {0}."}
   - {pt: "Falha ao gravar uma alteração de {0}.", en: "Failed to save a change made by {0}."}
+  - {pt: "Falha ao responder a {0}.", en: "Failed to answer {0}."}
   - {pt: "Falha ao ler os dados de {0}.", en: "Failed to read the data of {0}."}
   - {pt: "Falha ao encerrar convites vencidos.", en: "Failed to close expired invites."}
   - {pt: "Fora da importação ({0}): #{1} em {2}", en: "Left out of the import ({0}): #{1} in {2}"}
@@ -79,15 +80,30 @@ avisos:
   - {pt: "[chat de {0} #{1}] {2}", en: "[chat of {0} #{1}] {2}"}
 
   # Dinheiro
-  - {pt: "A economia recusou {0} para {1} ({2}).", en: "The economy plugin refused {0} for {1} ({2})."}
   - pt: "A economia recusou {0} para {1} ({2}). O plugin vai continuar tentando."
     en: "The economy plugin refused {0} for {1} ({2}). TerraliX will keep trying."
+  - {pt: "Falha ao guardar um pagamento: {0}.", en: "Failed to store a payment: {0}."}
+  - pt: "A economia falhou ao entregar {0} para {1} ({2}). Confira o saldo e, se o dinheiro não chegou, use /terreno admin entregas {3}."
+    en: "The economy plugin failed while delivering {0} to {1} ({2}). Check the balance and, if the money did not arrive, use /claim admin deliveries {3}."
+  - pt: "O servidor parou no meio de um pagamento para {0}. Confira o saldo e, se o dinheiro não chegou, use /terreno admin entregas {1}."
+    en: "The server stopped in the middle of a payment to {0}. Check the balance and, if the money did not arrive, use /claim admin deliveries {1}."
+  - pt: "O servidor parou enquanto {0} pegava {1} pilhas de itens do guarda-volumes. Confira o inventário e, se elas não chegaram, use /terreno admin entregas {2}."
+    en: "The server stopped while {0} was collecting {1} stacks of items from the storage. Check the inventory and, if they did not arrive, use /claim admin deliveries {2}."
+  - pt: "A pilha {0} do guarda-volumes de {1} não pôde ser lida. Ela continua guardada."
+    en: "Stack {0} in the storage of {1} could not be read. It is still stored."
+  - pt: "Falha ao entregar uma pilha do guarda-volumes, que continua lá: {0}."
+    en: "Failed to deliver a stack from the storage, where it still is: {0}."
+  - {pt: "Falha ao conferir os pagamentos interrompidos.", en: "Failed to check the interrupted payments."}
+  - pt: "Falha ao conferir as entregas interrompidas do guarda-volumes."
+    en: "Failed to check the interrupted deliveries of the storage."
+  - pt: "Falha ao devolver entregas que não começaram à tabela {0}."
+    en: "Failed to put deliveries that had not started back in the table {0}."
+  - {pt: "Falha ao revisar os aluguéis do terreno {0}.", en: "Failed to review the rentals of claim {0}."}
   - {pt: "Falha ao revisar o aluguel {0}.", en: "Failed to review rental {0}."}
 
   # Teleportes
   - {pt: "Falha ao teleportar {0}.", en: "Failed to teleport {0}."}
-  - pt: "Não foi possível devolver {0} a {1} por um teleporte que falhou."
-    en: "Could not refund {0} to {1} for a teleport that failed."
+  - {pt: "Falha ao receber quem se teleportou: {0}.", en: "Failed to finish the arrival of {0}."}
   - {pt: "O lugar do /back de {0} não foi gravado.", en: "The /back location of {0} was not saved."}
   - {pt: "Uma ida à home {0} não entrou no histórico.", en: "A trip to home {0} was not added to the history."}
   - {pt: "Um pedido de teleporte não entrou no histórico.", en: "A teleport request was not added to the history."}
@@ -107,6 +123,7 @@ avisos:
   - {pt: "Falha ao gravar a visita de {0}", en: "Failed to save the visit of {0}"}
   - {pt: "Falha ao apagar a visita de {0}.", en: "Failed to delete the visit of {0}."}
   - {pt: "Falha ao cancelar o leilão {0}", en: "Failed to cancel auction {0}"}
+  - {pt: "Falha ao avisar os lances do leilão {0}", en: "Failed to notify the bidders of auction {0}"}
   - {pt: "Falha ao terminar o leilão {0}", en: "Failed to finish auction {0}"}
   - {pt: "Falha ao gravar o imposto de {0}.", en: "Failed to save the tax of {0}."}
   - {pt: "Falha ao ler as visitas dos terrenos.", en: "Failed to read the visits to the claims."}
@@ -118,9 +135,7 @@ avisos:
   - {pt: "Falha ao apagar correio antigo.", en: "Failed to delete old mail."}
   - {pt: "Falha ao ler o correio de {0}", en: "Failed to read the mail of {0}"}
   - {pt: "Falha ao ler os portais.", en: "Failed to read the portals."}
-  - {pt: "Falha ao ler os pagamentos que esperam entrega.", en: "Failed to read the payments waiting for delivery."}
-  - pt: "O pagamento {0} foi entregue, mas continua na tabela pending_payouts."
-    en: "Payment {0} was delivered, but it is still in the pending_payouts table."
+  - {pt: "Falha ao entregar os pagamentos que esperam.", en: "Failed to deliver the waiting payments."}
   - {pt: "Falha ao gravar o saldo de blocos.", en: "Failed to save the claim block balance."}
   - {pt: "Falha ao gravar o tutorial.", en: "Failed to save the tutorial."}
   - {pt: "O backup foi criado, mas a limpeza dos antigos falhou", en: "The backup was created, but cleaning up the old ones failed"}
@@ -136,11 +151,14 @@ avisos:
   - {pt: "sobra do lance máximo no leilão de {0}", en: "rest of the maximum bid in the auction of {0}"}
   - {pt: "lance no leilão que não vendeu", en: "bid in an auction that did not sell"}
   - {pt: "devolução de uma compra que falhou", en: "refund of a purchase that failed"}
+  - {pt: "teleporte que falhou", en: "teleport that failed"}
 
   # Detalhes dos registros, ao passar o mouse em /claim logs
   - {pt: "subterreno {0}", en: "subclaim {0}"}
   - {pt: "blocos={0}", en: "blocks={0}"}
   - {pt: "pulados={0}", en: "skipped={0}"}
+  - {pt: "pilhas={0}", en: "stacks={0}"}
+  - {pt: "dinheiro={0}", en: "money={0}"}
   - {pt: "preço={0}", en: "price={0}"}
   - {pt: "título={0}", en: "title={0}"}
   - {pt: "terrenos={0}", en: "claims={0}"}

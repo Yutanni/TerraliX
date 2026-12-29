@@ -39,8 +39,8 @@ class ConsoleTextTest extends PluginTest {
         assertEquals("TerraliX did not start. idioma must be pt or en; niveis.1.area must be a whole number from 1 to 9, or ilimitado",
                 console.translate("TerraliX não foi iniciado. idioma deve ser pt ou en; "
                         + "niveis.1.area deve ser um número inteiro de 1 a 9 ou ilimitado"));
-        assertEquals("The economy plugin refused $5 for Ana (Conta $1 inexistente).",
-                console.translate("A economia recusou $5 para Ana (Conta $1 inexistente)."));
+        assertEquals("The economy plugin refused $5 for Ana (Conta $1 inexistente). TerraliX will keep trying.",
+                console.translate("A economia recusou $5 para Ana (Conta $1 inexistente). O plugin vai continuar tentando."));
         assertEquals("Um aviso novo", console.translate("Um aviso novo"));
     }
 

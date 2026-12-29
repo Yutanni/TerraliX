@@ -12,6 +12,10 @@ public final class FakeEconomy implements EconomyGateway {
     public boolean available = true;
     /** Se recusa todo depósito. */
     public boolean refusing;
+    /** Se todo depósito acaba em erro, depois de o dinheiro ter entrado. */
+    public boolean crashing;
+    /** Se mostrar um valor acaba em erro. */
+    public boolean speechless;
 
     public void set(UUID player, double amount) {
         balances.put(player, amount);
@@ -41,6 +45,9 @@ public final class FakeEconomy implements EconomyGateway {
         if (!refusing) {
             balances.merge(player, amount, Double::sum);
         }
+        if (crashing) {
+            throw new IllegalStateException("economia quebrada");
+        }
         return !refusing;
     }
 
@@ -51,6 +58,9 @@ public final class FakeEconomy implements EconomyGateway {
 
     @Override
     public String format(double amount) {
+        if (speechless) {
+            throw new IllegalStateException("economia quebrada");
+        }
         return "$" + (long) amount;
     }
 }

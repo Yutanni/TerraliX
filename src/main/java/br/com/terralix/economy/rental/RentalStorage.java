@@ -1,8 +1,12 @@
 package br.com.terralix.economy.rental;
 
+import br.com.terralix.admin.log.AuditLog;
 import br.com.terralix.claims.subdivision.Subdivision;
 import br.com.terralix.core.Context;
+import br.com.terralix.economy.Handover;
 import br.com.terralix.storage.Sql;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -12,15 +16,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
+import java.util.logging.Level;
+import java.util.stream.Collectors;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * O guarda-volumes: o que sobrou nos baús no fim da retirada espera aqui, sem prazo, por quem
@@ -34,32 +42,85 @@ public final class RentalStorage {
     private record Stored(long id, byte[] item) {
     }
 
+    /** O que saiu de uma reserva, já decidido o destino de cada linha. */
+    private static final class Outcome {
+
+        private final List<Long> gone = new ArrayList<>();
+        private final List<Long> waiting = new ArrayList<>();
+        private final List<Long> doubtful = new ArrayList<>();
+        /** O que sobrou das pilhas que couberam só em parte. */
+        private final Map<Long, byte[]> partial = new HashMap<>();
+        private final List<String> given = new ArrayList<>();
+    }
+
     /** Quantas pilhas cada jogador tem guardadas. */
     private final Map<UUID, Integer> counts = new HashMap<>();
+    /** As que esperam a administração, porque uma entrega foi interrompida. */
+    private final Map<UUID, Integer> reviewing = new HashMap<>();
     private final Set<UUID> delivering = new HashSet<>();
     private final Context context;
     private final ContainerAccess containers;
+    private final Handover handover;
 
     RentalStorage(Context context, ContainerAccess containers) {
         this.context = context;
         this.containers = containers;
+        this.handover = new Handover(context, Handover.ITEMS);
+    }
+
+    /** Antes da primeira entrega, quando o servidor liga. */
+    public void recover() {
+        context.logFailure(handover.recover().thenAccept(players -> players.stream()
+                .collect(Collectors.groupingBy(player -> player, Collectors.counting())).forEach((player, stacks) ->
+                        context.logger().severe("O servidor parou enquanto " + context.names().of(player) + " pegava " + stacks
+                                + " pilhas de itens do guarda-volumes. Confira o inventário e, se elas não chegaram, use "
+                                + "/terreno admin entregas " + context.names().of(player) + "."))),
+                "Falha ao conferir as entregas interrompidas do guarda-volumes.");
+    }
+
+    public void stop() {
+        handover.stop();
     }
 
     void activate() {
-        counts.clear();
+        count("WAITING", counts);
+        count("REVIEW", reviewing);
+    }
+
+    private void count(String state, Map<UUID, Integer> into) {
+        into.clear();
         context.database().query(connection -> Sql.list(connection,
-                "SELECT player_uuid, COUNT(*) FROM rental_storage GROUP BY player_uuid",
-                row -> Map.entry(UUID.fromString(row.getString(1)), row.getInt(2)))).join()
-                .forEach(entry -> counts.put(entry.getKey(), entry.getValue()));
+                "SELECT player_uuid, COUNT(*) FROM rental_storage WHERE state = ? GROUP BY player_uuid",
+                row -> Map.entry(UUID.fromString(row.getString(1)), row.getInt(2)), state)).join()
+                .forEach(entry -> into.put(entry.getKey(), entry.getValue()));
     }
 
     void deactivate() {
         counts.clear();
+        reviewing.clear();
         delivering.clear();
     }
 
     public int count(UUID player) {
         return counts.getOrDefault(player, 0);
+    }
+
+    /** Quantas pilhas do jogador a administração precisa conferir antes de ele poder pegar. */
+    public int inReview(UUID player) {
+        return reviewing.getOrDefault(player, 0);
+    }
+
+    /** A administração devolveu ao guarda-volumes o que estava em conferência. */
+    public void released(UUID player, int stacks) {
+        reviewing.remove(player);
+        change(counts, player, stacks);
+    }
+
+    private static void change(Map<UUID, Integer> counts, UUID player, int difference) {
+        counts.compute(player, (key, count) -> {
+            int now = (count == null ? 0 : count) + difference;
+            return now > 0 ? now : null;
+        });
     }
 
     /** Onde está o primeiro baú com itens, se houver. */
@@ -128,7 +189,7 @@ public final class RentalStorage {
             return items.size();
         }).whenComplete((stored, error) -> {
             if (error == null) {
-                counts.merge(player, stored, Integer::sum);
+                change(counts, player, stored);
             } else {
                 taken.forEach(Inventory::setContents);
             }
@@ -145,45 +206,80 @@ public final class RentalStorage {
         if (!delivering.add(id)) {
             return CompletableFuture.completedFuture(count(id));
         }
-        return context.read(connection -> Sql.list(connection,
-                "SELECT id, item FROM rental_storage WHERE player_uuid = ? ORDER BY id LIMIT ?",
-                row -> new Stored(row.getLong(1), row.getBytes(2)), id, BATCH)).thenCompose(stored -> {
-            if (!player.isOnline()) {
-                return CompletableFuture.completedFuture(0);
-            }
-            Map<Long, byte[]> partial = new HashMap<>();
-            List<Long> gone = new ArrayList<>();
-            for (Stored entry : stored) {
-                ItemStack item = ItemStack.deserializeBytes(entry.item());
-                int before = item.getAmount();
-                int left = player.getInventory().addItem(item).values().stream().mapToInt(ItemStack::getAmount).sum();
-                if (left == 0) {
-                    gone.add(entry.id());
-                } else if (left < before) {
-                    partial.put(entry.id(), item.asQuantity(left).serializeAsBytes());
-                }
-            }
-            return remove(gone, partial);
-        }).handle((removed, error) -> {
-            delivering.remove(id);
-            if (error != null) {
-                throw new CompletionException(error);
-            }
-            counts.computeIfPresent(id, (key, count) -> count > removed ? count - removed : null);
-            return count(id);
-        });
+        return handover.reserve(id, BATCH, "id, item", row -> new Stored(row.getLong(1), row.getBytes(2)))
+                .thenCompose(reserved -> {
+                    // Quem saiu e voltou enquanto isso é outro objeto Player.
+                    Outcome outcome = give(context.server().getPlayer(id), reserved);
+                    int gone = outcome.gone.size() + outcome.doubtful.size();
+                    return handover.finish(outcome.gone, outcome.waiting, outcome.doubtful, connection -> save(connection, id, outcome))
+                            .whenComplete((ignored, error) -> {
+                                // Sem o resultado no banco, nada do que foi reservado pode ser entregue de novo.
+                                change(counts, id, error == null ? -gone : -reserved.size());
+                                change(reviewing, id, error == null ? outcome.doubtful.size() : reserved.size());
+                            });
+                }).handle((ignored, error) -> {
+                    delivering.remove(id);
+                    if (error != null) {
+                        throw new CompletionException(error);
+                    }
+                    return count(id);
+                });
     }
 
-    private CompletableFuture<Integer> remove(List<Long> gone, Map<Long, byte[]> partial) {
-        return context.write(connection -> {
-            for (long id : gone) {
-                Sql.update(connection, "DELETE FROM rental_storage WHERE id = ?", id);
+    private Outcome give(@Nullable Player player, List<Stored> reserved) {
+        Outcome outcome = new Outcome();
+        if (player == null) {
+            reserved.forEach(entry -> outcome.waiting.add(entry.id()));
+            return outcome;
+        }
+        // Tudo é lido antes de a primeira pilha ser entregue: uma ilegível não pode interromper as outras.
+        Map<Long, ItemStack> items = new TreeMap<>();
+        for (Stored entry : reserved) {
+            try {
+                items.put(entry.id(), ItemStack.deserializeBytes(entry.item()));
+            } catch (RuntimeException e) {
+                outcome.doubtful.add(entry.id());
+                context.logger().log(Level.SEVERE, "A pilha " + entry.id() + " do guarda-volumes de " + player.getName()
+                        + " não pôde ser lida. Ela continua guardada.", e);
             }
-            for (Map.Entry<Long, byte[]> entry : partial.entrySet()) {
-                Sql.update(connection, "UPDATE rental_storage SET item = ? WHERE id = ?", entry.getValue(), entry.getKey());
+        }
+        items.forEach((entry, item) -> {
+            handover.start(entry);
+            String name = item.getType().getKey().getKey();
+            int before = item.getAmount();
+            int left;
+            try {
+                left = player.getInventory().addItem(item).values().stream().mapToInt(ItemStack::getAmount).sum();
+            } catch (RuntimeException e) {
+                outcome.doubtful.add(entry);
+                context.logger().log(Level.SEVERE, "Falha ao entregar uma pilha do guarda-volumes, que continua lá: "
+                        + entry + ", " + player.getName() + ".", e);
+                return;
             }
-            return gone.size();
+            if (left == 0) {
+                outcome.gone.add(entry);
+            } else {
+                outcome.waiting.add(entry);
+                if (left < before) {
+                    outcome.partial.put(entry, item.asQuantity(left).serializeAsBytes());
+                }
+            }
+            if (left < before) {
+                outcome.given.add(name + " x" + (before - left));
+            }
         });
+        return outcome;
+    }
+
+    /** O histórico serve para a administração repor o que se perder se o servidor cair antes de salvar o inventário. */
+    private static void save(Connection connection, UUID player, Outcome outcome) throws SQLException {
+        for (Map.Entry<Long, byte[]> entry : outcome.partial.entrySet()) {
+            Sql.update(connection, "UPDATE rental_storage SET item = ? WHERE id = ?", entry.getValue(), entry.getKey());
+        }
+        if (!outcome.given.isEmpty()) {
+            AuditLog.insert(connection, new AuditLog.Entry(null, player, "STORAGE_COLLECTED", null,
+                    String.join(", ", outcome.given)));
+        }
     }
 
     private static List<int[]> chunks(Subdivision.Box box) {

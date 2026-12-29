@@ -8,7 +8,8 @@ projeto. Quando algo aqui mudar, atualize este arquivo e a versão em inglês, [
 As sete fases e os extras da especificação estão prontos. Depois vieram a imobiliária (1.2.0) e, na
 1.4.0, as regras por terreno, o saldo de blocos, o voo, o tutorial e o mapa no navegador. A 1.5.0 trouxe o chat e o
 cofre de cada terreno, a importação do GriefPrevention e o suporte a quem joga pelo celular ou console, e a 1.6.0, o
-plugin inteiro em inglês. A lista de comandos, permissões e placeholders está em [COMANDOS.md](COMANDOS.md) e,
+plugin inteiro em inglês. A 1.6.1 só reforça o que já existia: nada guardado é entregue duas vezes, nem quando o
+servidor cai no meio. A lista de comandos, permissões e placeholders está em [COMANDOS.md](COMANDOS.md) e,
 em inglês, em [COMMANDS.md](COMMANDS.md).
 
 O visual foi conferido em um cliente de verdade na 1.1.1 e na 1.5.0. Os testes em servidor usam jogadores
@@ -209,6 +210,11 @@ blocos que cada jogador ganhou jogando, comprou ou recebeu. Quem já tinha terre
 A `V008__cofre_e_importacao.sql` cria `claim_vaults`, com o dinheiro de cada terreno, `claim_vault_entries`, com cada
 depósito e retirada, e `imports`, com o que já veio de outro plugin, para não vir de novo.
 
+A `V009__entregas_reservadas.sql` põe a coluna `state` em `pending_payouts` e `rental_storage`. Quem cuida dela é o
+`Handover`: cada linha é reservada (`DELIVERING`) antes de o dinheiro ou o item sair, e só some depois da entrega. Se o
+servidor cair nesse intervalo, não há como saber se a entrega aconteceu. A linha passa para `REVIEW`, o console avisa, e
+só volta a esperar (`WAITING`) quando alguém da administração confere e usa `/terreno admin entregas <jogador>`.
+
 - **Atualização:** ao iniciar, o plugin aplica as migrações que faltam, cada uma em uma transação, e
   antes faz um backup se já houver dados.
 - **Volta de versão:** um plugin antigo se recusa a abrir um banco mais novo, para não estragá-lo.
@@ -300,6 +306,7 @@ claims/subdivision/
 commands/
     AccessCommands, AdminCommands, BackCommand, BalanceCommands,
     ChatCommands, ClaimCommands, ClaimList, CommandGroup, CommandSupport,
+    DeliveryCommands,
     Confirmations, ContractBook, EstateCommands, EstateDeals, EstateDesk,
     EstateText, Filters, FlagCommands, Help, HomeCommands, ImportCommands,
     InactivityCommands, LandCommands, LogCommands, LogQuery, MemberCommands,
@@ -318,7 +325,7 @@ config/
 core/
     Context, Module, ModuleManager, ModuleState, SimpleModule
 economy/
-    EconomyGateway, Payments, Payouts, ServerEconomy, ShopItem, VaultEconomy
+    EconomyGateway, Handover, Payments, Payouts, ServerEconomy, ShopItem, VaultEconomy
 economy/rental/
     ContainerAccess, PaperContainerAccess, Rental, RentalLedger,
     RentalModule, RentalPayment, RentalRepository, RentalReview,
@@ -392,7 +399,7 @@ Arquivos em `src/main/resources/`:
 plugin.yml       permissões e plugins opcionais
 config.yml, messages.yml, menus.yml   os originais que o plugin copia para o servidor
 en/              os mesmos arquivos em inglês, os nomes dos comandos e os avisos do console
-db/sqlite/       migrações do banco, V001 a V008
+db/sqlite/       migrações do banco, V001 a V009
 versoes/         os originais de versões anteriores, para a atualização dos arquivos
 ```
 

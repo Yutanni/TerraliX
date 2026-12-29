@@ -5,7 +5,7 @@
 # Se você apagar uma mensagem, o plugin usa o texto original.
 
 # Não altere: o plugin usa este número para reconhecer o formato do arquivo.
-versao-mensagens: 10
+versao-mensagens: 11
 
 prefixo: "<dark_purple><bold>TerraliX</bold></dark_purple> <dark_gray>»</dark_gray> "
 
@@ -204,6 +204,7 @@ ajuda:
     admin-inativo: "libera ou mantém um terreno parado"
     admin-rollback: "mostra o que seria desfeito, com os filtros de /terreno logs"
     admin-rollback-confirmar: "desfaz, desiste ou refaz o último rollback"
+    admin-entregas: "confere uma entrega que foi interrompida quando o servidor caiu"
     admin-importar: "traz os terrenos do GriefPrevention, depois de mostrar o que vai mudar"
     admin-saldo: "mostra o saldo de blocos de um jogador, ou dá e tira blocos"
     admin-reputacao: "dá ou tira reputação"
@@ -852,6 +853,8 @@ aluguel:
     vazio: "<gray>Seu guarda-volumes está vazio."
     tudo: "<#00fb9a>Você pegou tudo o que estava no guarda-volumes."
     parte: "<yellow>Seu inventário encheu. Ainda há <white><quantidade></white> pilhas de itens guardadas, sem prazo para buscar."
+    # Quando o servidor parou no meio de uma entrega. <quantidade>
+    em-conferencia: "<yellow><white><quantidade></white> pilhas de itens esperam a conferência da administração, porque o servidor parou enquanto você as pegava."
   # <maximo>
   problema:
     sem-oferta: "<red>Este subterreno não está para alugar."
@@ -1279,6 +1282,8 @@ logs:
     WORLD_REASSIGNED: "passou os terrenos para outro mundo"
     BYPASS_ON: "ligou o bypass"
     BYPASS_OFF: "desligou o bypass"
+    STORAGE_COLLECTED: "pegou itens do guarda-volumes"
+    DELIVERY_RELEASED: "mandou entregar de novo o que foi interrompido"
     ROLLBACK: "desfez mudanças de blocos"
     ROLLBACK_UNDONE: "refez o que um rollback desfez"
     INACTIVITY_FIRST_WARNING: "primeiro aviso de inatividade"
@@ -1863,6 +1868,11 @@ admin:
     tire-o-outro: "<yellow>Agora desligue o servidor e tire o GriefPrevention da pasta plugins, ou os dois vão proteger os mesmos lugares."
   # <jogador> <pontos> <titulo>
   reputacao: "<#00fb9a><white><jogador></white> agora tem <white><pontos></white> ponto(s): <titulo>"
+  # Uma entrega interrompida quando o servidor caiu. <jogador> <quantidade> <valor>
+  entregas:
+    vazio: "<gray><white><jogador></white> não tem nenhuma entrega para conferir."
+    conferir: "<yellow>O servidor parou enquanto entregava a <white><jogador></white>: <white><quantidade></white> pilha(s) de itens e <white><valor></white>. Entregue de novo só se isso não chegou. <click:run_command:'/terreno admin entregas confirmar'><#00fb9a><u>[Entregar de novo]</u></#00fb9a></click>"
+    liberou: "<#00fb9a><white><quantidade></white> pilha(s) de <white><jogador></white> voltaram para o guarda-volumes, e <white><valor></white> volta(m) para a fila de pagamentos."
   mundos:
     titulo: "<#00fb9a>▼ Mundos com terrenos:"
     # <mundo> <quantidade> <identificador>

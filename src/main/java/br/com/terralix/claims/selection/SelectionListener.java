@@ -43,6 +43,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.jspecify.annotations.Nullable;
 
 /** Cria terrenos e subterrenos com dois cliques direitos da ferramenta: um em cada canto. */
 public final class SelectionListener implements Listener {
@@ -173,10 +174,10 @@ public final class SelectionListener implements Listener {
         // O nome pode ter sido usado em outro terreno depois de escolhido.
         String name = chosen == null || claims.isNameTaken(id, chosen, null) ? claims.suggestName(id) : chosen;
         selections.clear(id);
-        payments.pay(id, price, () -> claims.create(id, area, name)).whenComplete((claim, error) -> {
+        payments.pay(id, price, () -> claims.create(id, area, name)).handle((claim, error) -> {
             if (error != null) {
                 failed(player, error);
-                return;
+                return null;
             }
             activities.record(Activity.CLAIM_CREATED, id);
             if (player.isOnline()) {
@@ -185,7 +186,8 @@ public final class SelectionListener implements Listener {
                         unparsed("blocos", String.valueOf(claim.area().blocks())));
                 highlights.show(player, outlines(player, List.of(claim)));
             }
-        });
+            return null;
+        }).exceptionally(error -> unanswered(player, error));
     }
 
     /** O primeiro canto continua marcado: basta clicar em outro lugar. */
@@ -236,10 +238,10 @@ public final class SelectionListener implements Listener {
             return;
         }
         selections.clear(id);
-        subdivisions.create(claim, draft.name(), box, id).whenComplete((created, error) -> {
+        subdivisions.create(claim, draft.name(), box, id).handle((created, error) -> {
             if (error != null) {
                 failed(player, error);
-                return;
+                return null;
             }
             activities.record(Activity.SUBDIVISION_CREATED, id);
             if (player.isOnline()) {
@@ -247,7 +249,14 @@ public final class SelectionListener implements Listener {
                         unparsed("blocos", String.valueOf(box.area(claim.area().world()).blocks())));
                 claims.byId(claim.id()).ifPresent(c -> highlights.show(player, outlines(player, List.of(c))));
             }
-        });
+            return null;
+        }).exceptionally(error -> unanswered(player, error));
+    }
+
+    /** O terreno foi gravado, mas algo falhou ao mostrar isso. */
+    private <T> @Nullable T unanswered(Player player, Throwable error) {
+        logger.log(Level.SEVERE, "Falha ao responder a " + player.getName() + ".", error);
+        return null;
     }
 
     private void failed(Player player, Throwable error) {

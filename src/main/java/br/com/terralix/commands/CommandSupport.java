@@ -177,7 +177,8 @@ public final class CommandSupport {
 
     /** Avisa o jogador se a gravação falhar; se não, segue com {@code success}. */
     <T> void whenDone(Player player, CompletableFuture<T> work, Consumer<T> success) {
-        work.whenComplete((result, error) -> {
+        // Um erro ao responder também precisa chegar ao console.
+        context.logFailure(work.handle((result, error) -> {
             Throwable cause = error instanceof CompletionException && error.getCause() != null ? error.getCause() : error;
             if (cause == null) {
                 success.accept(result);
@@ -189,7 +190,8 @@ public final class CommandSupport {
                 context.logger().log(Level.SEVERE, "Falha ao gravar uma alteração de " + player.getName() + ".", error);
                 send(player, "erro-ao-gravar");
             }
-        });
+            return null;
+        }), "Falha ao responder a " + player.getName() + ".");
     }
 
     /** Os links para a página anterior e a próxima, se houver mais de uma. */
