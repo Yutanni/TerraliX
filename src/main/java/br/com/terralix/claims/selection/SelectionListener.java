@@ -24,6 +24,7 @@ import br.com.terralix.permissions.ClaimRole;
 import br.com.terralix.platform.Platform;
 import br.com.terralix.social.activity.Activities;
 import br.com.terralix.social.activity.Activity;
+import br.com.terralix.utils.Hands;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -43,7 +44,6 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.EquipmentSlot;
 import org.jspecify.annotations.Nullable;
 
 /** Cria terrenos e subterrenos com dois cliques direitos da ferramenta: um em cada canto. */
@@ -92,8 +92,8 @@ public final class SelectionListener implements Listener {
     void onClick(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         Block block = event.getClickedBlock();
-        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND || block == null
-                || !tool.matches(player.getInventory().getItemInMainHand())
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || !Hands.isMain(event) || block == null
+                || !tool.matches(Hands.main(player))
                 || !player.hasPermission(Permissions.CLAIM_CREATE) && selections.subdivision(player.getUniqueId()) == null) {
             return;
         }

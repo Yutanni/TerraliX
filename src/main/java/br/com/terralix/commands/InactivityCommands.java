@@ -1,11 +1,9 @@
 package br.com.terralix.commands;
 
+import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
-import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -51,8 +49,8 @@ public final class InactivityCommands implements CommandGroup {
 
     private LiteralArgumentBuilder<CommandSender> decision(String name, BiConsumer<Player, Inactivity> handler) {
         return action(name, Permissions.ADMIN_INACTIVE, support.usage("/terreno admin inativo " + name + " <id>"))
-                .then(argument("id", longArg(1)).executes(support.run(InactivityService.MODULE, (p, c) -> {
-                    long id = getLong(c, "id");
+                .then(argument("id", integer(1)).executes(support.run(InactivityService.MODULE, (p, c) -> {
+                    long id = getInteger(c, "id");
                     support.whenDone(p, inactivity.list(), all -> all.stream().filter(idle -> idle.claim().id() == id)
                             .findFirst().ifPresentOrElse(idle -> handler.accept(p, idle),
                                     () -> support.send(p, "inatividade.nao-parado", unparsed("id", String.valueOf(id)))));

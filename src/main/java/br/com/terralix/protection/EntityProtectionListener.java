@@ -11,18 +11,15 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 import org.bukkit.event.entity.EntityCombustByEntityEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityPlaceEvent;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.hanging.HangingBreakEvent;
 import org.bukkit.event.hanging.HangingPlaceEvent;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
-import org.bukkit.event.player.PlayerBucketEntityEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
@@ -62,11 +59,6 @@ final class EntityProtectionListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onBucketEntity(PlayerBucketEntityEvent event) {
-        cancelIfDenied(event, event.getPlayer(), event.getEntity());
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onLeash(PlayerLeashEntityEvent event) {
         cancelIfDenied(event, event.getPlayer(), event.getEntity());
     }
@@ -81,14 +73,6 @@ final class EntityProtectionListener implements Listener {
     void onFish(PlayerFishEvent event) {
         if (event.getState() == PlayerFishEvent.State.CAUGHT_ENTITY && event.getCaught() != null) {
             cancelIfDenied(event, event.getPlayer(), event.getCaught());
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onPlace(EntityPlaceEvent event) {
-        Player player = event.getPlayer();
-        if (player != null && guard.denies(player, event.getEntity().getLocation(), ClaimAction.BUILD)) {
-            event.setCancelled(true);
         }
     }
 
@@ -151,14 +135,6 @@ final class EntityProtectionListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onLingering(AreaEffectCloudApplyEvent event) {
-        Player player = Actors.responsible(event.getEntity());
-        if (player != null) {
-            event.getAffectedEntities().removeIf(target -> deniesQuietly(player, target));
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onVehicleDamage(VehicleDamageEvent event) {
         onVehicleAttack(event, event.getAttacker(), event.getVehicle());
     }
@@ -188,14 +164,14 @@ final class EntityProtectionListener implements Listener {
         }
     }
 
-    private void cancelIfDenied(Cancellable event, Player player, Entity target) {
+    void cancelIfDenied(Cancellable event, Player player, Entity target) {
         if (Actors.isProtected(target) && !Actors.isOwnPet(player, target)
                 && guard.denies(player, target.getLocation(), ActionClassifier.touching(target))) {
             event.setCancelled(true);
         }
     }
 
-    private boolean deniesQuietly(Player player, Entity target) {
+    boolean deniesQuietly(Player player, Entity target) {
         return Actors.isProtected(target) && !Actors.isOwnPet(player, target)
                 && guard.deniesQuietly(player, target.getLocation(), ActionClassifier.touching(target));
     }

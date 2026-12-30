@@ -2,13 +2,13 @@ package br.com.terralix.platform;
 
 import br.com.terralix.utils.SavedPlace;
 import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Explosive;
 import org.bukkit.entity.FallingBlock;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntitySpawnEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.plugin.Plugin;
@@ -20,10 +20,10 @@ import org.jspecify.annotations.Nullable;
  */
 final class Origins implements Listener {
 
-    private final NamespacedKey key;
+    private final SavedPlace place;
 
     Origins(Plugin plugin) {
-        key = new NamespacedKey(plugin, "origem");
+        place = new SavedPlace(plugin, "origem");
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -37,13 +37,21 @@ final class Origins implements Listener {
         remember(event.getEntity());
     }
 
+    /** Nas versões antigas, um bloco que começa a cair só avisa por aqui, ao sair do lugar. */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    void onFall(EntityChangeBlockEvent event) {
+        if (event.getEntity() instanceof FallingBlock && place.read(event.getEntity()) == null) {
+            remember(event.getEntity());
+        }
+    }
+
     private void remember(Entity entity) {
         if (entity instanceof Explosive || entity instanceof FallingBlock) {
-            SavedPlace.save(entity, key);
+            place.save(entity);
         }
     }
 
     @Nullable Location of(Entity entity) {
-        return SavedPlace.read(entity, key);
+        return place.read(entity);
     }
 }

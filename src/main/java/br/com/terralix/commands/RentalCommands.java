@@ -1,16 +1,14 @@
 package br.com.terralix.commands;
 
 import static br.com.terralix.commands.CommandSupport.choice;
+import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg;
 import static com.mojang.brigadier.arguments.DoubleArgumentType.getDouble;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -174,8 +172,8 @@ public final class RentalCommands implements CommandGroup {
     }
 
     private LiteralArgumentBuilder<CommandSender> proposal(String name, BiConsumer<Player, Rental> handler) {
-        return node(name, player -> proposalFor(player, null, handler)).then(argument("numero", longArg(1))
-                .executes(run((p, c) -> proposalFor(p, getLong(c, "numero"), handler))));
+        return node(name, player -> proposalFor(player, null, handler)).then(argument("numero", integer(1))
+                .executes(run((p, c) -> proposalFor(p, (long) getInteger(c, "numero"), handler))));
     }
 
     private static List<String> actionNames() {

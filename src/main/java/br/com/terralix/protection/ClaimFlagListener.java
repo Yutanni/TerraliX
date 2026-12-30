@@ -3,14 +3,13 @@ package br.com.terralix.protection;
 import br.com.terralix.claims.ClaimFlag;
 import br.com.terralix.permissions.ClaimAction;
 import br.com.terralix.utils.Actors;
-import java.util.EnumSet;
+import br.com.terralix.utils.Api;
+import br.com.terralix.utils.Materials;
 import java.util.Set;
 import org.bukkit.Material;
-import org.bukkit.Tag;
 import org.bukkit.block.Block;
-import org.bukkit.entity.AbstractVillager;
-import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.NPC;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
@@ -21,9 +20,7 @@ import org.bukkit.event.block.BlockFormEvent;
 import org.bukkit.event.block.BlockGrowEvent;
 import org.bukkit.event.block.BlockSpreadEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
-import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
-import org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason;
 import org.bukkit.event.entity.EntityCombustByEntityEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -31,6 +28,7 @@ import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.world.StructureGrowEvent;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionEffectTypeCategory;
 import org.jspecify.annotations.Nullable;
 
@@ -38,11 +36,14 @@ import org.jspecify.annotations.Nullable;
 final class ClaimFlagListener implements Listener {
 
     /** Só o que aparece sem ninguém pedir: ovos, geradores e criações continuam funcionando. */
-    private static final Set<SpawnReason> UNPROVOKED = EnumSet.of(SpawnReason.NATURAL,
-            SpawnReason.JOCKEY, SpawnReason.MOUNT, SpawnReason.REINFORCEMENTS, SpawnReason.PATROL, SpawnReason.RAID,
-            SpawnReason.VILLAGE_INVASION, SpawnReason.NETHER_PORTAL, SpawnReason.TRAP, SpawnReason.LIGHTNING);
-    private static final Set<Material> FROZEN = EnumSet.of(Material.ICE, Material.FROSTED_ICE, Material.SNOW,
-            Material.SNOW_BLOCK);
+    private static final Set<String> UNPROVOKED = Set.of("NATURAL", "JOCKEY", "MOUNT", "REINFORCEMENTS", "PATROL", "RAID",
+            "VILLAGE_INVASION", "NETHER_PORTAL", "TRAP", "LIGHTNING");
+    private static final Set<Material> FROZEN = Materials.matching("ICE|FROSTED_ICE|SNOW|SNOW_BLOCK");
+    private static final Set<Material> FIRE = Materials.matching("FIRE|SOUL_FIRE");
+    private static final boolean POTION_CATEGORIES = Api.has(PotionEffectType.class, "getCategory");
+    /** Para as versões que não dizem quais poções fazem mal. */
+    private static final Set<String> HARMFUL = Set.of("SLOW", "SLOW_DIGGING", "HARM", "CONFUSION", "BLINDNESS", "HUNGER",
+            "WEAKNESS", "POISON", "WITHER", "LEVITATION", "UNLUCK", "DARKNESS");
 
     /** Pérola, e a fruta do coro, que tem um nome no Spigot e outro no Paper. */
     private static final Set<String> THROWN = Set.of("ENDER_PEARL", "CONSUMABLE_EFFECT", "CHORUS_FRUIT");
@@ -73,15 +74,14 @@ final class ClaimFlagListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onLingering(AreaEffectCloudApplyEvent event) {
-        event.getAffectedEntities().removeIf(target -> isPeaceful(event.getEntity(), target));
-    }
-
     /** Uma poção de cura jogada em um amigo não é uma briga. */
     private static boolean isHarmful(PotionSplashEvent event) {
-        return event.getPotion().getEffects().stream().anyMatch(effect ->
-                effect.getType().getCategory() == PotionEffectTypeCategory.HARMFUL);
+        return event.getPotion().getEffects().stream().anyMatch(effect -> isHarmful(effect.getType()));
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean isHarmful(PotionEffectType type) {
+        return POTION_CATEGORIES ? type.getCategory() == PotionEffectTypeCategory.HARMFUL : HARMFUL.contains(type.getName());
     }
 
     private void cancelIfPeaceful(Cancellable event, Entity attacker, Entity target) {
@@ -90,7 +90,7 @@ final class ClaimFlagListener implements Listener {
         }
     }
 
-    private boolean isPeaceful(@Nullable Entity attacker, Entity target) {
+    boolean isPeaceful(@Nullable Entity attacker, Entity target) {
         if (!(target instanceof Player victim)) {
             return false;
         }
@@ -103,10 +103,10 @@ final class ClaimFlagListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onSpawn(CreatureSpawnEvent event) {
-        if (!UNPROVOKED.contains(event.getSpawnReason()) || event.getEntity() instanceof AbstractVillager) {
+        if (!UNPROVOKED.contains(event.getSpawnReason().name()) || event.getEntity() instanceof NPC) {
             return;
         }
-        ClaimFlag flag = event.getEntity() instanceof Enemy ? ClaimFlag.MONSTERS : ClaimFlag.ANIMALS;
+        ClaimFlag flag = Actors.isEnemy(event.getEntity()) ? ClaimFlag.MONSTERS : ClaimFlag.ANIMALS;
         if (!guard.allows(event.getLocation(), flag)) {
             event.setCancelled(true);
         }
@@ -124,7 +124,7 @@ final class ClaimFlagListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onSpread(BlockSpreadEvent event) {
-        if (!Tag.FIRE.isTagged(event.getNewState().getType())) {
+        if (!FIRE.contains(event.getNewState().getType())) {
             cancelIfOff(event, event.getBlock(), ClaimFlag.GROWTH);
         }
     }
@@ -152,7 +152,7 @@ final class ClaimFlagListener implements Listener {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onFreeze(BlockFormEvent event) {
         // As botas que congelam a água são uma escolha de quem anda.
-        if (FROZEN.contains(event.getNewState().getType()) && event.getNewState().getType() != Material.FROSTED_ICE) {
+        if (FROZEN.contains(event.getNewState().getType()) && !event.getNewState().getType().name().equals("FROSTED_ICE")) {
             cancelIfOff(event, event.getBlock(), ClaimFlag.ICE);
         }
     }
@@ -167,7 +167,7 @@ final class ClaimFlagListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onHunger(FoodLevelChangeEvent event) {
-        if (event.getFoodLevel() < event.getEntity().getFoodLevel()
+        if (event.getEntity() instanceof Player player && event.getFoodLevel() < player.getFoodLevel()
                 && !guard.allows(event.getEntity().getLocation(), ClaimFlag.HUNGER)) {
             event.setCancelled(true);
         }

@@ -2,6 +2,7 @@ package br.com.terralix.platform.paper;
 
 import br.com.terralix.platform.SpigotPlatform;
 import br.com.terralix.platform.paper.text.PaperText;
+import br.com.terralix.utils.Box;
 import io.papermc.paper.event.entity.ItemTransportingEntityValidateTargetEvent;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import io.papermc.paper.event.player.PlayerOpenSignEvent;
@@ -22,7 +23,8 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
-import org.bukkit.block.sign.SignSide;
+import org.bukkit.block.Sign;
+import org.bukkit.block.sign.Side;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.CopperGolem;
 import org.bukkit.entity.Entity;
@@ -108,8 +110,8 @@ public final class PaperPlatform extends SpigotPlatform {
     }
 
     @Override
-    public boolean write(SignSide side, List<Component> lines) {
-        return PaperText.write(side, json(lines));
+    public boolean write(Sign sign, List<Component> lines) {
+        return PaperText.write(sign.getSide(Side.FRONT), json(lines));
     }
 
     @Override
@@ -139,8 +141,8 @@ public final class PaperPlatform extends SpigotPlatform {
     }
 
     @Override
-    public boolean collides(World world, BoundingBox box) {
-        return world.hasCollisionsIn(box);
+    public boolean collides(World world, Box box) {
+        return world.hasCollisionsIn(new BoundingBox(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()));
     }
 
     @Override

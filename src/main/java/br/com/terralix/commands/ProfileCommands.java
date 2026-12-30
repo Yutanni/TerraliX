@@ -1,12 +1,12 @@
 package br.com.terralix.commands;
 
-import static br.com.terralix.commands.Subcommands.action;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Nodes.literal;
+import static br.com.terralix.commands.Subcommands.action;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.StringArgumentType.getString;
+import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -74,8 +74,8 @@ public final class ProfileCommands implements CommandGroup {
         return List.of(mailAction("correio", this::readMail)
                 .then(mailAction("ler", this::readMail))
                 .then(mailAction("limpar", this::askToClear).then(mailAction("confirmar", this::clearMail)))
-                .then(literal("apagar").then(argument("mensagem", longArg(1)).executes(support.run(MailService.MODULE,
-                        (p, c) -> support.whenDone(p, mail.delete(p.getUniqueId(), getLong(c, "mensagem")),
+                .then(literal("apagar").then(argument("mensagem", integer(1)).executes(support.run(MailService.MODULE,
+                        (p, c) -> support.whenDone(p, mail.delete(p.getUniqueId(), getInteger(c, "mensagem")),
                                 ignored -> support.send(p, "correio.apagada"))))))
                 .then(action("enviar", Permissions.MAIL, support.usage("/correio enviar <jogador> <texto>"))
                         .then(support.playerName().then(argument("texto", greedyString()).executes(support.run(

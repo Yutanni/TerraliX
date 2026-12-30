@@ -5,6 +5,7 @@ import br.com.terralix.claims.Extras;
 import br.com.terralix.claims.Perk;
 import br.com.terralix.permissions.ClaimAction;
 import br.com.terralix.permissions.ClaimRole;
+import br.com.terralix.utils.Materials;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -18,6 +19,7 @@ import org.bukkit.Material;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * Conteúdo do config.yml, já validado. É imutável: um reload cria outro objeto, então quem
@@ -163,8 +165,9 @@ public record Settings(Language language, Set<String> enabledModules, String dat
         int keep = read.integer("backup.manter", 1, 500);
 
         String toolName = yaml.getString("terrenos.ferramenta");
-        Material tool = toolName == null ? null : Material.matchMaterial(toolName);
-        if (tool == null || !tool.isItem() || tool.isAir()) {
+        ItemStack toolItem = Materials.item(toolName);
+        Material tool = toolItem == null ? null : toolItem.getType();
+        if (tool == null || Materials.isAir(tool)) {
             problems.add("terrenos.ferramenta deve ser um item do jogo, como GOLDEN_SHOVEL");
         }
         Claims claims = new Claims(tool, Set.copyOf(yaml.getStringList("terrenos.mundos-permitidos")),

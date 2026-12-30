@@ -67,6 +67,8 @@ class BedrockTest extends PluginTest {
         createClaim(touch, 0, 0, 9, 9, "Barco");
         touch.shown.clear();
         say(touch, "terreno mapa");
+        // Os blocos saem no tick seguinte, senão o servidor os desfaz ao responder ao clique.
+        server.getScheduler().performOneTick();
         assertTrue(touch.shown.contains(Material.GLOWSTONE), touch.shown.toString());
         assertEquals(0, world.getEntitiesByClass(BlockDisplay.class).size());
         touch.shown.clear();

@@ -2,10 +2,11 @@ plugins {
     java
     id("xyz.jpenilla.run-paper") version "3.2.0"
     id("com.gradleup.shadow") version "9.6.1"
+    id("xyz.wagyourtail.jvmdowngrader") version "2.0.1"
 }
 
 group = "br.com.terralix"
-version = "1.7.0"
+version = "1.8.0"
 
 // Versões fixas: o mesmo código gera sempre o mesmo resultado.
 // Para atualizar, veja os builds em https://papermc.io/downloads/paper
@@ -14,6 +15,8 @@ val spigotApi = "26.3-R0.1-20261208.093510-12"
 // A mesma versão que o Paper 26.3 já traz.
 val adventure = "5.2.0"
 val minecraft = "26.3"
+// A mais antiga que o servidor aceita aqui. A 1.8 à 1.12 não leem esta linha do plugin.yml.
+val oldestApi = "1.13"
 
 repositories {
     mavenCentral {
@@ -54,9 +57,10 @@ dependencies {
     }
     bundled("net.kyori:adventure-text-serializer-legacy:$adventure")
     bundled("net.kyori:adventure-text-serializer-plain:$adventure")
-    // Os dois servidores já trazem, mas fora da API do Spigot.
-    compileOnly("com.mojang:brigadier:1.3.11")
-    compileOnly("it.unimi.dsi:fastutil:8.5.18")
+    // Os servidores trazem desde a 1.13, e a deles é usada antes desta. Por isso o pacote não muda de nome.
+    // A cópia da 1.13 é antiga e não tem o LongArgumentType, então os números dos comandos são inteiros comuns.
+    // shortcut: até a 1.12 outro plugin que use o Brigadier pode achar esta cópia, trocar se algum reclamar
+    bundled("com.mojang:brigadier:1.3.11")
     compileOnly("org.jspecify:jspecify:1.0.0")
     // Opcionais: o plugin funciona sem eles e só usa o que estiver instalado.
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1") { isTransitive = false }
@@ -95,7 +99,7 @@ tasks {
     }
 
     processResources {
-        val properties = mapOf("version" to project.version, "apiVersion" to minecraft)
+        val properties = mapOf("version" to project.version, "apiVersion" to oldestApi)
         inputs.properties(properties)
         filteringCharset = "UTF-8"
         filesMatching("plugin.yml") { expand(properties) }
@@ -117,13 +121,30 @@ tasks {
     }
 
     val pluginJar = register<Jar>("pluginJar") {
-        description = "Junta tudo no jar que vai para a pasta plugins."
-        group = "build"
+        destinationDirectory = parts
+        archiveClassifier = "java25"
         from(zipTree(shadowJar.flatMap { it.archiveFile }))
         from(paperText.output)
     }
 
-    assemble { dependsOn(pluginJar) }
+    // Os servidores antigos usam o Java 8. O código continua em Java 25, e o jar pronto é convertido.
+    downgradeJar {
+        inputFile = pluginJar.flatMap { it.archiveFile }
+        destinationDirectory = parts
+        downgradeTo = JavaVersion.VERSION_1_8
+        classpath = files(sourceSets.main.get().compileClasspath, paper.compileClasspath)
+    }
+
+    shadeDowngradedApi {
+        description = "Faz o jar que vai para a pasta plugins."
+        group = "build"
+        inputFile = downgradeJar.flatMap { it.archiveFile }
+        downgradeTo = JavaVersion.VERSION_1_8
+        shadePath = "br/com/terralix/libs/java"
+        archiveClassifier = ""
+    }
+
+    assemble { dependsOn(shadeDowngradedApi) }
 
     // Os testes carregam o TestPlugin com o mesmo plugin.yml do plugin.
     processTestResources {
@@ -173,6 +194,6 @@ tasks {
 
     runServer {
         minecraftVersion(minecraft)
-        pluginJars(pluginJar.flatMap { it.archiveFile })
+        pluginJars(shadeDowngradedApi.flatMap { it.archiveFile })
     }
 }

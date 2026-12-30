@@ -1,5 +1,6 @@
 package br.com.terralix.config;
 
+import br.com.terralix.utils.Materials;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,6 +13,7 @@ import java.util.stream.IntStream;
 import org.bukkit.Material;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * O arquivo {@code menus.yml}.
@@ -42,7 +44,7 @@ public record MenuSettings(Duration refresh, Map<String, Layout> menus, Map<Stri
      *
      * @param slot de 0 em diante, ou -1 se o item não tem um lugar próprio
      */
-    public record Item(int slot, Material icon, String name, List<String> lore, boolean glowing) {
+    public record Item(int slot, ItemStack icon, String name, List<String> lore, boolean glowing) {
     }
 
     private static final Pattern RANGE = Pattern.compile("(\\d+)(?:-(\\d+))?");
@@ -105,10 +107,10 @@ public record MenuSettings(Duration refresh, Map<String, Layout> menus, Map<Stri
             String item = path + "." + key;
             // Zero esconde o item. Os que fazem parte de uma lista não têm posição.
             int slot = original.contains(item + ".posicao") ? read.integer(item + ".posicao", 0, size) - 1 : -1;
-            Material icon = Material.matchMaterial(yaml.getString(item + ".icone", ""));
-            if (icon == null || !icon.isItem()) {
+            ItemStack icon = Materials.item(yaml.getString(item + ".icone"));
+            if (icon == null) {
                 read.problems().add(item + ".icone não é um item do jogo");
-                icon = Material.STONE;
+                icon = new ItemStack(Material.STONE);
             }
             items.put(key, new Item(slot, icon, yaml.getString(item + ".nome", ""), yaml.getStringList(item + ".descricao"),
                     yaml.getBoolean(item + ".brilho")));

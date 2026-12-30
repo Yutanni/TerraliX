@@ -2,14 +2,13 @@ package br.com.terralix.storage;
 
 import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
 
-/** Banco em arquivo local. O driver já vem com o servidor. */
+/** Banco em arquivo local. */
 public final class SqliteDialect implements SqlDialect {
 
     private static final List<Migration> MIGRATIONS = List.of(
@@ -31,7 +30,7 @@ public final class SqliteDialect implements SqlDialect {
 
     @Override
     public Connection connect() throws SQLException {
-        Connection connection = DriverManager.getConnection("jdbc:sqlite:" + file.toAbsolutePath());
+        Connection connection = SqliteDriver.connect("jdbc:sqlite:" + file.toAbsolutePath(), file.resolveSibling("bibliotecas"));
         try (Statement statement = connection.createStatement()) {
             statement.execute("PRAGMA busy_timeout = 5000");
             statement.execute("PRAGMA foreign_keys = ON");

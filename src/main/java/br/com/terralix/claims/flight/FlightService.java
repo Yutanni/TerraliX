@@ -12,6 +12,7 @@ import br.com.terralix.core.Module;
 import br.com.terralix.platform.Platform;
 import br.com.terralix.players.PlayersModule;
 import br.com.terralix.teleport.CombatTracker;
+import br.com.terralix.utils.Api;
 import br.com.terralix.utils.Moves;
 import java.time.Duration;
 import java.util.HashSet;
@@ -22,6 +23,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -44,6 +46,8 @@ import org.jspecify.annotations.Nullable;
 public final class FlightService implements Module, Listener {
 
     public static final String MODULE = "voo";
+
+    private static final boolean PASSABLE = Api.has(Block.class, "isPassable");
 
     /** Por que alguém não pode voar em um terreno. */
     public enum Problem { NOT_A_MEMBER, LEVEL, COMBAT }
@@ -170,7 +174,7 @@ public final class FlightService implements Module, Listener {
                 update(player, player.getLocation());
             }
             if (landing.contains(player.getUniqueId()) && player.getFallDistance() == 0
-                    && !player.getLocation().subtract(0, 0.1, 0).getBlock().isPassable()) {
+                    && isFloor(player.getLocation().subtract(0, 0.1, 0).getBlock())) {
                 landing.remove(player.getUniqueId());
             }
         }
@@ -231,5 +235,9 @@ public final class FlightService implements Module, Listener {
         if (event.getCause() == EntityDamageEvent.DamageCause.FALL && landing.remove(event.getEntity().getUniqueId())) {
             event.setCancelled(true);
         }
+    }
+
+    private static boolean isFloor(Block block) {
+        return PASSABLE ? !block.isPassable() : block.getType().isSolid();
     }
 }

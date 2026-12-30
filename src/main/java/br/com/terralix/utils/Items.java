@@ -1,6 +1,8 @@
 package br.com.terralix.utils;
 
+import java.util.Arrays;
 import java.util.function.Consumer;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -20,7 +22,11 @@ public final class Items {
     }
 
     public static boolean isEmpty(ItemStack item) {
-        return item.getType().isAir() || item.getAmount() <= 0;
+        return Materials.isAir(item.getType()) || item.getAmount() <= 0;
+    }
+
+    public static boolean isEmpty(Inventory inventory) {
+        return Arrays.stream(inventory.getContents()).allMatch(item -> item == null || isEmpty(item));
     }
 
     /** Uma cópia com outra quantidade. */

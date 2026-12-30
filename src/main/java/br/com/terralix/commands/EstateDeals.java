@@ -2,9 +2,9 @@ package br.com.terralix.commands;
 
 import static br.com.terralix.commands.EstateDesk.amount;
 import static br.com.terralix.commands.EstateDesk.number;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static br.com.terralix.commands.Nodes.literal;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -52,12 +52,12 @@ final class EstateDeals {
         return List.of(
                 // Propostas
                 desk.usage("proposta", "<número> <valor>").then(number("id").then(amount("valor").executes(desk.run((p, c) ->
-                        desk.withOffer(p, getLong(c, "id"), offer -> propose(p, offer, amount(c, "valor"))))))),
+                        desk.withOffer(p, getInteger(c, "id"), offer -> propose(p, offer, amount(c, "valor"))))))),
                 desk.node("propostas", this::listProposals),
                 proposal("aceitar", this::askToAccept),
                 proposal("recusar", this::refuse),
                 desk.usage("contraproposta", "<proposta> <valor>").then(number("proposta").then(amount("valor").executes(desk.run((p, c) ->
-                        withProposal(p, getLong(c, "proposta"), (claim, proposal, side) ->
+                        withProposal(p, getInteger(c, "proposta"), (claim, proposal, side) ->
                                 counter(p, claim, proposal, side, amount(c, "valor"))))))),
                 // Leilões
                 desk.usage("leilao", "criar <lance inicial> <duração> [aumento] [preço mínimo] | cancelar")
@@ -72,14 +72,14 @@ final class EstateDeals {
                 desk.node("leiloes", this::listAuctions),
                 desk.usage("lances", "<número>").then(desk.offer(this::showBids)),
                 desk.usage("lance", "<número> <valor> [máximo]").then(number("id").then(amount("valor")
-                        .executes(desk.run((p, c) -> desk.withOffer(p, getLong(c, "id"), offer ->
+                        .executes(desk.run((p, c) -> desk.withOffer(p, getInteger(c, "id"), offer ->
                                 askToBid(p, offer, amount(c, "valor"), amount(c, "valor")))))
-                        .then(amount("maximo").executes(desk.run((p, c) -> desk.withOffer(p, getLong(c, "id"), offer ->
+                        .then(amount("maximo").executes(desk.run((p, c) -> desk.withOffer(p, getInteger(c, "id"), offer ->
                                 askToBid(p, offer, amount(c, "valor"), amount(c, "maximo")))))))),
                 // Parcelas
                 desk.node("parcelas", this::listFinancings),
-                desk.usage("pagar", "<número>").then(number("id").executes(desk.run((p, c) -> pay(p, getLong(c, "id"), false)))),
-                desk.usage("quitar", "<número>").then(number("id").executes(desk.run((p, c) -> pay(p, getLong(c, "id"), true)))));
+                desk.usage("pagar", "<número>").then(number("id").executes(desk.run((p, c) -> pay(p, getInteger(c, "id"), false)))),
+                desk.usage("quitar", "<número>").then(number("id").executes(desk.run((p, c) -> pay(p, getInteger(c, "id"), true)))));
     }
 
     // Propostas
@@ -98,7 +98,7 @@ final class EstateDeals {
 
     private LiteralArgumentBuilder<CommandSender> proposal(String name, ProposalAction handler) {
         return desk.usage(name, "<proposta>").then(number("proposta").executes(desk.run((p, c) ->
-                withProposal(p, getLong(c, "proposta"), (claim, proposal, side) -> handler.handle(p, claim, proposal, side)))));
+                withProposal(p, getInteger(c, "proposta"), (claim, proposal, side) -> handler.handle(p, claim, proposal, side)))));
     }
 
     /** Uma proposta de que a pessoa faz parte, por um dos lados. */

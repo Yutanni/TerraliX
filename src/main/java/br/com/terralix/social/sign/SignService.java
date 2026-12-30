@@ -17,6 +17,8 @@ import br.com.terralix.social.visit.ClaimDirectory;
 import br.com.terralix.social.visit.VisitBook;
 import br.com.terralix.social.visit.VisitTravel;
 import br.com.terralix.utils.Durations;
+import br.com.terralix.utils.Hands;
+import br.com.terralix.utils.Materials;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -27,16 +29,12 @@ import java.util.Set;
 import java.util.stream.IntStream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Tag;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Sign;
-import org.bukkit.block.sign.Side;
-import org.bukkit.block.sign.SignSide;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -47,9 +45,6 @@ import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
-import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
 import org.jspecify.annotations.Nullable;
 
@@ -88,9 +83,9 @@ public final class SignService implements Listener {
 
     private static final Duration REFRESH_INTERVAL = Duration.ofSeconds(10);
 
-    private final NamespacedKey kindKey;
-    private final NamespacedKey claimKey;
-    private final NamespacedKey subdivisionKey;
+    private static final Set<Material> SIGNS = Materials.matching(".*_SIGN|SIGN_POST|SIGN");
+
+    private final SignMarks marks;
     /** Placas nos chunks carregados. */
     private final Set<Location> loaded = new HashSet<>();
     private final Context context;
@@ -112,9 +107,7 @@ public final class SignService implements Listener {
         this.travel = travel;
         this.directory = directory;
         this.commands = commands;
-        this.kindKey = new NamespacedKey(context.plugin(), "placa");
-        this.claimKey = new NamespacedKey(context.plugin(), "terreno");
-        this.subdivisionKey = new NamespacedKey(context.plugin(), "subterreno");
+        this.marks = new SignMarks(context.plugin());
     }
 
     public SimpleModule module() {
@@ -148,8 +141,8 @@ public final class SignService implements Listener {
     }
 
     private void load(Chunk chunk) {
-        for (BlockState state : Platform.current().tiles(chunk, block -> Tag.ALL_SIGNS.isTagged(block.getType()))) {
-            if (state instanceof Sign sign && sign.getPersistentDataContainer().has(kindKey)) {
+        for (BlockState state : Platform.current().tiles(chunk, block -> SIGNS.contains(block.getType()))) {
+            if (state instanceof Sign sign && marks.read(sign) != null) {
                 loaded.add(state.getLocation());
             }
         }
@@ -159,8 +152,9 @@ public final class SignService implements Listener {
     void onWrite(SignChangeEvent event) {
         List<String> lines = Platform.current().lines(event);
         Optional<Kind> kind = Kind.of(lines.getFirst());
+        marks.forget(event.getBlock().getLocation());
         // As informações aparecem na frente.
-        if (kind.isEmpty() || event.getSide() != Side.FRONT) {
+        if (kind.isEmpty() || !Platform.current().isFront(event)) {
             return;
         }
         Player player = event.getPlayer();
@@ -194,17 +188,11 @@ public final class SignService implements Listener {
                 }
             }
         }
-        String kindId = kind.get().id();
-        long claimId = claim.id();
-        long subdivisionId = subdivision == null ? 0 : subdivision.id();
+        SignMarks.Mark mark = new SignMarks.Mark(kind.get().id(), claim.id(), subdivision == null ? 0 : subdivision.id());
         // O jogo só grava o texto depois do evento.
         context.tasks().main().execute(() -> {
             if (at.getBlock().getState() instanceof Sign sign) {
-                PersistentDataContainer data = sign.getPersistentDataContainer();
-                data.set(kindKey, PersistentDataType.STRING, kindId);
-                data.set(claimKey, PersistentDataType.LONG, claimId);
-                data.set(subdivisionKey, PersistentDataType.LONG, subdivisionId);
-                sign.update();
+                marks.write(sign, mark);
                 loaded.add(at);
                 refresh(at);
                 context.messages().get().send(player, "placa.criada");
@@ -225,7 +213,7 @@ public final class SignService implements Listener {
             return;
         }
         event.setCancelled(true);
-        if (event.getHand() != EquipmentSlot.HAND) {
+        if (!Hands.isMain(event)) {
             return;
         }
         Player player = event.getPlayer();
@@ -243,25 +231,28 @@ public final class SignService implements Listener {
     }
 
     private Optional<Kind> kindOf(Sign sign) {
-        String id = sign.getPersistentDataContainer().get(kindKey, PersistentDataType.STRING);
-        return Arrays.stream(Kind.values()).filter(kind -> kind.id().equals(id)).findFirst();
+        SignMarks.Mark mark = marks.read(sign);
+        return Arrays.stream(Kind.values()).filter(kind -> mark != null && kind.id().equals(mark.kind())).findFirst();
     }
 
     private Optional<Claim> claimOf(Sign sign) {
-        return context.claims().byId(sign.getPersistentDataContainer().getOrDefault(claimKey, PersistentDataType.LONG, 0L));
+        SignMarks.Mark mark = marks.read(sign);
+        return mark == null ? Optional.empty() : context.claims().byId(mark.claim());
     }
 
     private long subdivisionOf(Sign sign) {
-        return sign.getPersistentDataContainer().getOrDefault(subdivisionKey, PersistentDataType.LONG, 0L);
+        SignMarks.Mark mark = marks.read(sign);
+        return mark == null ? 0 : mark.subdivision();
     }
 
     private void refresh(Location at) {
         if (!(at.getBlock().getState() instanceof Sign sign) || kindOf(sign).isEmpty()) {
+            marks.forget(at);
             loaded.remove(at);
             return;
         }
         List<Component> lines = text(kindOf(sign).get(), sign);
-        if (Platform.current().write(sign.getSide(Side.FRONT), lines)) {
+        if (Platform.current().write(sign, lines)) {
             sign.update();
         }
     }

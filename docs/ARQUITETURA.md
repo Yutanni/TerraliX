@@ -9,7 +9,7 @@ As sete fases e os extras da especificação estão prontos. Depois vieram a imo
 1.4.0, as regras por terreno, o saldo de blocos, o voo, o tutorial e o mapa no navegador. A 1.5.0 trouxe o chat e o
 cofre de cada terreno, a importação do GriefPrevention e o suporte a quem joga pelo celular ou console, e a 1.6.0, o
 plugin inteiro em inglês. A 1.6.1 só reforça o que já existia: nada guardado é entregue duas vezes, nem quando o
-servidor cai no meio. A 1.7.0 roda também em servidores Spigot, com o mesmo jar. A lista de comandos, permissões e placeholders está em [COMANDOS.md](COMANDOS.md) e,
+servidor cai no meio. A 1.7.0 roda também em servidores Spigot, com o mesmo jar, e a 1.8.0 em versões do jogo desde a 1.8. A lista de comandos, permissões e placeholders está em [COMANDOS.md](COMANDOS.md) e,
 em inglês, em [COMMANDS.md](COMMANDS.md).
 
 O visual foi conferido em um cliente de verdade na 1.1.1, na 1.5.0 e, no Spigot, na 1.7.0. Os testes em servidor usam jogadores
@@ -21,15 +21,17 @@ simulados, que confirmam os itens, textos e cliques, mas não mostram como eles 
 |---|---|---|
 | Spigot API | `26.3-R0.1` | É a parte que o Paper também tem. O plugin inteiro é escrito com ela. |
 | Paper API | `26.3.build.258-stable` | Só para o que o Paper faz melhor. Versão estável; a 26.4.1 ainda está em alfa. |
-| Java | 25 | É a versão que o Minecraft 26.3 exige, no Spigot e no Paper. |
+| Java | código em 25, jar em 8 | O JvmDowngrader 2.0.1 converte o jar pronto, então o mesmo arquivo roda do Java 8 ao 25. |
 | Build | Gradle 9.9.4 com Kotlin DSL | É o formato da documentação do Paper e permite subir um servidor de teste com `runServer`. |
-| SQLite | driver 3.49.1.0 | Já vem no Spigot e no Paper 26.3. |
+| SQLite | 3.35 ou mais novo | Já vem nos servidores novos. Nos antigos, `SqliteDriver` baixa o driver 3.49.1.0 e confere o SHA-256. |
+| Comandos | Brigadier 1.3.11, dentro do jar | Só existe no servidor a partir da 1.13. Vai com o nome original: onde o servidor tem o dele, vale o dele. |
 | Textos | Adventure 5.2.0, dentro do jar | O Spigot não traz. Vai com outro nome de pacote, para nenhum outro plugin o encontrar. |
 | Testes | JUnit 6 e MockBukkit 4.134.1 | O MockBukkit simula o servidor na mesma versão 26.3. |
 
-**Compatibilidade:** o plugin suporta a linha 26.3 do Spigot e do Paper. Uma versão nova entra depois de ficar
-estável e de os testes passarem nela. Versões 1.21 e anteriores ficam de fora, porque usam Java 21 e
-uma API diferente. Não usamos classes internas do servidor (NMS), o que facilita atualizar.
+**Compatibilidade:** Spigot e Paper, da 1.8 à 26.3, com um jar só. Não usamos classes internas do servidor (NMS), menos na
+barra acima do inventário na 1.8, que não está na API. O código é compilado contra a 26.3, e o
+compilador não avisa quando algo não existe em um servidor antigo. Por isso, ao usar uma API nova, confira em que versão
+ela surgiu e siga "Versões antigas", na seção 3.
 
 **Folia:** fora do escopo. O plugin não declara suporte, e o Folia recusa plugins que não declaram.
 
@@ -100,12 +102,13 @@ O código principal só enxerga a API do Spigot. O que muda de um servidor para 
 
 | Onde | O que é | Compilado com |
 |---|---|---|
-| `src/main`, pacote `platform` | `SpigotPlatform`, com a API do Spigot | Spigot |
+| `src/main`, pacote `platform` | `SpigotPlatform`, com a API do Spigot, e `OldPlatform`, para antes da 1.13 | Spigot |
 | `src/paper` | `PaperPlatform`, que troca só o que o Paper faz melhor | Paper |
 | `src/paperText` | `PaperText`, que entrega os textos ao Paper no formato dele | Paper |
 
-Ao ligar, `Platforms` escolhe uma das duas. A tarefa `pluginJar` junta tudo em um jar só, e `./gradlew build` roda os
-testes duas vezes, uma com cada parte.
+Ao ligar, `Platforms` escolhe uma das três. O Paper anterior ao 26 usa a parte do Spigot. A tarefa `pluginJar` junta tudo
+em um jar só, `downgradeJar` e `shadeDowngradedApi` o convertem para o Java 8, e `./gradlew build` roda os testes duas
+vezes, uma com cada parte.
 
 O que o jogador ou a administração pode notar no Spigot:
 
@@ -115,6 +118,18 @@ O que o jogador ou a administração pode notar no Spigot:
 - O nome dos itens do jogo aparece em inglês nos menus, porque ali o Spigot não aceita nomes traduzidos.
 - Os itens que entraram no guarda-volumes em um servidor Paper não abrem no Spigot. Nada
   se perde: volta a funcionar no Paper. Do Spigot para o Paper, tudo abre.
+
+### Versões antigas
+
+- `Api.has` responde se uma classe ou um método existe no servidor. Quem usa algo novo pergunta antes e tem uma alternativa.
+- `Materials` traduz os nomes de blocos e itens entre as versões, com a tabela `materiais-antigos.properties`.
+  `BlockLook` guarda a aparência de um bloco: `BlockData` desde a 1.13, tipo e número antes dela.
+- Eventos que não existem na 1.8 ficam em `NewerEventsListener`, registrados um a um. Um `@EventHandler` com um evento
+  desconhecido faz o servidor recusar a classe inteira, e a proteção dela pararia.
+- Uma classe que o servidor não tem, usada em uma variável, impede a nossa classe de carregar. Esse código fica em uma classe
+  interna, como `Displays` em `ClaimHighlights`.
+- A cópia do Brigadier na 1.13 não tem `LongArgumentType`. Os números dos comandos são inteiros comuns.
+- A marca das placas fica nela mesma desde a 1.14 e em `placas.yml` antes disso.
 
 ## 4. Threads, cache e gravação
 
@@ -378,7 +393,7 @@ permissions/invite/
 permissions/member/
     MemberRepository, MemberService
 platform/
-    KnownPlayers, Origins, Platform, Platforms, SpigotCommand,
+    BlockLook, KnownPlayers, OldPlatform, Origins, Platform, Platforms, SpigotCommand,
     SpigotPlatform, SpigotText
 platform/paper/ (src/paper)
     PaperCommands, PaperPlatform
@@ -388,8 +403,8 @@ players/
     BedrockPlayers, PlayerCache, PlayerSettings, PlayersModule, Preference
 protection/
     BlockProtectionListener, ClaimFlagListener, ClaimGuard, DenialListener,
-    EntityProtectionListener, GolemGuard, IntrusionAlerts, LoginLock, ProtectionModule,
-    WorldProtectionListener
+    EntityProtectionListener, GolemGuard, IntrusionAlerts, LoginLock, NewerEventsListener,
+    ProtectionModule, WorldProtectionListener
 realestate/
     Appraiser, Auction, AuctionService, Estate, EstateRepository, Financing,
     FinancingService, GuidedVisits, Listing, ListingService, Market, Plan,
@@ -405,13 +420,13 @@ social/portal/
 social/progress/
     Achievement, AchievementService, ReputationService
 social/sign/
-    SignService
+    SignMarks, SignService
 social/visit/
     ClaimDirectory, ClaimStats, GuestRecord, Visit, VisitBook,
     VisitRulesService, VisitTracker, VisitTravel, VisitsModule
 storage/
     Database, Migration, Migrator, Sql, SqlDialect, SqlWork, SqliteDialect,
-    StorageException, Transactions
+    SqliteDriver, StorageException, Transactions
 storage/backup/
     BackupModule, BackupService
 teleport/
@@ -426,8 +441,8 @@ teleport/tpa/
 teleport/warp/
     Warp, WarpService, WarpsModule
 utils/
-    Actors, Durations, Items, Money, Moves, PermissionNumbers, Place,
-    PlayerNames, SavedPlace, Tasks
+    Actors, Api, Box, Durations, Hands, Items, Materials, Money, Moves,
+    PermissionNumbers, Place, PlayerNames, SavedPlace, Sounds, Tasks, Worlds
 ```
 
 Arquivos em `src/main/resources/`:
@@ -446,7 +461,8 @@ versoes/         os originais de versões anteriores, para a atualização dos a
 - **Carga:** `LoadTest` cria 10 mil terrenos, 50 mil membros, 100 mil visitas e 200 mil registros. Andar e quebrar
   blocos custam centésimos de milissegundo, e o reload leva menos de um segundo.
 - **Servidor real:** um roteiro com jogadores simulados dentro de um Paper 26.3, com Vault, PlaceholderAPI,
-  CoreProtect, squaremap e BlueMap, e o mesmo roteiro em um Spigot 26.3. Quase toda tentativa bloqueada tem uma igual fora do terreno, para provar que o teste funciona.
+  CoreProtect, squaremap e BlueMap, e o mesmo roteiro em um Spigot 26.3. Nas versões
+  antigas, outro roteiro joga com um cliente externo, o mineflayer, em Spigot e Paper da 1.8 à 1.21.11. Quase toda tentativa bloqueada tem uma igual fora do terreno, para provar que o teste funciona.
   O roteiro também atualiza um servidor da 0.4.1 e reinicia o servidor para conferir o que foi salvo.
 
 ## 9. Comandos e permissões

@@ -4,6 +4,7 @@ import br.com.terralix.admin.log.AuditLog;
 import br.com.terralix.claims.Claim;
 import br.com.terralix.core.Context;
 import br.com.terralix.core.SimpleModule;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.social.visit.VisitBook;
 import br.com.terralix.social.visit.VisitTravel;
 import br.com.terralix.storage.Sql;
@@ -18,7 +19,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -125,7 +125,8 @@ public final class PortalService implements Listener {
                 // Quem encolheu o terreno pode ter deixado o portal de fora.
                 if (world != null && world.isChunkLoaded(portal.x() >> 4, portal.z() >> 4)
                         && claim.area().contains(portal.x(), portal.z())) {
-                    world.spawnParticle(Particle.PORTAL, portal.x() + 0.5, portal.y() + 1, portal.z() + 0.5, 20, 0.25, 0.6, 0.25, 0.1);
+                    Platform.current().portalParticles(
+                            new Location(world, portal.x() + 0.5, portal.y() + 1, portal.z() + 0.5));
                 }
             }
         }));

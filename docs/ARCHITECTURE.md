@@ -12,7 +12,7 @@ The seven phases and the extras in the specification are done. After them came t
 1.4.0, rules for each claim, the block balance, flying, the tutorial and the web map. Version 1.5.0 brought a chat and a
 vault for each claim, the GriefPrevention import and support for people playing on phones or consoles, and 1.6.0 put the
 whole plugin in English. 1.6.1 only strengthens what was already there: nothing the plugin holds is delivered twice, not
-even when the server crashes halfway. 1.7.0 also runs on Spigot servers, with the same jar. The commands, permissions and placeholders are listed in [COMMANDS.md](COMMANDS.md).
+even when the server crashes halfway. 1.7.0 also runs on Spigot servers, with the same jar, and 1.8.0 on game versions since 1.8. The commands, permissions and placeholders are listed in [COMMANDS.md](COMMANDS.md).
 
 The visuals were checked in a real client in 1.1.1, 1.5.0 and, on Spigot, 1.7.0. The server tests use simulated players, which confirm the
 items, the text and the clicks but do not show how they look on screen.
@@ -23,15 +23,17 @@ items, the text and the clicks but do not show how they look on screen.
 |---|---|---|
 | Spigot API | `26.3-R0.1` | It is the part that Paper has too. The whole plugin is written with it. |
 | Paper API | `26.3.build.258-stable` | Only for what Paper does better. Stable version; 26.4.1 is still in alpha. |
-| Java | 25 | It is the version Minecraft 26.3 requires, on Spigot and on Paper. |
+| Java | code in 25, jar in 8 | JvmDowngrader 2.0.1 converts the finished jar, so the same file runs on Java 8 to 25. |
 | Build | Gradle 9.9.4 with the Kotlin DSL | It is the format used in the Paper documentation, and it can start a test server with `runServer`. |
-| SQLite | driver 3.49.1.0 | It already comes with Spigot and Paper 26.3. |
+| SQLite | 3.35 or newer | Newer servers already have it. On older ones, `SqliteDriver` downloads the 3.49.1.0 driver and checks its SHA-256. |
+| Commands | Brigadier 1.3.11, inside the jar | Servers only have it since 1.13. It keeps its original name: where the server has its own copy, that one is used. |
 | Text | Adventure 5.2.0, inside the jar | Spigot does not have it. Its package is renamed, so that no other plugin finds it. |
 | Tests | JUnit 6 and MockBukkit 4.134.1 | MockBukkit simulates the server on the same 26.3 version. |
 
-**Compatibility:** the plugin supports the 26.3 line of Spigot and Paper. A new version comes in once it is stable and the
-tests pass on it. Versions 1.21 and earlier are left out because they use Java 21 and a different API. We do not use internal server
-classes (NMS), which makes updating easier.
+**Compatibility:** Spigot and Paper, from 1.8 to 26.3, with a single jar. We do not use internal server classes (NMS), except for
+the action bar on 1.8, which is not in the API. The code is compiled against 26.3, and the compiler does not warn when
+something is missing from an old server. So, before using a new API, check which version added it and follow "Older
+versions" in section 3.
 
 **Folia:** out of scope. The plugin does not declare support, and Folia refuses plugins that do not.
 
@@ -100,12 +102,13 @@ The main code only sees the Spigot API. Whatever differs between the two servers
 
 | Where | What it is | Compiled with |
 |---|---|---|
-| `src/main`, package `platform` | `SpigotPlatform`, using the Spigot API | Spigot |
+| `src/main`, package `platform` | `SpigotPlatform`, using the Spigot API, and `OldPlatform`, for versions before 1.13 | Spigot |
 | `src/paper` | `PaperPlatform`, which replaces only what Paper does better | Paper |
 | `src/paperText` | `PaperText`, which hands the text to Paper in its own format | Paper |
 
-At startup, `Platforms` picks one of them. The `pluginJar` task puts everything in a single jar, and `./gradlew build` runs
-the tests twice, once with each part.
+At startup, `Platforms` picks one of the three. Paper versions before 26 use the Spigot part. The `pluginJar` task puts
+everything in a single jar, `downgradeJar` and `shadeDowngradedApi` convert it to Java 8, and `./gradlew build` runs the
+tests twice, once with each part.
 
 What players or the staff may notice on Spigot:
 
@@ -115,6 +118,18 @@ What players or the staff may notice on Spigot:
 - The names of game items are in English in the menus, because Spigot does not take translated names there.
 - Items that went into the rental storage on a Paper server do not open on Spigot. Nothing is lost:
   it works again on Paper. From Spigot to Paper, everything opens.
+
+### Older versions
+
+- `Api.has` tells whether the server has a class or a method. Code that uses something new asks first and has an alternative.
+- `Materials` translates block and item names between versions, using the table in `materiais-antigos.properties`.
+  `BlockLook` holds what a block looks like: `BlockData` since 1.13, a type and a number before it.
+- Events that 1.8 does not have are in `NewerEventsListener`, registered one by one. An `@EventHandler` for an unknown event
+  makes the server refuse the whole class, and its protection would stop.
+- A class the server does not have, used in a variable, keeps our class from loading. That code goes in a nested class,
+  such as `Displays` in `ClaimHighlights`.
+- The Brigadier copy in 1.13 has no `LongArgumentType`. Numbers in commands are plain integers.
+- The mark on a sign is stored in the sign itself since 1.14, and in `placas.yml` before that.
 
 ## 4. Threads, cache and writes
 
@@ -374,7 +389,7 @@ permissions/invite/
 permissions/member/
     MemberRepository, MemberService
 platform/
-    KnownPlayers, Origins, Platform, Platforms, SpigotCommand,
+    BlockLook, KnownPlayers, OldPlatform, Origins, Platform, Platforms, SpigotCommand,
     SpigotPlatform, SpigotText
 platform/paper/ (src/paper)
     PaperCommands, PaperPlatform
@@ -384,8 +399,8 @@ players/
     BedrockPlayers, PlayerCache, PlayerSettings, PlayersModule, Preference
 protection/
     BlockProtectionListener, ClaimFlagListener, ClaimGuard, DenialListener,
-    EntityProtectionListener, GolemGuard, IntrusionAlerts, LoginLock, ProtectionModule,
-    WorldProtectionListener
+    EntityProtectionListener, GolemGuard, IntrusionAlerts, LoginLock, NewerEventsListener,
+    ProtectionModule, WorldProtectionListener
 realestate/
     Appraiser, Auction, AuctionService, Estate, EstateRepository, Financing,
     FinancingService, GuidedVisits, Listing, ListingService, Market, Plan,
@@ -401,13 +416,13 @@ social/portal/
 social/progress/
     Achievement, AchievementService, ReputationService
 social/sign/
-    SignService
+    SignMarks, SignService
 social/visit/
     ClaimDirectory, ClaimStats, GuestRecord, Visit, VisitBook,
     VisitRulesService, VisitTracker, VisitTravel, VisitsModule
 storage/
     Database, Migration, Migrator, Sql, SqlDialect, SqlWork, SqliteDialect,
-    StorageException, Transactions
+    SqliteDriver, StorageException, Transactions
 storage/backup/
     BackupModule, BackupService
 teleport/
@@ -422,8 +437,8 @@ teleport/tpa/
 teleport/warp/
     Warp, WarpService, WarpsModule
 utils/
-    Actors, Durations, Items, Money, Moves, PermissionNumbers, Place,
-    PlayerNames, SavedPlace, Tasks
+    Actors, Api, Box, Durations, Hands, Items, Materials, Money, Moves,
+    PermissionNumbers, Place, PlayerNames, SavedPlace, Sounds, Tasks, Worlds
 ```
 
 Files in `src/main/resources/`:
@@ -442,7 +457,8 @@ versoes/         the originals from earlier versions, used to update the files
 - **Load:** `LoadTest` creates 10 thousand claims, 50 thousand members, 100 thousand visits and 200 thousand log records.
   Walking and breaking blocks cost hundredths of a millisecond, and a reload takes less than a second.
 - **Real server:** a script with simulated players inside Paper 26.3, with Vault, PlaceholderAPI, CoreProtect, squaremap
-  and BlueMap, and the same script on Spigot 26.3. Almost every blocked attempt has an identical one outside the claim, to prove that the test works. The
+  and BlueMap, and the same script on Spigot 26.3. On older
+  versions, another script plays through an external client, mineflayer, on Spigot and Paper from 1.8 to 1.21.11. Almost every blocked attempt has an identical one outside the claim, to prove that the test works. The
   script also upgrades a 0.4.1 server and restarts the server to check what was saved.
 
 ## 9. Commands and permissions

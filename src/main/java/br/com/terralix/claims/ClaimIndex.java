@@ -1,7 +1,5 @@
 package br.com.terralix.claims;
 
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -29,12 +27,12 @@ public final class ClaimIndex {
     private static final long MAX_INDEXED_CHUNKS = 1024;
 
     private final Map<Long, Claim> byId = new HashMap<>();
-    private final Map<UUID, Long2ObjectMap<List<Claim>>> byChunk = new HashMap<>();
+    private final Map<UUID, Map<Long, List<Claim>>> byChunk = new HashMap<>();
     private final Map<UUID, List<Claim>> large = new HashMap<>();
 
     /** Terreno que contém a coluna, ou {@code null}. */
     public @Nullable Claim at(UUID world, int x, int z) {
-        Long2ObjectMap<List<Claim>> chunks = byChunk.get(world);
+        Map<Long, List<Claim>> chunks = byChunk.get(world);
         if (chunks != null) {
             Claim found = containing(chunks.get(chunkKey(x >> 4, z >> 4)), x, z);
             if (found != null) {
@@ -73,7 +71,7 @@ public final class ClaimIndex {
         }
         large.getOrDefault(area.world(), List.of()).stream()
                 .filter(claim -> claim.area().overlaps(area)).forEach(found::add);
-        Long2ObjectMap<List<Claim>> chunks = byChunk.get(area.world());
+        Map<Long, List<Claim>> chunks = byChunk.get(area.world());
         if (chunks == null) {
             return found;
         }
@@ -98,8 +96,8 @@ public final class ClaimIndex {
             large.computeIfAbsent(area.world(), world -> new ArrayList<>()).add(claim);
             return;
         }
-        Long2ObjectMap<List<Claim>> chunks =
-                byChunk.computeIfAbsent(area.world(), world -> new Long2ObjectOpenHashMap<>());
+        Map<Long, List<Claim>> chunks =
+                byChunk.computeIfAbsent(area.world(), world -> new HashMap<>());
         for (int chunkX = area.minX() >> 4; chunkX <= area.maxX() >> 4; chunkX++) {
             for (int chunkZ = area.minZ() >> 4; chunkZ <= area.maxZ() >> 4; chunkZ++) {
                 chunks.computeIfAbsent(chunkKey(chunkX, chunkZ), key -> new ArrayList<>(1)).add(claim);
@@ -117,7 +115,7 @@ public final class ClaimIndex {
             large.get(area.world()).remove(claim);
             return;
         }
-        Long2ObjectMap<List<Claim>> chunks = byChunk.get(area.world());
+        Map<Long, List<Claim>> chunks = byChunk.get(area.world());
         for (int chunkX = area.minX() >> 4; chunkX <= area.maxX() >> 4; chunkX++) {
             for (int chunkZ = area.minZ() >> 4; chunkZ <= area.maxZ() >> 4; chunkZ++) {
                 long key = chunkKey(chunkX, chunkZ);
@@ -142,7 +140,8 @@ public final class ClaimIndex {
         return chunksX * chunksZ > MAX_INDEXED_CHUNKS;
     }
 
+    /** A multiplicação espalha as chaves: sem ela, chunks vizinhos cairiam no mesmo lugar do mapa. */
     private static long chunkKey(int chunkX, int chunkZ) {
-        return (long) chunkX << 32 | chunkZ & 0xFFFFFFFFL;
+        return ((long) chunkX << 32 | chunkZ & 0xFFFFFFFFL) * 0x9E3779B97F4A7C15L;
     }
 }

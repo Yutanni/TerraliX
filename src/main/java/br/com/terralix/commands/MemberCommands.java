@@ -1,11 +1,11 @@
 package br.com.terralix.commands;
 
 import static br.com.terralix.commands.CommandSupport.choice;
-import static br.com.terralix.commands.Subcommands.action;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Subcommands.action;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -115,9 +115,9 @@ public final class MemberCommands implements CommandGroup {
 
     private LiteralArgumentBuilder<CommandSender> answer(String name, BiConsumer<Player, Invite> handler) {
         return action(name, Permissions.CLAIM_INVITE, member(this::myInvites))
-                .then(argument("convite", longArg(1)).executes(support.run((player, context) -> {
+                .then(argument("convite", integer(1)).executes(support.run((player, context) -> {
                     if (isActive(player)) {
-                        invites.find(getLong(context, "convite"), player.getUniqueId()).ifPresentOrElse(
+                        invites.find(getInteger(context, "convite"), player.getUniqueId()).ifPresentOrElse(
                                 invite -> handler.accept(player, invite),
                                 () -> support.send(player, "convite.inexistente"));
                     }

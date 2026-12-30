@@ -12,10 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
-import org.bukkit.block.data.Bisected;
-import org.bukkit.block.data.type.Bed;
-import org.bukkit.block.data.type.Stairs;
-import org.bukkit.block.data.type.TrapDoor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -57,7 +53,7 @@ final class BlockLogListener implements Listener {
     }
 
     private static String data(Block block) {
-        return block.getBlockData().getAsString();
+        return Platform.current().look(block).text();
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -70,13 +66,7 @@ final class BlockLogListener implements Listener {
     }
 
     private static Optional<Block> otherHalf(Block block) {
-        BlockFace side = switch (block.getBlockData()) {
-            case Stairs ignored -> null;
-            case TrapDoor ignored -> null;
-            case Bisected half -> half.getHalf() == Bisected.Half.BOTTOM ? BlockFace.UP : BlockFace.DOWN;
-            case Bed bed -> bed.getPart() == Bed.Part.FOOT ? bed.getFacing() : bed.getFacing().getOppositeFace();
-            default -> null;
-        };
+        BlockFace side = Platform.current().otherHalf(block);
         return Optional.ofNullable(side).map(block::getRelative).filter(other -> other.getType() == block.getType());
     }
 
@@ -85,19 +75,19 @@ final class BlockLogListener implements Listener {
         List<BlockState> replaced = event instanceof BlockMultiPlaceEvent multiple
                 ? multiple.getReplacedBlockStates() : List.of(event.getBlockReplacedState());
         for (BlockState state : replaced) {
-            record(state.getLocation(), event.getPlayer(), LogKind.PLACE, state.getBlockData().getAsString(),
+            record(state.getLocation(), event.getPlayer(), LogKind.PLACE, Platform.current().look(state).text(),
                     data(state.getBlock()), null);
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onBucketEmpty(PlayerBucketEmptyEvent event) {
-        afterwards(event.getBlock(), event.getPlayer(), "balde");
+        afterwards(Platform.current().changed(event), event.getPlayer(), "balde");
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onBucketFill(PlayerBucketFillEvent event) {
-        afterwards(event.getBlock(), event.getPlayer(), "balde");
+        afterwards(Platform.current().changed(event), event.getPlayer(), "balde");
     }
 
     /** O evento acontece antes da mudança, então o resultado só pode ser lido no tick seguinte. */
@@ -125,21 +115,25 @@ final class BlockLogListener implements Listener {
         event.blockList().forEach(block -> record(block.getLocation(), player, LogKind.CHANGE, data(block), AIR, "explosao"));
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    void onExplode(BlockExplodeEvent event) {
-        event.blockList().forEach(block -> record(block.getLocation(), null, LogKind.CHANGE, data(block), AIR, "explosao"));
+    /** À parte porque a primeira 1.8 não tem este evento. */
+    final class Explosions implements Listener {
+
+        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+        void onExplode(BlockExplodeEvent event) {
+            event.blockList().forEach(block -> record(block.getLocation(), null, LogKind.CHANGE, data(block), AIR, "explosao"));
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onEntityChange(EntityChangeBlockEvent event) {
         record(event.getBlock().getLocation(), Actors.responsible(event.getEntity()), LogKind.CHANGE,
-                data(event.getBlock()), event.getBlockData().getAsString(),
+                data(event.getBlock()), Platform.current().result(event).text(),
                 event.getEntityType().name().toLowerCase(Locale.ROOT));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     void onOpen(InventoryOpenEvent event) {
-        Location where = event.getInventory().getLocation();
+        Location where = Platform.current().location(event.getInventory());
         if (where != null && event.getPlayer() instanceof Player player && context.settings().get().logs().containers()
                 && !(Platform.current().holder(event.getInventory()) instanceof Player)) {
             record(where, player, LogKind.CONTAINER, null, null, where.getBlock().getType().name().toLowerCase(Locale.ROOT));

@@ -1,5 +1,6 @@
 package br.com.terralix.config;
 
+import br.com.terralix.utils.Api;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -14,6 +15,7 @@ import java.util.Objects;
 import java.util.Optional;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.configuration.file.YamlConfigurationOptions;
 import org.bukkit.plugin.Plugin;
 
 /**
@@ -129,7 +131,9 @@ public final class YamlFiles {
         String name = file.getFileName().toString();
         YamlConfiguration untouched = parse(name, bundled(plugin, from));
         YamlConfiguration updated = parse(name, bundled(plugin, to));
-        updated.options().width(Integer.MAX_VALUE);
+        if (Api.has(YamlConfigurationOptions.class, "width", int.class)) {
+            updated.options().width(Integer.MAX_VALUE);
+        }
 
         boolean customized = false;
         List<String> dropped = new ArrayList<>();

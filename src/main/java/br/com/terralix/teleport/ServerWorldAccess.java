@@ -1,13 +1,13 @@
 package br.com.terralix.teleport;
 
 import br.com.terralix.platform.Platform;
+import br.com.terralix.utils.Box;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.bukkit.util.BoundingBox;
 
 /** Usa o mundo de verdade. */
 public final class ServerWorldAccess implements WorldAccess {
@@ -25,7 +25,7 @@ public final class ServerWorldAccess implements WorldAccess {
     }
 
     @Override
-    public boolean collides(World world, BoundingBox box) {
+    public boolean collides(World world, Box box) {
         return Platform.current().collides(world, box);
     }
 

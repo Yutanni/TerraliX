@@ -64,7 +64,7 @@ public class TestPlugin extends TerraliX {
     @Override
     protected BlockHistory blockHistory(Context context) {
         return (author, at, before, after) -> history.add(context.names().of(author) + " " + at.getBlockX() + " "
-                + before.getMaterial() + " " + after.getMaterial());
+                + before.material() + " " + after.material());
     }
 
     @Override

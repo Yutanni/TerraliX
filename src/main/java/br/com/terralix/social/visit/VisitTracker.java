@@ -14,7 +14,9 @@ import br.com.terralix.players.Preference;
 import br.com.terralix.teleport.TeleportKind;
 import br.com.terralix.teleport.TeleportService;
 import br.com.terralix.teleport.Trip;
+import br.com.terralix.utils.Actors;
 import br.com.terralix.utils.Moves;
+import br.com.terralix.utils.Sounds;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
@@ -26,7 +28,6 @@ import java.util.UUID;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -135,7 +136,7 @@ public final class VisitTracker implements Listener {
     /** O jogo não avisa quando o passageiro de um veículo anda, só quando o veículo anda. */
     @EventHandler(priority = EventPriority.MONITOR)
     void onVehicleMove(VehicleMoveEvent event) {
-        for (Entity passenger : event.getVehicle().getPassengers()) {
+        for (Entity passenger : Actors.passengers(event.getVehicle())) {
             if (passenger instanceof Player player) {
                 Claim to = context.claims().at(event.getTo());
                 if (isKeptOut(player, to) && !to.equals(context.claims().at(event.getFrom()))) {
@@ -262,7 +263,7 @@ public final class VisitTracker implements Listener {
             Platform.current().actionBar(player, texts.get("visita.entrou", about));
         }
         if (notice.sound()) {
-            player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_CHIME, 0.6f, 1.2f);
+            Sounds.play(player, 0.6f, 1.2f, "BLOCK_NOTE_BLOCK_CHIME", "BLOCK_NOTE_CHIME", "BLOCK_NOTE_PLING", "NOTE_PLING");
         }
     }
 

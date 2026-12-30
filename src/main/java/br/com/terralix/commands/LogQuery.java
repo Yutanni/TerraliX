@@ -7,12 +7,15 @@ import br.com.terralix.admin.log.AuditLog;
 import br.com.terralix.admin.log.LogEntry;
 import br.com.terralix.admin.log.LogFilter;
 import br.com.terralix.admin.log.LogKind;
+import br.com.terralix.utils.Api;
 import br.com.terralix.utils.Durations;
+import br.com.terralix.utils.Materials;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -29,6 +32,7 @@ public final class LogQuery {
     static final List<String> KEYS = List.of("jogador", "acao", "tempo", "raio");
 
     private static final int MAX_RADIUS = 200;
+    private static final boolean TRANSLATION_KEYS = Api.has(Material.class, "getTranslationKey");
 
     private final CommandSupport support;
 
@@ -125,7 +129,12 @@ public final class LogQuery {
         if (data == null) {
             return Component.text("?");
         }
-        Material material = Material.matchMaterial(data.split("\\[", 2)[0]);
-        return material == null ? Component.text(data) : Component.translatable(material.getTranslationKey());
+        Material material = Materials.ofBlock(data);
+        if (material == null) {
+            return Component.text(data);
+        }
+        String name = material.name().toLowerCase(Locale.ROOT);
+        return Component.translatable(TRANSLATION_KEYS ? material.getTranslationKey()
+                : Api.FLATTENED ? "block.minecraft." + name : name);
     }
 }

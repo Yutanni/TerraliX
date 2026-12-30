@@ -4,6 +4,7 @@ import br.com.terralix.admin.rollback.RollbackService;
 import br.com.terralix.claims.ClaimsModule;
 import br.com.terralix.core.Context;
 import br.com.terralix.core.Module;
+import br.com.terralix.utils.Api;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,12 +23,14 @@ public final class BlockLogModule implements Module {
     private final BlockLog log;
     private final RollbackService rollbacks;
     private final BlockLogListener listener;
+    private final BlockLogListener.Explosions explosions;
 
     public BlockLogModule(Context context, BlockLog log, RollbackService rollbacks) {
         this.context = context;
         this.log = log;
         this.rollbacks = rollbacks;
         this.listener = new BlockLogListener(context, log);
+        this.explosions = listener.new Explosions();
     }
 
     @Override
@@ -43,6 +46,9 @@ public final class BlockLogModule implements Module {
     @Override
     public void enable() {
         context.listen(listener);
+        if (Api.has("org.bukkit.event.block.BlockExplodeEvent")) {
+            context.listen(explosions);
+        }
         log.purge();
         running.add(context.tasks().repeat(FLUSH_INTERVAL, log::flush));
         running.add(context.tasks().repeat(PURGE_INTERVAL, log::purge));
@@ -51,6 +57,7 @@ public final class BlockLogModule implements Module {
     @Override
     public void disable() {
         HandlerList.unregisterAll(listener);
+        HandlerList.unregisterAll(explosions);
         running.forEach(BukkitTask::cancel);
         running.clear();
         rollbacks.stop();

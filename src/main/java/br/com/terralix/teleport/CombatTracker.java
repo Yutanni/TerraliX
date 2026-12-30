@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
-import org.bukkit.entity.Enemy;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -50,7 +49,7 @@ public final class CombatTracker implements Listener {
             mark(victim);
         }
         if (attacker != null && !attacker.equals(event.getEntity())
-                && (event.getEntity() instanceof Player || monsters && event.getEntity() instanceof Enemy)) {
+                && (event.getEntity() instanceof Player || monsters && Actors.isEnemy(event.getEntity()))) {
             mark(attacker);
         }
     }

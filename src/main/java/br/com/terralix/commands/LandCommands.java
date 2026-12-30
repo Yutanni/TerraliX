@@ -1,13 +1,11 @@
 package br.com.terralix.commands;
 
 import static br.com.terralix.commands.CommandSupport.choice;
+import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -37,7 +35,6 @@ import java.util.function.Supplier;
 import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Server;
 import org.bukkit.World;
-import org.bukkit.block.BlockFace;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
@@ -66,11 +63,11 @@ public final class LandCommands implements CommandGroup {
         }
 
         static Side facing(Player player) {
-            BlockFace face = player.getFacing();
-            return switch (face) {
-                case NORTH -> NORTE;
-                case SOUTH -> SUL;
-                case WEST -> OESTE;
+            // Zero graus é o sul, e gira para o oeste.
+            return switch (Math.floorMod(Math.round(player.getLocation().getYaw() / 90), 4)) {
+                case 0 -> SUL;
+                case 1 -> OESTE;
+                case 2 -> NORTE;
                 default -> LESTE;
             };
         }
@@ -159,8 +156,8 @@ public final class LandCommands implements CommandGroup {
         return List.of(
                 action("abandonados", Permissions.ADMIN_RESTORE, support.player(this::listAbandoned)),
                 action("restaurar", Permissions.ADMIN_RESTORE, support.usage("/terreno admin restaurar <id>"))
-                        .then(argument("id", longArg(1)).executes(support.run(
-                                (p, c) -> restore(p, getLong(c, "id"))))));
+                        .then(argument("id", integer(1)).executes(support.run(
+                                (p, c) -> restore(p, getInteger(c, "id"))))));
     }
 
     // Tamanho

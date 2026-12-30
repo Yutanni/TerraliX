@@ -3,6 +3,7 @@ package br.com.terralix.protection;
 import br.com.terralix.config.Settings;
 import br.com.terralix.permissions.ClaimAction;
 import br.com.terralix.platform.Platform;
+import br.com.terralix.utils.Materials;
 import br.com.terralix.utils.SavedPlace;
 import java.util.HashSet;
 import java.util.Set;
@@ -10,8 +11,6 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Tag;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.CopperGolem;
@@ -32,10 +31,12 @@ final class GolemGuard implements Listener {
     /** Um golem usa um baú a até dois blocos dele, sem contar os blocos dos dois. */
     private static final int REACH = 3;
 
+    private static final Set<Material> CHESTS = Materials.matching("CHEST|TRAPPED_CHEST|.*COPPER_CHEST");
+
     private final Plugin plugin;
     private final ClaimGuard guard;
     private final Supplier<Settings> settings;
-    private final NamespacedKey homeKey;
+    private final SavedPlace homes;
     private final Set<UUID> scared = new HashSet<>();
     private boolean warned;
 
@@ -43,7 +44,7 @@ final class GolemGuard implements Listener {
         this.plugin = plugin;
         this.guard = guard;
         this.settings = settings;
-        this.homeKey = new NamespacedKey(plugin, "lar");
+        this.homes = new SavedPlace(plugin, "lar");
     }
 
     void start() {
@@ -84,9 +85,9 @@ final class GolemGuard implements Listener {
     /** O lar do golem. Um que ainda não tinha passa a morar onde está. */
     private Location home(CopperGolem golem) {
         Location now = golem.getLocation();
-        Location home = SavedPlace.read(golem, homeKey);
+        Location home = homes.read(golem);
         if (home == null || isTakenByTrusted(golem, now)) {
-            SavedPlace.save(golem, homeKey);
+            homes.save(golem);
             return now;
         }
         return home;
@@ -115,6 +116,6 @@ final class GolemGuard implements Listener {
     }
 
     private static boolean isChest(Material type) {
-        return type == Material.CHEST || type == Material.TRAPPED_CHEST || Tag.COPPER_CHESTS.isTagged(type);
+        return CHESTS.contains(type);
     }
 }

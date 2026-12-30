@@ -3,8 +3,14 @@ package br.com.terralix.claims.selection;
 import br.com.terralix.claims.ClaimArea;
 import br.com.terralix.claims.ClaimColor;
 import br.com.terralix.config.Settings;
+import br.com.terralix.platform.BlockLook;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.players.BedrockPlayers;
+import br.com.terralix.utils.Api;
+import br.com.terralix.utils.Materials;
 import br.com.terralix.utils.Tasks;
+import br.com.terralix.utils.Worlds;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -12,18 +18,20 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import org.bukkit.Color;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
@@ -34,25 +42,26 @@ import org.jspecify.annotations.Nullable;
 /**
  * Mostra os limites de áreas com blocos brilhantes sobre o chão, que só um jogador vê.
  *
- * <p>São entidades de exibição: não mudam o mundo, não atrapalham cliques e não são salvas.
+ * <p>São entidades de exibição: não mudam o mundo, não atrapalham cliques e não são salvas. Elas existem da 1.20.2 em
+ * diante. Antes disso, e para quem joga pelo celular, os blocos do chão são trocados só na tela do jogador.
  */
 public final class ClaimHighlights {
 
     /** Aparência de uma área: o bloco dos cantos, o do restante da borda e a cor do brilho. */
     public enum Style {
-        SELECTION(Material.DIAMOND_BLOCK, Material.DIAMOND_BLOCK, Color.AQUA),
-        OWN(Material.GLOWSTONE, Material.GOLD_BLOCK, Color.YELLOW),
-        MEMBER(Material.EMERALD_BLOCK, Material.LIME_CONCRETE, Color.LIME),
-        SUBDIVISION(Material.IRON_BLOCK, Material.WHITE_WOOL, Color.WHITE),
-        OTHER(Material.RED_NETHER_BRICKS, Material.NETHERRACK, Color.RED);
+        SELECTION("DIAMOND_BLOCK", "DIAMOND_BLOCK", Color.AQUA),
+        OWN("GLOWSTONE", "GOLD_BLOCK", Color.YELLOW),
+        MEMBER("EMERALD_BLOCK", "LIME_CONCRETE", Color.LIME),
+        SUBDIVISION("IRON_BLOCK", "WHITE_WOOL", Color.WHITE),
+        OTHER("RED_NETHER_BRICKS", "NETHERRACK", Color.RED);
 
-        private final Material corner;
-        private final Material edge;
+        private final ItemStack corner;
+        private final ItemStack edge;
         private final Color glow;
 
-        Style(Material corner, Material edge, Color glow) {
-            this.corner = corner;
-            this.edge = edge;
+        Style(String corner, String edge, Color glow) {
+            this.corner = Objects.requireNonNull(Materials.item(corner));
+            this.edge = Objects.requireNonNull(Materials.item(edge));
             this.glow = glow;
         }
     }
@@ -73,12 +82,12 @@ public final class ClaimHighlights {
     /** Limite para um jogador cercado de terrenos não receber milhares de entidades. */
     private static final int MAX_BLOCKS = 400;
     private static final int GROUND_SEARCH = 64;
-    /** Um pouco maior que o bloco de verdade, para as faces não piscarem umas nas outras. */
-    private static final float OVERLAP = 0.002F;
-    private static final Display.Brightness FULL_BRIGHT = new Display.Brightness(15, 15);
+    private static final Duration NEXT_TICK = Duration.ofMillis(50);
+    private static final boolean DISPLAYS = Api.has("org.bukkit.entity.BlockDisplay")
+            && Api.has(World.class, "spawn", Location.class, Class.class, Consumer.class);
 
-    /** @param fakes blocos que só mudaram na tela de quem joga pelo celular ou console */
-    private record Shown(List<Entity> blocks, List<Block> fakes, BukkitTask expiration) {
+    /** @param fakes blocos que só mudaram na tela do jogador */
+    private record Shown(List<Entity> blocks, Set<Block> fakes, BukkitTask expiration) {
     }
 
     private final Map<UUID, Shown> shown = new HashMap<>();
@@ -103,8 +112,9 @@ public final class ClaimHighlights {
             return;
         }
         List<Entity> blocks = new ArrayList<>();
-        List<Block> fakes = new ArrayList<>();
-        boolean bedrock = BedrockPlayers.isBedrock(player.getUniqueId());
+        Map<Block, BlockLook> fakes = new HashMap<>();
+        // O Geyser não mostra entidades de exibição.
+        boolean fake = !DISPLAYS || BedrockPlayers.isBedrock(player.getUniqueId());
         Set<Point> used = new HashSet<>();
         Location viewer = player.getLocation();
         for (Outline outline : outlines) {
@@ -115,22 +125,28 @@ public final class ClaimHighlights {
                         Block ground = ground(viewer.getWorld(), point.x(), viewer.getBlockY(), point.z());
                         Style style = outline.style();
                         ClaimColor color = outline.color();
-                        Material edge = color == null ? style.edge : color.block();
-                        Material shape = corner ? style.corner : edge;
-                        if (bedrock) {
-                            // O Geyser não mostra entidades de exibição.
-                            player.sendBlockChange(ground.getLocation(), shape.createBlockData());
-                            fakes.add(ground);
+                        ItemStack edge = color == null ? style.edge : color.block();
+                        BlockLook shape = Platform.current().look(corner ? style.corner : edge);
+                        if (fake) {
+                            fakes.put(ground, shape);
                         } else {
-                            blocks.add(spawn(player, ground, shape, corner || color == null ? style.glow : color.glow()));
+                            blocks.add(Displays.spawn(plugin, player, ground, shape,
+                                    corner || color == null ? style.glow : color.glow()));
                         }
                     }
                 });
             }
         }
         if (!used.isEmpty()) {
-            shown.put(player.getUniqueId(),
-                    new Shown(blocks, fakes, tasks.later(config.duration(), () -> clear(player.getUniqueId()))));
+            Shown now = new Shown(blocks, fakes.keySet(),
+                    tasks.later(config.duration(), () -> clear(player.getUniqueId())));
+            shown.put(player.getUniqueId(), now);
+            // Depois de um clique cancelado, o servidor manda o bloco de verdade de novo.
+            tasks.later(NEXT_TICK, () -> {
+                if (shown.get(player.getUniqueId()) == now) {
+                    fakes.forEach((ground, shape) -> shape.show(player, ground.getLocation()));
+                }
+            });
         }
     }
 
@@ -142,7 +158,7 @@ public final class ClaimHighlights {
             Player viewer = plugin.getServer().getPlayer(player);
             if (viewer != null) {
                 previous.fakes().stream().filter(block -> block.getWorld().equals(viewer.getWorld()))
-                        .forEach(block -> viewer.sendBlockChange(block.getLocation(), block.getBlockData()));
+                        .forEach(block -> Platform.current().look(block).show(viewer, block.getLocation()));
             }
         }
     }
@@ -151,25 +167,33 @@ public final class ClaimHighlights {
         List.copyOf(shown.keySet()).forEach(this::clear);
     }
 
-    private Entity spawn(Player viewer, Block ground, Material material, Color glow) {
-        BlockDisplay block = ground.getWorld().spawn(ground.getLocation(), BlockDisplay.class, display -> {
-            display.setVisibleByDefault(false);
-            display.setPersistent(false);
-            display.setBlock(material.createBlockData());
-            display.setGlowing(true);
-            display.setGlowColorOverride(glow);
-            // Dentro de um bloco sólido não há luz: sem isto o destaque ficaria preto.
-            display.setBrightness(FULL_BRIGHT);
-            display.setTransformation(new Transformation(new Vector3f(-OVERLAP / 2), new Quaternionf(),
-                    new Vector3f(1 + OVERLAP), new Quaternionf()));
-        });
-        viewer.showEntity(plugin, block);
-        return block;
+    /** À parte porque as versões antigas não têm as classes que ela usa. */
+    private static final class Displays {
+
+        /** Um pouco maior que o bloco de verdade, para as faces não piscarem umas nas outras. */
+        private static final float OVERLAP = 0.002F;
+        private static final Display.Brightness FULL_BRIGHT = new Display.Brightness(15, 15);
+
+        static Entity spawn(Plugin plugin, Player viewer, Block ground, BlockLook look, Color glow) {
+            BlockDisplay block = ground.getWorld().spawn(ground.getLocation(), BlockDisplay.class, display -> {
+                display.setVisibleByDefault(false);
+                display.setPersistent(false);
+                display.setBlock(((BlockLook.Named) look).data());
+                display.setGlowing(true);
+                display.setGlowColorOverride(glow);
+                // Dentro de um bloco sólido não há luz: sem isto o destaque ficaria preto.
+                display.setBrightness(FULL_BRIGHT);
+                display.setTransformation(new Transformation(new Vector3f(-OVERLAP / 2), new Quaternionf(),
+                        new Vector3f(1 + OVERLAP), new Quaternionf()));
+            });
+            viewer.showEntity(plugin, block);
+            return block;
+        }
     }
 
     /** O bloco do chão mais próximo da altura {@code startY}, para baixo ou para cima. */
     static Block ground(World world, int x, int startY, int z) {
-        int start = Math.clamp(startY, world.getMinHeight(), world.getMaxHeight() - 1);
+        int start = Math.clamp(startY, Worlds.minHeight(world), world.getMaxHeight() - 1);
         Block block = world.getBlockAt(x, start, z);
         if (isGround(block)) {
             int top = Math.min(start + GROUND_SEARCH, world.getMaxHeight() - 1);
@@ -178,7 +202,7 @@ public final class ClaimHighlights {
             }
             return block;
         }
-        int bottom = Math.max(start - GROUND_SEARCH, world.getMinHeight());
+        int bottom = Math.max(start - GROUND_SEARCH, Worlds.minHeight(world));
         while (block.getY() > bottom) {
             block = world.getBlockAt(x, block.getY() - 1, z);
             if (isGround(block)) {
@@ -186,7 +210,7 @@ public final class ClaimHighlights {
             }
         }
         // Só há vazio embaixo: fica na altura dos pés.
-        return world.getBlockAt(x, Math.max(start - 1, world.getMinHeight()), z);
+        return world.getBlockAt(x, Math.max(start - 1, Worlds.minHeight(world)), z);
     }
 
     private static boolean isGround(Block block) {

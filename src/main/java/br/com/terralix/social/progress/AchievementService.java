@@ -8,6 +8,7 @@ import br.com.terralix.social.activity.Activities;
 import br.com.terralix.social.activity.Activity;
 import br.com.terralix.social.mail.MailService;
 import br.com.terralix.storage.Sql;
+import br.com.terralix.utils.Sounds;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -18,7 +19,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.Nullable;
 
@@ -73,7 +73,7 @@ public final class AchievementService {
         context.activities().record(Activity.ACHIEVEMENT_UNLOCKED, player);
         Player online = context.server().getPlayer(player);
         if (online != null) {
-            online.playSound(online.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.6F, 1);
+            Sounds.play(online, 0.6F, 1, "UI_TOAST_CHALLENGE_COMPLETE", "ENTITY_PLAYER_LEVELUP", "LEVEL_UP");
         }
     }
 

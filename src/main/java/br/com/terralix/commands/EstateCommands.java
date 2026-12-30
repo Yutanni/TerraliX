@@ -2,14 +2,13 @@ package br.com.terralix.commands;
 
 import static br.com.terralix.commands.EstateDesk.amount;
 import static br.com.terralix.commands.EstateDesk.number;
+import static br.com.terralix.commands.Nodes.argument;
+import static br.com.terralix.commands.Nodes.literal;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static br.com.terralix.commands.Nodes.argument;
-import static br.com.terralix.commands.Nodes.literal;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -55,7 +54,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -137,10 +135,10 @@ public final class EstateCommands implements CommandGroup {
                 desk.usage("ver", "<número>").then(desk.offer(this::show)),
                 desk.usage("comprar", "<número> [parcelado]").then(desk.offer(this::askToBuy)
                         .then(literal("parcelado").executes(desk.run((p, c) ->
-                                desk.withOffer(p, getLong(c, "id"), offer -> askToFinance(p, offer)))))),
+                                desk.withOffer(p, getInteger(c, "id"), offer -> askToFinance(p, offer)))))),
                 desk.node("confirmar", desk::confirm),
                 desk.usage("visitar", "<número> [ponto]").then(desk.offer((p, offer) -> estate.visits().start(p, offer, 0))
-                        .then(argument("ponto", integer(1)).executes(desk.run((p, c) -> desk.withOffer(p, getLong(c, "id"),
+                        .then(argument("ponto", integer(1)).executes(desk.run((p, c) -> desk.withOffer(p, getInteger(c, "id"),
                                 offer -> estate.visits().start(p, offer, getInteger(c, "ponto"))))))),
                 desk.node("voltar", p -> {
                     if (!estate.visits().stop(p)) {
@@ -152,8 +150,8 @@ public final class EstateCommands implements CommandGroup {
                         "favoritos.titulo", next -> EstateDesk.ROOT + "favoritos " + next)),
                 desk.pages("historico", this::history),
                 desk.usage("contrato", "<venda> [livro]").then(number("venda")
-                        .executes(desk.run((p, c) -> withSale(p, getLong(c, "venda"), sale -> Platform.current().openBook(p, contract().item(sale)))))
-                        .then(literal("livro").executes(desk.run((p, c) -> withSale(p, getLong(c, "venda"), sale -> giveBook(p, sale)))))),
+                        .executes(desk.run((p, c) -> withSale(p, getInteger(c, "venda"), sale -> Platform.current().openBook(p, contract().item(sale)))))
+                        .then(literal("livro").executes(desk.run((p, c) -> withSale(p, getInteger(c, "venda"), sale -> giveBook(p, sale)))))),
                 desk.node("avaliacao", p -> support.claimHere(p).ifPresent(claim -> appraise(p, claim)))
                         .then(desk.offer((p, offer) -> appraise(p, offer.claim()))),
                 desk.node("valorizacao", p -> support.claimHere(p).ifPresent(claim -> showGrowth(p, claim)))
@@ -329,7 +327,7 @@ public final class EstateCommands implements CommandGroup {
             case "ordem" -> Stream.of(Order.values()).map(Order::id).toList();
             case "tipo" -> List.of("venda", "leilao");
             case "parcelado" -> List.of(CommandSupport.YES);
-            case "mundo" -> context.server().getWorlds().stream().map(World::getName).toList();
+            case "mundo" -> context.server().getWorlds().stream().map(world -> world.getName()).toList();
             case "preco" -> List.of("..10000", "10000..50000");
             case "tamanho" -> List.of("100..", "..1000");
             case "perto" -> List.of("500", "2000");

@@ -1,5 +1,7 @@
 package br.com.terralix.platform;
 
+import br.com.terralix.config.Language;
+import br.com.terralix.utils.Api;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -59,7 +61,7 @@ final class SpigotCommand extends Command implements PluginIdentifiableCommand {
             explain(sender, e);
         } catch (RuntimeException e) {
             plugin.getLogger().log(Level.SEVERE, "Falha ao executar /" + line + ".", e);
-            Platform.current().send(sender, Component.translatable("command.failed", NamedTextColor.RED));
+            Platform.current().send(sender, message("command.failed", "O comando falhou.", "The command failed."));
         }
         return true;
     }
@@ -68,12 +70,19 @@ final class SpigotCommand extends Command implements PluginIdentifiableCommand {
         return args.length == 0 ? getName() : getName() + " " + String.join(" ", args);
     }
 
+    /** O jogo só tem estes textos a partir da 1.13. */
+    private static Component message(String key, String portuguese, String english) {
+        return Api.FLATTENED ? Component.translatable(key, NamedTextColor.RED)
+                : Component.text(Language.current() == Language.ENGLISH ? english : portuguese, NamedTextColor.RED);
+    }
+
     /** O mesmo aviso que o jogo mostra, no idioma de cada jogador. */
     private static void explain(CommandSender sender, CommandSyntaxException error) {
         boolean unknown = error.getType() == CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownArgument();
         boolean incomplete = error.getType() == CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand();
         Platform.current().send(sender, unknown || incomplete
-                ? Component.translatable(unknown ? "command.unknown.argument" : "command.unknown.command", NamedTextColor.RED)
+                ? unknown ? message("command.unknown.argument", "Argumento incorreto:", "Incorrect argument:")
+                        : message("command.unknown.command", "Comando incompleto ou desconhecido:", "Unknown or incomplete command:")
                 : Component.text(error.getRawMessage().getString(), NamedTextColor.RED));
         String input = error.getInput();
         if (input == null || error.getCursor() < 0) {
@@ -83,7 +92,7 @@ final class SpigotCommand extends Command implements PluginIdentifiableCommand {
         String before = input.substring(Math.max(0, cursor - CONTEXT), cursor);
         Platform.current().send(sender, Component.text((cursor > CONTEXT ? "..." : "") + before, NamedTextColor.GRAY)
                 .append(Component.text(input.substring(cursor), NamedTextColor.RED, TextDecoration.UNDERLINED))
-                .append(Component.translatable("command.context.here", NamedTextColor.RED, TextDecoration.ITALIC))
+                .append(message("command.context.here", "<--[AQUI]", "<--[HERE]").decorate(TextDecoration.ITALIC))
                 .clickEvent(ClickEvent.suggestCommand("/" + input)));
     }
 

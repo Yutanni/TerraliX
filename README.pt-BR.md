@@ -4,7 +4,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 [English](README.md) · **Português**
 
-**Estado:** versão 1.7.0, para Spigot e Paper, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
+**Estado:** versão 1.8.0, para Spigot e Paper da 1.8 à 26.3, com todas as fases da especificação, a imobiliária, regras por terreno, mapa no navegador, chat e cofre do terreno, em português ou em inglês.
 
 - [docs/COMANDOS.md](docs/COMANDOS.md): comandos, permissões, placas, placeholders e como mudar os menus.
 - [docs/COMMANDS.md](docs/COMMANDS.md): a mesma lista em inglês.
@@ -12,12 +12,13 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 
 ## Baixar
 
-**[Baixar o TerraliX-1.7.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.7.0.jar)**, pronto para usar, sem compilar.
+**[Baixar o TerraliX-1.8.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.8.0.jar)**, pronto para usar, sem compilar.
 
 ## Requisitos
 
-- Servidor Spigot ou Paper 26.3. O mesmo jar serve nos dois.
-- Java 25 (no servidor e para compilar)
+- Servidor Spigot ou Paper, da 1.8 à 26.3. O mesmo jar serve em todos.
+- O Java que o seu servidor já usa, a partir do Java 8. Para compilar, Java 25.
+- Internet na primeira vez que o servidor liga, se ele for antigo: veja [Versões antigas](#versões-antigas).
 - Opcionais: Vault com um plugin de economia, PlaceholderAPI 2.12.3 ou mais novo, CoreProtect, squaremap ou BlueMap,
   Geyser com Floodgate
 
@@ -26,7 +27,7 @@ Plugin de terrenos, proteção, teleporte e administração para servidores de S
 No Windows, use `gradlew.bat` no lugar de `./gradlew`.
 
 ```
-./gradlew build       # compila, testa e gera build/libs/TerraliX-1.7.0.jar
+./gradlew build       # compila, testa e gera build/libs/TerraliX-1.8.0.jar
 ./gradlew runServer   # baixa um Paper 26.3 e o inicia com o plugin, na pasta run/
 ```
 
@@ -45,6 +46,22 @@ O plugin cria em `plugins/TerraliX`:
 | `menus.yml` | Títulos, ícones, textos e posições dos menus |
 | `terralix.db` | Banco de dados |
 | `backups/` | Cópias do banco |
+
+## Versões antigas
+
+O plugin usa o que a versão do servidor tem. O que muda:
+
+| Servidor | Diferença |
+|---|---|
+| SQLite do servidor anterior ao 3.35 | O plugin baixa um mais novo (14 MB) do Maven Central para `plugins/TerraliX/bibliotecas`, uma vez só, e confere o arquivo. Sem internet, ele não inicia, e o console diz qual arquivo baixar e onde colocar. |
+| Antes da 1.20.2 | Os limites do terreno aparecem como blocos que só você vê, sem o brilho através das paredes. |
+| Da 1.12 à 1.16 | A cabeça de um jogador aparece sem o rosto na primeira vez que o menu é aberto. |
+| Antes da 1.16 | Os textos usam a cor mais próxima entre as 16 do jogo. |
+| Antes da 1.14.2 | Os livros, como o contrato de compra, aparecem no chat. |
+| Antes da 1.13 | Um item do `menus.yml` que não existe na versão é trocado por um parecido, e os nomes dos itens do jogo ficam em inglês. |
+
+Ao levar um servidor da 1.12 ou anterior para a 1.13 ou mais nova, os terrenos continuam. Só os blocos registrados antes da
+mudança não podem ser desfeitos com o rollback, porque o jogo trocou o nome deles.
 
 ## Servidor em inglês
 

@@ -1,5 +1,6 @@
 package br.com.terralix.platform;
 
+import br.com.terralix.utils.Box;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import java.time.Duration;
 import java.util.Collection;
@@ -14,8 +15,9 @@ import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
-import org.bukkit.block.sign.SignSide;
+import org.bukkit.block.Sign;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.CopperGolem;
 import org.bukkit.entity.Entity;
@@ -23,14 +25,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.SignChangeEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
+import org.bukkit.event.player.PlayerBucketEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.util.BoundingBox;
 import org.jspecify.annotations.Nullable;
 
 /** O que o plugin pede ao servidor de um jeito diferente no Spigot e no Paper. */
@@ -71,8 +74,15 @@ public interface Platform {
     /** O que o jogador escreveu na placa, sem cores. */
     List<String> lines(SignChangeEvent event);
 
-    /** @return falso se a placa já estava assim */
-    boolean write(SignSide side, List<Component> lines);
+    /**
+     * Muda a frente da placa.
+     *
+     * @return falso se ela já estava assim
+     */
+    boolean write(Sign sign, List<Component> lines);
+
+    /** Se o que foi escrito é a frente da placa. */
+    boolean isFront(SignChangeEvent event);
 
     // Itens
 
@@ -84,6 +94,36 @@ public interface Platform {
     /** O dono do inventário, sem copiar o bloco quando o servidor permite. */
     @Nullable InventoryHolder holder(Inventory inventory);
 
+    /** Onde fica o inventário, se ele for de um bloco ou de uma entidade. */
+    @Nullable Location location(Inventory inventory);
+
+    // Blocos
+
+    BlockLook look(Block block);
+
+    BlockLook look(BlockState state);
+
+    /** O bloco que se põe com este item. */
+    BlockLook look(ItemStack item);
+
+    /**
+     * @param text o que {@link BlockLook#text()} escreveu
+     * @throws IllegalArgumentException se o bloco não existe nesta versão do jogo
+     */
+    BlockLook look(String text);
+
+    /** Como o bloco vai ficar. */
+    BlockLook result(EntityChangeBlockEvent event);
+
+    /** Para onde um pistão ou dispenser aponta; {@code null} se o bloco não é um deles. */
+    @Nullable BlockFace facing(Block block);
+
+    /** De que lado está a outra metade de uma porta, cama ou planta alta; {@code null} se o bloco é inteiro. */
+    @Nullable BlockFace otherHalf(Block block);
+
+    /** O bloco que um balde vai mudar. */
+    Block changed(PlayerBucketEvent event);
+
     // Mundo
 
     /** Carrega um chunk, sem travar o servidor quando ele permite. */
@@ -92,7 +132,10 @@ public interface Platform {
     CompletableFuture<Boolean> teleport(Player player, Location destination);
 
     /** Se algum bloco ou barco ocupa a caixa. */
-    boolean collides(World world, BoundingBox box);
+    boolean collides(World world, Box box);
+
+    /** As partículas de um portal, para quem estiver perto. */
+    void portalParticles(Location at);
 
     /** Baús, placas e outros blocos com dados que passam no filtro. */
     Collection<BlockState> tiles(Chunk chunk, Predicate<Block> filter);

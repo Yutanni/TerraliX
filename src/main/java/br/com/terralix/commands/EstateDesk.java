@@ -1,15 +1,13 @@
 package br.com.terralix.commands;
 
 import static br.com.terralix.commands.CommandSupport.choice;
+import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg;
 import static com.mojang.brigadier.arguments.DoubleArgumentType.getDouble;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
 import br.com.terralix.claims.Claim;
@@ -96,8 +94,8 @@ final class EstateDesk {
     }
 
     /** O número de um terreno, de uma proposta ou de uma venda. */
-    static RequiredArgumentBuilder<CommandSender, Long> number(String name) {
-        return argument(name, longArg(1));
+    static RequiredArgumentBuilder<CommandSender, Integer> number(String name) {
+        return argument(name, integer(1));
     }
 
     static RequiredArgumentBuilder<CommandSender, Double> amount(String name) {
@@ -120,9 +118,9 @@ final class EstateDesk {
     }
 
     /** Um anúncio escolhido pelo número do terreno. */
-    ArgumentBuilder<CommandSender, RequiredArgumentBuilder<CommandSender, Long>> offer(
+    ArgumentBuilder<CommandSender, RequiredArgumentBuilder<CommandSender, Integer>> offer(
             BiConsumer<Player, Offer> handler) {
-        return number("id").executes(run((p, c) -> withOffer(p, getLong(c, "id"), offer -> handler.accept(p, offer))));
+        return number("id").executes(run((p, c) -> withOffer(p, getInteger(c, "id"), offer -> handler.accept(p, offer))));
     }
 
     void withOffer(Player player, long id, Consumer<Offer> handler) {

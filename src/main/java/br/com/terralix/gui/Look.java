@@ -1,7 +1,7 @@
 package br.com.terralix.gui;
 
 import java.util.UUID;
-import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
  * @param head de quem é a cabeça, se o ícone for uma
  * @param text entra nas linhas com {@code <texto>}, quebrado para caber na tela; sem texto, a linha some
  */
-record Look(@Nullable Material icon, @Nullable UUID head, boolean glowing, String text) {
+record Look(@Nullable ItemStack icon, @Nullable UUID head, boolean glowing, String text) {
 
     static final Look PLAIN = new Look(null, null, false, "");
 
@@ -27,7 +27,7 @@ record Look(@Nullable Material icon, @Nullable UUID head, boolean glowing, Strin
         return new Look(null, null, glowing, "");
     }
 
-    Look withIcon(@Nullable Material newIcon) {
+    Look withIcon(@Nullable ItemStack newIcon) {
         return new Look(newIcon, head, glowing, text);
     }
 

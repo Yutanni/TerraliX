@@ -4,7 +4,11 @@ import br.com.terralix.admin.log.AuditLog;
 import br.com.terralix.admin.log.LogEntry;
 import br.com.terralix.core.Context;
 import br.com.terralix.integration.BlockHistory;
+import br.com.terralix.platform.BlockLook;
+import br.com.terralix.platform.Platform;
 import br.com.terralix.teleport.WorldAccess;
+import br.com.terralix.utils.Items;
+import br.com.terralix.utils.Materials;
 import java.sql.PreparedStatement;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -15,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -22,10 +27,8 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockState;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.BlockInventoryHolder;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.scheduler.BukkitTask;
 import org.jspecify.annotations.Nullable;
 
@@ -38,6 +41,7 @@ import org.jspecify.annotations.Nullable;
 public final class RollbackService {
 
     private static final Duration PREVIEW = Duration.ofMinutes(2);
+    private static final Set<Material> LIQUIDS = Materials.matching("(STATIONARY_)?(WATER|LAVA)");
     private static final Duration NEXT_TICK = Duration.ofMillis(50);
 
     /**
@@ -46,7 +50,7 @@ public final class RollbackService {
      * @param expected o que deveria estar lá; se for outra coisa, alguém mexeu depois e o bloco fica como está
      * @param entries  registros que a mudança desfaz ou refaz
      */
-    private record Step(AuditLog.Position at, BlockData expected, BlockData target, List<Long> entries) {
+    private record Step(AuditLog.Position at, BlockLook expected, BlockLook target, List<Long> entries) {
     }
 
     /** @param undo se refaz o que um rollback tinha desfeito */
@@ -133,8 +137,8 @@ public final class RollbackService {
         entries.forEach(entry -> places.computeIfAbsent(entry.position(), at -> new ArrayList<>()).add(entry));
         List<Step> steps = new ArrayList<>();
         places.forEach((at, here) -> {
-            Optional<BlockData> now = data(here.getFirst().after());
-            Optional<BlockData> before = data(here.getLast().before());
+            Optional<BlockLook> now = data(here.getFirst().after());
+            Optional<BlockLook> before = data(here.getLast().before());
             if (context.server().getWorld(at.world()) != null && now.isPresent() && before.isPresent()) {
                 steps.add(new Step(at, now.get(), before.get(), here.stream().map(LogEntry::id).toList()));
             }
@@ -143,9 +147,9 @@ public final class RollbackService {
     }
 
     /** Vazio se o bloco não existe mais nesta versão do jogo. */
-    private Optional<BlockData> data(@Nullable String text) {
+    private Optional<BlockLook> data(@Nullable String text) {
         try {
-            return text == null ? Optional.empty() : Optional.of(context.server().createBlockData(text));
+            return text == null ? Optional.empty() : Optional.of(Platform.current().look(text));
         } catch (IllegalArgumentException e) {
             return Optional.empty();
         }
@@ -154,19 +158,12 @@ public final class RollbackService {
     /** @param planned falso mostra de novo os blocos de verdade */
     private static void show(Player admin, Plan plan, boolean planned) {
         World world = admin.getWorld();
-        List<BlockState> blocks = new ArrayList<>();
         for (Step step : plan.steps()) {
             AuditLog.Position at = step.at();
             if (at.world().equals(world.getUID()) && world.isChunkLoaded(at.x() >> 4, at.z() >> 4)) {
-                BlockState shown = world.getBlockAt(at.x(), at.y(), at.z()).getState();
-                if (planned) {
-                    shown.setBlockData(step.target());
-                }
-                blocks.add(shown);
+                Block block = world.getBlockAt(at.x(), at.y(), at.z());
+                (planned ? step.target() : Platform.current().look(block)).show(admin, block.getLocation());
             }
-        }
-        if (!blocks.isEmpty()) {
-            admin.sendBlockChanges(blocks);
         }
     }
 
@@ -247,25 +244,24 @@ public final class RollbackService {
     }
 
     private void apply(Job current, Block block, Step step) {
-        BlockData now = block.getBlockData();
+        BlockLook now = Platform.current().look(block);
         if (!isAsExpected(now, step.expected()) || hasItems(block)) {
             return;
         }
-        // Sem atualizar os vizinhos: areia não cai e a água não corre no meio do trabalho.
-        block.setBlockData(step.target(), false);
+        step.target().place(block);
         history.changed(current.admin, block.getLocation(), now, step.target());
         current.done.add(new Step(step.at(), step.target(), now, step.entries()));
     }
 
     /** Uma porta aberta continua sendo a mesma porta, e a água pode ter entrado onde havia ar. */
-    private static boolean isAsExpected(BlockData now, BlockData expected) {
-        Material material = now.getMaterial();
-        return expected.getMaterial().isAir() ? material.isAir() || material == Material.WATER || material == Material.LAVA
-                : material == expected.getMaterial();
+    private static boolean isAsExpected(BlockLook now, BlockLook expected) {
+        Material material = now.material();
+        return Materials.isAir(expected.material()) ? Materials.isAir(material) || LIQUIDS.contains(material)
+                : material == expected.material();
     }
 
     private static boolean hasItems(Block block) {
-        return block.getState() instanceof BlockInventoryHolder holder && !holder.getInventory().isEmpty();
+        return block.getState() instanceof InventoryHolder holder && !Items.isEmpty(holder.getInventory());
     }
 
     private void finish(Job current) {

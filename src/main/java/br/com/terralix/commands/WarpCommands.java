@@ -21,6 +21,8 @@ import br.com.terralix.teleport.warp.Warp;
 import br.com.terralix.teleport.warp.WarpService;
 import br.com.terralix.teleport.warp.WarpsModule;
 import br.com.terralix.utils.Durations;
+import br.com.terralix.utils.Hands;
+import br.com.terralix.utils.Items;
 import br.com.terralix.utils.Place;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -31,9 +33,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
-import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Os warps: {@code /warp} para todos e {@code /warpadmin} para a administração. */
@@ -165,12 +167,12 @@ public final class WarpCommands implements CommandGroup {
     }
 
     private void setIcon(Player player, Warp warp) {
-        Material item = player.getInventory().getItemInMainHand().getType();
-        if (item.isAir()) {
+        ItemStack item = Hands.main(player);
+        if (Items.isEmpty(item)) {
             support.send(player, "warp.sem-item");
             return;
         }
-        support.whenDone(player, warps.setIcon(warp, item, player.getUniqueId()), done(player, "warp.alterado", warp));
+        support.whenDone(player, warps.setIcon(warp, item.getType(), player.getUniqueId()), done(player, "warp.alterado", warp));
     }
 
     private void setPermission(Player player, Warp warp, @Nullable String permission) {

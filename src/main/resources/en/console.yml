@@ -53,6 +53,8 @@ avisos:
 
   # Banco de dados e backups
   - {pt: "Não foi possível abrir o banco de dados", en: "Could not open the database"}
+  - pt: "O SQLite deste servidor é antigo demais, e não foi possível baixar um mais novo ({0}). Baixe {1} e coloque o arquivo em {2}."
+    en: "This server's SQLite is too old, and a newer one could not be downloaded ({0}). Download {1} and put the file in {2}."
   - pt: "O banco está na estrutura {0}, mas esta versão do plugin só conhece a {1}. Use um TerraliX mais novo ou restaure um backup."
     en: "The database has structure {0}, but this version of the plugin only knows {1}. Use a newer TerraliX or restore a backup."
   - {pt: "Backup criado antes de atualizar o banco: {0}", en: "Backup created before updating the database: {0}"}

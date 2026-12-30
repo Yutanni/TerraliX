@@ -1,11 +1,7 @@
 package br.com.terralix.platform;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
 import java.io.IOException;
-import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
@@ -13,6 +9,8 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -36,25 +34,26 @@ final class KnownPlayers {
                 names = read(file);
                 readAt = changed;
             }
-        } catch (IOException | JsonParseException | IllegalStateException e) {
+        } catch (IOException | InvalidConfigurationException e) {
             // Sem o arquivo, ou enquanto o servidor grava nele, vale o que já foi lido.
         }
         return names.get(name.toLowerCase(Locale.ROOT));
     }
 
-    private static Map<String, UUID> read(Path file) throws IOException {
+    /** Todo JSON é um YAML. O Gson do servidor muda de lugar conforme a versão, e o leitor de YAML está em todas. */
+    private static Map<String, UUID> read(Path file) throws IOException, InvalidConfigurationException {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.loadFromString("jogadores: " + new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
         Map<String, UUID> found = new HashMap<>();
-        try (Reader reader = Files.newBufferedReader(file)) {
-            for (JsonElement entry : JsonParser.parseReader(reader).getAsJsonArray()) {
-                JsonObject player = entry.getAsJsonObject();
-                if (player.has("name") && player.has("uuid")) {
+        for (Map<?, ?> player : yaml.getMapList("jogadores")) {
+            if (player.get("name") instanceof String name && player.get("uuid") instanceof String id) {
+                try {
                     // Os mais recentes vêm primeiro: se dois tiveram o mesmo nome, vale o último a usar.
-                    found.putIfAbsent(player.get("name").getAsString().toLowerCase(Locale.ROOT),
-                            UUID.fromString(player.get("uuid").getAsString()));
+                    found.putIfAbsent(name.toLowerCase(Locale.ROOT), UUID.fromString(id));
+                } catch (IllegalArgumentException e) {
+                    throw new InvalidConfigurationException(e);
                 }
             }
-        } catch (IllegalArgumentException e) {
-            throw new JsonParseException(e);
         }
         return found;
     }

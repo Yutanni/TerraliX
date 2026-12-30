@@ -1,14 +1,12 @@
 package br.com.terralix.commands;
 
+import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
-import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -100,16 +98,16 @@ public final class AdminCommands implements CommandGroup {
                 claim("deletar", Permissions.ADMIN_DELETE, "", this::askToRemove)
                         .then(action("confirmar", Permissions.ADMIN_DELETE, support.player(this::remove))),
                 action("transferir", Permissions.ADMIN_EDIT, support.usage("/terreno admin transferir <id> <jogador>"))
-                        .then(argument("id", longArg(1)).then(support.playerName().executes(support.run((p, c) ->
-                                byId(p, getLong(c, "id")).ifPresent(claim -> transfer(p, claim, getString(c, "jogador"))))))),
+                        .then(argument("id", integer(1)).then(support.playerName().executes(support.run((p, c) ->
+                                byId(p, getInteger(c, "id")).ifPresent(claim -> transfer(p, claim, getString(c, "jogador"))))))),
                 action("expandir", Permissions.ADMIN_EDIT, support.usage("/terreno admin expandir <id> <quantidade>"))
-                        .then(argument("id", longArg(1)).then(argument("quantidade", integer(1, MAX_STEP))
-                                .executes(support.run((p, c) -> byId(p, getLong(c, "id")).ifPresent(claim ->
+                        .then(argument("id", integer(1)).then(argument("quantidade", integer(1, MAX_STEP))
+                                .executes(support.run((p, c) -> byId(p, getInteger(c, "id")).ifPresent(claim ->
                                         expand(p, claim, getInteger(c, "quantidade"))))))),
                 action("forcarentrada", Permissions.ADMIN_EDIT,
                         support.usage("/terreno admin forcarentrada <jogador> <id>"))
-                        .then(support.playerName().then(argument("id", longArg(1)).executes(support.run((p, c) ->
-                                byId(p, getLong(c, "id")).ifPresent(claim -> forceEntry(p, getString(c, "jogador"), claim)))))),
+                        .then(support.playerName().then(argument("id", integer(1)).executes(support.run((p, c) ->
+                                byId(p, getInteger(c, "id")).ifPresent(claim -> forceEntry(p, getString(c, "jogador"), claim)))))),
                 action("mundos", Permissions.ADMIN_EDIT, support.player(this::worlds))
                         .then(action("associar", Permissions.ADMIN_EDIT,
                                 support.usage("/terreno admin mundos associar <identificador> <mundo>"))
@@ -142,8 +140,8 @@ public final class AdminCommands implements CommandGroup {
     private LiteralArgumentBuilder<CommandSender> claim(String name, String permission, String more,
                                                              BiConsumer<Player, Claim> handler) {
         return action(name, permission, support.usage("/terreno admin " + name + " <id>" + more))
-                .then(argument("id", longArg(1)).executes(support.run((p, c) ->
-                        byId(p, getLong(c, "id")).ifPresent(claim -> handler.accept(p, claim)))));
+                .then(argument("id", integer(1)).executes(support.run((p, c) ->
+                        byId(p, getInteger(c, "id")).ifPresent(claim -> handler.accept(p, claim)))));
     }
 
     private Optional<Claim> byId(Player player, long id) {

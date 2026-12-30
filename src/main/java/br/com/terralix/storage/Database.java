@@ -30,7 +30,7 @@ public final class Database implements AutoCloseable {
     private final SqlDialect dialect;
     private final Logger logger;
     private final ExecutorService executor = Executors.newSingleThreadExecutor(
-            Thread.ofPlatform().name("TerraliX-Banco").factory());
+            work -> new Thread(work, "TerraliX-Banco"));
 
     /** Só é usada na thread do banco. */
     private Connection connection;

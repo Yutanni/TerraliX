@@ -1,10 +1,10 @@
 package br.com.terralix.permissions;
 
-import java.util.EnumSet;
+import br.com.terralix.utils.Api;
+import br.com.terralix.utils.Materials;
 import java.util.Optional;
 import java.util.Set;
 import org.bukkit.Material;
-import org.bukkit.Tag;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Hanging;
@@ -19,37 +19,41 @@ import org.bukkit.potion.PotionType;
 /** Traduz blocos, itens e entidades do jogo para {@link ClaimAction}. */
 public final class ActionClassifier {
 
+    // As expressões trazem os nomes de hoje e os de antes da 1.13. Uma versão ignora os que não tem.
+
     /** Abrem uma tela só de quem clicou e não mudam nada no terreno. */
-    private static final Set<Material> PERSONAL_BLOCKS = EnumSet.of(
-            Material.CRAFTING_TABLE, Material.ENDER_CHEST, Material.ENCHANTING_TABLE, Material.STONECUTTER,
-            Material.CARTOGRAPHY_TABLE, Material.LOOM, Material.SMITHING_TABLE, Material.GRINDSTONE);
+    private static final Set<Material> PERSONAL_BLOCKS = Materials.matching("CRAFTING_TABLE|WORKBENCH|ENDER_CHEST"
+            + "|ENCHANTING_TABLE|ENCHANTMENT_TABLE|STONECUTTER|CARTOGRAPHY_TABLE|LOOM|SMITHING_TABLE|GRINDSTONE");
 
-    private static final Set<Material> CONTAINERS = EnumSet.of(
-            Material.CHEST, Material.TRAPPED_CHEST, Material.BARREL, Material.HOPPER, Material.DISPENSER,
-            Material.DROPPER, Material.CRAFTER, Material.BREWING_STAND, Material.LECTERN, Material.JUKEBOX,
-            Material.CHISELED_BOOKSHELF, Material.DECORATED_POT);
+    private static final Set<Material> CONTAINERS = Materials.matching("CHEST|TRAPPED_CHEST|BARREL|HOPPER|DISPENSER|DROPPER"
+            + "|CRAFTER|BREWING_STAND|LECTERN|JUKEBOX|CHISELED_BOOKSHELF|DECORATED_POT|(.*_)?SHULKER_BOX|.*COPPER_CHEST|.*_SHELF");
 
-    private static final Set<Material> FURNACES = EnumSet.of(
-            Material.FURNACE, Material.BLAST_FURNACE, Material.SMOKER);
+    private static final Set<Material> FURNACES = Materials.matching("FURNACE|BURNING_FURNACE|BLAST_FURNACE|SMOKER");
 
-    private static final Set<Material> REDSTONE = EnumSet.of(
-            Material.LEVER, Material.REPEATER, Material.COMPARATOR, Material.DAYLIGHT_DETECTOR,
-            Material.NOTE_BLOCK, Material.REDSTONE_WIRE, Material.TRIPWIRE, Material.TARGET);
+    private static final Set<Material> DOORS =
+            Materials.matching(".*_DOOR|IRON_DOOR_BLOCK|.*_TRAPDOOR|TRAP_DOOR|(.*_)?FENCE_GATE");
 
-    private static final Set<Material> HARVESTABLE = EnumSet.of(
-            Material.SWEET_BERRY_BUSH, Material.CAVE_VINES, Material.CAVE_VINES_PLANT);
+    private static final Set<Material> REDSTONE = Materials.matching("LEVER|REPEATER|DIODE_BLOCK_O(N|FF)|COMPARATOR"
+            + "|REDSTONE_COMPARATOR_O(N|FF)|DAYLIGHT_DETECTOR(_INVERTED)?|NOTE_BLOCK|REDSTONE_WIRE|TRIPWIRE|TARGET"
+            + "|.*_BUTTON|.*_PLATE");
 
-    private static final Set<Material> MECHANISMS = EnumSet.of(
-            Material.ANVIL, Material.CHIPPED_ANVIL, Material.DAMAGED_ANVIL, Material.BEACON, Material.BELL,
-            Material.CAKE, Material.CAULDRON, Material.WATER_CAULDRON, Material.LAVA_CAULDRON,
-            Material.POWDER_SNOW_CAULDRON, Material.COMPOSTER, Material.CAMPFIRE, Material.SOUL_CAMPFIRE,
-            Material.RESPAWN_ANCHOR, Material.DRAGON_EGG, Material.BEEHIVE, Material.BEE_NEST);
+    private static final Set<Material> HARVESTABLE = Materials.matching("SWEET_BERRY_BUSH|CAVE_VINES(_PLANT)?");
+
+    private static final Set<Material> CROPS = Materials.matching("WHEAT|CARROTS|POTATOES|BEETROOTS|MELON_STEM|PUMPKIN_STEM"
+            + "|TORCHFLOWER_CROP|PITCHER_CROP|CROPS|CARROT|POTATO|BEETROOT_BLOCK");
+
+    private static final Set<Material> MECHANISMS = Materials.matching("(CHIPPED_|DAMAGED_)?ANVIL|BEACON|BELL|CAKE|CAKE_BLOCK"
+            + "|(WATER_|LAVA_|POWDER_SNOW_)?CAULDRON|COMPOSTER|(SOUL_)?CAMPFIRE|RESPAWN_ANCHOR|DRAGON_EGG|BEEHIVE|BEE_NEST"
+            + "|.*_BED|BED_BLOCK|FLOWER_POT|POTTED_.*|(.*_)?CANDLE|(.*_)?CANDLE_CAKE");
 
     /** Itens que servem só a quem os usa, mesmo com a mira em um bloco. */
-    private static final Set<Material> PERSONAL_ITEMS = EnumSet.of(
-            Material.BOW, Material.CROSSBOW, Material.SHIELD, Material.TRIDENT, Material.SPYGLASS,
-            Material.GOAT_HORN, Material.ENDER_PEARL, Material.FISHING_ROD, Material.MILK_BUCKET,
-            Material.EXPERIENCE_BOTTLE, Material.WRITTEN_BOOK, Material.WRITABLE_BOOK, Material.MAP);
+    private static final Set<Material> PERSONAL_ITEMS = Materials.matching("BOW|CROSSBOW|SHIELD|TRIDENT|SPYGLASS|GOAT_HORN"
+            + "|ENDER_PEARL|FISHING_ROD|MILK_BUCKET|EXPERIENCE_BOTTLE|EXP_BOTTLE|WRITTEN_BOOK|WRITABLE_BOOK|BOOK_AND_QUILL|MAP");
+
+    private static final Set<Material> THROWN_POTIONS = Materials.matching("(SPLASH|LINGERING)_POTION");
+    /** Uma garrafa de água transforma terra em lama, da 1.19 em diante. */
+    private static final boolean MUD = !Materials.matching("MUD").isEmpty();
+    private static final boolean POTION_TYPES = Api.has(PotionMeta.class, "getBasePotionType");
 
     private ActionClassifier() {
     }
@@ -64,42 +68,39 @@ public final class ActionClassifier {
         if (FURNACES.contains(block)) {
             return Optional.of(ClaimAction.FURNACE);
         }
-        if (CONTAINERS.contains(block) || Tag.SHULKER_BOXES.isTagged(block) || Tag.COPPER_CHESTS.isTagged(block)
-                || Tag.WOODEN_SHELVES.isTagged(block)) {
+        if (CONTAINERS.contains(block)) {
             return Optional.of(ClaimAction.CONTAINER);
         }
-        if (Tag.DOORS.isTagged(block) || Tag.TRAPDOORS.isTagged(block) || Tag.FENCE_GATES.isTagged(block)) {
+        if (DOORS.contains(block)) {
             return Optional.of(ClaimAction.DOOR);
         }
-        if (REDSTONE.contains(block) || Tag.BUTTONS.isTagged(block) || Tag.PRESSURE_PLATES.isTagged(block)) {
+        if (REDSTONE.contains(block)) {
             return Optional.of(ClaimAction.REDSTONE);
         }
         if (HARVESTABLE.contains(block)) {
             return Optional.of(ClaimAction.HARVEST);
         }
-        if (MECHANISMS.contains(block) || Tag.BEDS.isTagged(block) || Tag.FLOWER_POTS.isTagged(block)
-                || Tag.CANDLES.isTagged(block) || Tag.CANDLE_CAKES.isTagged(block)) {
+        if (MECHANISMS.contains(block)) {
             return Optional.of(ClaimAction.MECHANISM);
         }
         return Optional.empty();
     }
 
     public static ClaimAction breaking(Material block) {
-        return Tag.CROPS.isTagged(block) || HARVESTABLE.contains(block) ? ClaimAction.HARVEST : ClaimAction.BREAK;
+        return CROPS.contains(block) || HARVESTABLE.contains(block) ? ClaimAction.HARVEST : ClaimAction.BREAK;
     }
 
     /** Se usar o item com a mira em um bloco pode mudar o mundo. Na dúvida, sim. */
     public static boolean affectsWorld(ItemStack item) {
         Material type = item.getType();
-        if (type.isAir() || type.isEdible() && !type.isBlock() || PERSONAL_ITEMS.contains(type)) {
+        if (Materials.isAir(type) || type.isEdible() && !type.isBlock() || PERSONAL_ITEMS.contains(type)) {
             // Sementes comestíveis, como a batata, viram blocos e passam por BlockPlaceEvent.
             return false;
         }
         if (type == Material.POTION) {
-            // Uma garrafa de água transforma terra em lama.
-            return !(item.getItemMeta() instanceof PotionMeta potion) || potion.getBasePotionType() == PotionType.WATER;
+            return MUD && (!POTION_TYPES || !(item.getItemMeta() instanceof PotionMeta potion) || potion.getBasePotionType() == PotionType.WATER);
         }
-        return type != Material.SPLASH_POTION && type != Material.LINGERING_POTION;
+        return !THROWN_POTIONS.contains(type);
     }
 
     /** A ação de mexer em uma entidade ou feri-la. */

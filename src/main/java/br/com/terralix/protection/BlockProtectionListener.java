@@ -24,9 +24,7 @@ import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
-import org.bukkit.event.player.PlayerHarvestBlockEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerTakeLecternBookEvent;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -83,7 +81,7 @@ final class BlockProtectionListener implements Listener {
 
     private void onBucket(PlayerBucketEvent event) {
         ClaimAction action = event instanceof PlayerBucketFillEvent ? ClaimAction.BREAK : ClaimAction.BUILD;
-        if (guard.denies(event.getPlayer(), event.getBlock(), action)) {
+        if (guard.denies(event.getPlayer(), Platform.current().changed(event), action)) {
             event.setCancelled(true);
         }
     }
@@ -91,20 +89,6 @@ final class BlockProtectionListener implements Listener {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onSignChange(SignChangeEvent event) {
         if (guard.denies(event.getPlayer(), event.getBlock(), ClaimAction.BUILD)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onHarvest(PlayerHarvestBlockEvent event) {
-        if (guard.denies(event.getPlayer(), event.getHarvestedBlock(), ClaimAction.HARVEST)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onTakeBook(PlayerTakeLecternBookEvent event) {
-        if (guard.denies(event.getPlayer(), event.getLectern().getLocation(), ClaimAction.CONTAINER)) {
             event.setCancelled(true);
         }
     }
@@ -178,7 +162,7 @@ final class BlockProtectionListener implements Listener {
             }
             return;
         }
-        Location location = event.getInventory().getLocation();
+        Location location = Platform.current().location(event.getInventory());
         if (location != null && !ActionClassifier.isPersonal(location.getBlock().getType())
                 && guard.deniesQuietly(player, location, ClaimAction.CONTAINER)) {
             event.setCancelled(true);
@@ -186,7 +170,7 @@ final class BlockProtectionListener implements Listener {
     }
 
     private boolean deniesSide(Player player, InventoryHolder side) {
-        Location location = side == null ? null : side.getInventory().getLocation();
+        Location location = side == null ? null : Platform.current().location(side.getInventory());
         return location != null && guard.deniesQuietly(player, location, ClaimAction.CONTAINER);
     }
 }

@@ -14,6 +14,7 @@ import br.com.terralix.teleport.TeleportService;
 import br.com.terralix.teleport.Trip;
 import br.com.terralix.teleport.WorldAccess;
 import br.com.terralix.utils.Place;
+import br.com.terralix.utils.Worlds;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
@@ -137,11 +138,11 @@ public final class VisitTravel {
             return Optional.empty();
         }
         Location center = center(claim, where);
-        if (!where.hasCeiling()) {
+        if (!Worlds.hasCeiling(where)) {
             center.setY(where.getHighestBlockYAt(center) + 1);
             return Optional.of(center);
         }
-        for (int y = where.getMinHeight() + where.getLogicalHeight() - CEILING_MARGIN; y > where.getMinHeight(); y--) {
+        for (int y = Worlds.minHeight(where) + Worlds.logicalHeight(where) - CEILING_MARGIN; y > Worlds.minHeight(where); y--) {
             Block feet = where.getBlockAt(center.getBlockX(), y, center.getBlockZ());
             if (feet.isEmpty() && feet.getRelative(BlockFace.UP).isEmpty() && feet.getRelative(BlockFace.DOWN).getType().isSolid()) {
                 center.setY(y);

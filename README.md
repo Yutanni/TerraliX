@@ -4,7 +4,7 @@ A land claiming, protection, teleport and administration plugin for Survival ser
 
 **English** · [Português](README.pt-BR.md)
 
-Version 1.7.0, for Spigot and Paper. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
+Version 1.8.0, for Spigot and Paper from 1.8 to 26.3. Besides protected claims, it has homes, warps, rentals, a real estate market, rules for each claim, a web map, and a chat and a vault for each claim.
 
 > **The plugin starts in Portuguese.** To play in English, set `idioma: en` in `config.yml`, as shown in [Switch to English](#switch-to-english). The commands on this page are the English ones.
 
@@ -13,12 +13,13 @@ Version 1.7.0, for Spigot and Paper. Besides protected claims, it has homes, war
 
 ## Download
 
-**[Download TerraliX-1.7.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.7.0.jar)**, ready to use, with nothing to build.
+**[Download TerraliX-1.8.0.jar](https://github.com/Yutanni/TerraliX/raw/main/download/TerraliX-1.8.0.jar)**, ready to use, with nothing to build.
 
 ## Requirements
 
-- A Spigot or Paper 26.3 server. The same jar works on both.
-- Java 25 (to run the server and to build)
+- A Spigot or Paper server, from 1.8 to 26.3. The same jar works on all of them.
+- The Java your server already uses, starting at Java 8. Building needs Java 25.
+- Internet access the first time an old server starts: see [Older versions](#older-versions).
 - Optional: Vault with an economy plugin, PlaceholderAPI 2.12.3 or newer, CoreProtect, squaremap or BlueMap,
   Geyser with Floodgate
 
@@ -35,6 +36,22 @@ The plugin creates these in `plugins/TerraliX`:
 | `menus.yml` | Titles, icons, text and positions of the menus |
 | `terralix.db` | The database |
 | `backups/` | Copies of the database |
+
+## Older versions
+
+The plugin uses what the server version has. This is what changes:
+
+| Server | Difference |
+|---|---|
+| The server's SQLite is older than 3.35 | The plugin downloads a newer one (14 MB) from Maven Central into `plugins/TerraliX/bibliotecas`, only once, and verifies the file. Without internet access it does not start, and the console says which file to download and where to put it. |
+| Before 1.20.2 | Claim borders show up as blocks that only you see, without the glow through walls. |
+| 1.12 to 1.16 | A player's head has no face the first time a menu is opened. |
+| Before 1.16 | Text uses the closest of the game's 16 colors. |
+| Before 1.14.2 | Books, such as the sale contract, are shown in the chat. |
+| Before 1.13 | An item in `menus.yml` that does not exist in that version is replaced by a similar one, and the names of game items are in English. |
+
+When you move a server from 1.12 or earlier to 1.13 or newer, the claims stay. Only the blocks logged before the move
+cannot be rolled back, because the game changed their names.
 
 ## Switch to English
 
@@ -162,7 +179,7 @@ updates them, keeps what you changed and saves the previous file next to the new
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
 ```
-./gradlew build       # builds, tests and creates build/libs/TerraliX-1.7.0.jar
+./gradlew build       # builds, tests and creates build/libs/TerraliX-1.8.0.jar
 ./gradlew runServer   # downloads Paper 26.3 and starts it with the plugin, in the run/ folder
 ```
 

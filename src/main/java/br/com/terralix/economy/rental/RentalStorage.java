@@ -139,7 +139,7 @@ public final class RentalStorage {
         }
         int[] chunk = chunks.get(next);
         return containers.containers(world, box, chunk[0], chunk[1]).thenCompose(found -> {
-            Optional<Location> filled = found.stream().filter(container -> !container.inventory().isEmpty())
+            Optional<Location> filled = found.stream().filter(container -> !Items.isEmpty(container.inventory()))
                     .map(ContainerAccess.Container::at).findFirst();
             return filled.isPresent() ? CompletableFuture.completedFuture(filled) : search(world, box, chunks, next + 1);
         });
@@ -174,7 +174,7 @@ public final class RentalStorage {
             List.copyOf(inventory.getViewers()).forEach(HumanEntity::closeInventory);
             ItemStack[] contents = Arrays.stream(inventory.getContents())
                     .map(item -> item == null ? null : item.clone()).toArray(ItemStack[]::new);
-            if (inventory.isEmpty()) {
+            if (Items.isEmpty(inventory)) {
                 continue;
             }
             Arrays.stream(contents).filter(item -> item != null && !Items.isEmpty(item))

@@ -12,6 +12,7 @@ import java.util.List;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 /** Homes, warps e pedidos de teleporte. */
 final class TravelMenus {
@@ -133,7 +134,7 @@ final class TravelMenus {
 
     Screen warps() {
         return new Screen("warps", canvas -> canvas.list(data.warps().openTo(canvas.viewer()), warp -> new Entry("warp",
-                Look.text(warp.description()).withIcon(warp.icon()), click -> click.runAndClose(null, "warp " + warp.name()),
+                Look.text(warp.description()).withIcon(warp.icon() == null ? null : new ItemStack(warp.icon())), click -> click.runAndClose(null, "warp " + warp.name()),
                 unparsed("warp", warp.name()), unparsed("preco", data.payments().format(warp.cost())),
                 unparsed("espera", warp.cooldown().isZero() ? "-" : Durations.text(warp.cooldown())))));
     }

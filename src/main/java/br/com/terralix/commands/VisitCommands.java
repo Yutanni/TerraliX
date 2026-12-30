@@ -1,13 +1,11 @@
 package br.com.terralix.commands;
 
+import static br.com.terralix.commands.Nodes.argument;
 import static br.com.terralix.commands.Subcommands.action;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.LongArgumentType.getLong;
-import static com.mojang.brigadier.arguments.LongArgumentType.longArg;
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
-import static br.com.terralix.commands.Nodes.argument;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.component;
 import static net.kyori.adventure.text.minimessage.tag.resolver.Placeholder.unparsed;
 
@@ -187,8 +185,8 @@ public final class VisitCommands implements CommandGroup {
 
     private LiteralArgumentBuilder<CommandSender> answer(String name, boolean accepted) {
         return action(name, Permissions.VISIT, support.usage("/terreno visita " + name + " <jogador> <número do terreno>"))
-                .then(support.playerName().then(argument("terreno", longArg(1)).executes(run((player, c) ->
-                        context.claims().byId(getLong(c, "terreno"))
+                .then(support.playerName().then(argument("terreno", integer(1)).executes(run((player, c) ->
+                        context.claims().byId(getInteger(c, "terreno"))
                                 .filter(claim -> support.isAtLeast(player, claim, ClaimRole.MODERATOR)).ifPresentOrElse(
                                         claim -> travel.answer(player, getString(c, "jogador"), claim, accepted),
                                         () -> support.send(player, "visita.pedido.inexistente"))))));

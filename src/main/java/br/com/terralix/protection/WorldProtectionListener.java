@@ -5,16 +5,14 @@ import br.com.terralix.config.Settings;
 import br.com.terralix.permissions.ClaimAction;
 import br.com.terralix.platform.Platform;
 import br.com.terralix.utils.Actors;
+import br.com.terralix.utils.Materials;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.block.data.BlockData;
-import org.bukkit.block.data.Directional;
-import org.bukkit.entity.Boss;
-import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Explosive;
 import org.bukkit.entity.FallingBlock;
@@ -24,21 +22,15 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBurnEvent;
 import org.bukkit.event.block.BlockDispenseEvent;
-import org.bukkit.event.block.BlockExplodeEvent;
-import org.bukkit.event.block.BlockFertilizeEvent;
 import org.bukkit.event.block.BlockFromToEvent;
 import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockSpreadEvent;
-import org.bukkit.event.block.SpongeAbsorbEvent;
-import org.bukkit.event.block.TNTPrimeEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.EntityInteractEvent;
-import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
-import org.bukkit.event.world.PortalCreateEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 
 /**
@@ -46,6 +38,8 @@ import org.bukkit.event.world.StructureGrowEvent;
  * líquidos, pistões, funis, dispensers e criaturas.
  */
 final class WorldProtectionListener implements Listener {
+
+    private static final Set<Material> TRAMPLED = Materials.matching("FARMLAND|SOIL|TURTLE_EGG");
 
     private final ClaimGuard guard;
     private final Supplier<Settings> settings;
@@ -71,23 +65,9 @@ final class WorldProtectionListener implements Listener {
                         : entity instanceof Explosive && guard.invades(origin(entity), block.getLocation())));
     }
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onBlockExplode(BlockExplodeEvent event) {
-        event.blockList().removeIf(block -> !guard.allows(block, ClaimFlag.EXPLOSIONS)
-                || guard.invades(event.getBlock(), block));
-    }
-
     private static Location origin(Entity entity) {
         Location origin = Platform.current().origin(entity);
         return origin == null ? entity.getLocation() : origin;
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onPrimeTnt(TNTPrimeEvent event) {
-        Player player = Actors.responsible(event.getPrimingEntity());
-        if (player != null && guard.denies(player, event.getBlock(), ClaimAction.BREAK)) {
-            event.setCancelled(true);
-        }
     }
 
     // Fogo: dentro de um terreno, só acende o que alguém autorizado acender, e não se espalha.
@@ -135,16 +115,6 @@ final class WorldProtectionListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onFertilize(BlockFertilizeEvent event) {
-        event.getBlocks().removeIf(state -> guard.invades(event.getBlock().getLocation(), state.getLocation()));
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onSponge(SpongeAbsorbEvent event) {
-        event.getBlocks().removeIf(state -> guard.invades(event.getBlock().getLocation(), state.getLocation()));
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onPistonExtend(BlockPistonExtendEvent event) {
         BlockFace direction = event.getDirection();
         // A cabeça do pistão ocupa um bloco mesmo quando não empurra nada.
@@ -156,8 +126,8 @@ final class WorldProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onPistonRetract(BlockPistonRetractEvent event) {
-        if (config().pistons() && event.getBlock().getBlockData() instanceof Directional piston
-                && movesIntoClaim(event.getBlock(), event.getBlocks(), piston.getFacing().getOppositeFace())) {
+        if (config().pistons() && Platform.current().facing(event.getBlock()) instanceof BlockFace head
+                && movesIntoClaim(event.getBlock(), event.getBlocks(), head.getOppositeFace())) {
             event.setCancelled(true);
         }
     }
@@ -173,9 +143,8 @@ final class WorldProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     void onDispense(BlockDispenseEvent event) {
-        BlockData data = event.getBlock().getBlockData();
-        if (config().dispensers() && data instanceof Directional dispenser
-                && guard.invades(event.getBlock(), event.getBlock().getRelative(dispenser.getFacing()))) {
+        if (config().dispensers() && Platform.current().facing(event.getBlock()) instanceof BlockFace mouth
+                && guard.invades(event.getBlock(), event.getBlock().getRelative(mouth))) {
             event.setCancelled(true);
         }
     }
@@ -186,8 +155,8 @@ final class WorldProtectionListener implements Listener {
         if (!config().hoppers()) {
             return;
         }
-        Location source = event.getSource().getLocation();
-        Location destination = event.getDestination().getLocation();
+        Location source = Platform.current().location(event.getSource());
+        Location destination = Platform.current().location(event.getDestination());
         if (source != null && destination != null
                 && (guard.invades(source, destination) || guard.invades(destination, source))) {
             event.setCancelled(true);
@@ -212,7 +181,7 @@ final class WorldProtectionListener implements Listener {
             if (guard.denies(player, block, ClaimAction.BREAK)) {
                 event.setCancelled(true);
             }
-        } else if ((entity instanceof Enemy || entity instanceof Boss) && !guard.allows(block, ClaimFlag.MOB_DAMAGE)) {
+        } else if (Actors.isEnemy(entity) && !guard.allows(block, ClaimFlag.MOB_DAMAGE)) {
             event.setCancelled(true);
         }
     }
@@ -226,35 +195,8 @@ final class WorldProtectionListener implements Listener {
             if (guard.deniesQuietly(player, block.getLocation(), ClaimAction.REDSTONE)) {
                 event.setCancelled(true);
             }
-        } else if ((block.getType() == Material.FARMLAND || block.getType() == Material.TURTLE_EGG)
+        } else if (TRAMPLED.contains(block.getType())
                 && !guard.allows(block, ClaimFlag.MOB_DAMAGE)) {
-            event.setCancelled(true);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onProjectileHit(ProjectileHitEvent event) {
-        Block block = event.getHitBlock();
-        if (block == null || block.getType() != Material.TARGET && block.getType() != Material.BELL) {
-            return;
-        }
-        Player player = Actors.responsible(event.getEntity());
-        if (player != null && guard.denies(player, block, ClaimAction.REDSTONE)) {
-            event.setCancelled(true);
-        }
-    }
-
-    /** Um portal do outro lado do Nether não pode nascer dentro do terreno de alguém. */
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
-    void onPortal(PortalCreateEvent event) {
-        if (event.getReason() != PortalCreateEvent.CreateReason.NETHER_PAIR) {
-            return;
-        }
-        Player player = Actors.responsible(event.getEntity());
-        boolean blocked = event.getBlocks().stream().anyMatch(state -> player == null
-                ? guard.isClaimed(state.getLocation())
-                : guard.deniesQuietly(player, state.getLocation(), ClaimAction.BUILD));
-        if (blocked) {
             event.setCancelled(true);
         }
     }
